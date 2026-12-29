@@ -1985,15 +1985,15 @@ textarea.po-in{resize:vertical}
 .count-pill{font-size:14px;font-weight:800;color:var(--acc);background:var(--acc-s);border:1.5px solid var(--acc);padding:7px 16px;border-radius:100px;white-space:nowrap;letter-spacing:.01em}
 .count-pill.grn{color:var(--po);background:var(--po-s);border-color:var(--po)}
 /* pass-offs page tint */
-:root{--bg-po:#fff7ed;--po:#c2410c;--po-s:#ffedd5}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg-po:#17100b;--po:#fb923c;--po-s:#2b1708}}
-:root[data-theme="dark"]{--bg-po:#17100b;--po:#fb923c;--po-s:#2b1708}
+:root{--bg-po:#e8f4f0;--po:#0f766e;--po-s:#d2eee6;--po-done:#15803d;--po-done-s:#f0fbf3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg-po:#0a1715;--po:#5eead4;--po-s:#0f2e29;--po-done:#4ade80;--po-done-s:#0f2418}}
+:root[data-theme="dark"]{--bg-po:#0a1715;--po:#5eead4;--po-s:#0f2e29;--po-done:#4ade80;--po-done-s:#0f2418}
 body{transition:background-color .25s}
 body.po-mode{background:var(--bg-po)}
 body.po-mode .tab-btn.on{color:var(--po);border-bottom-color:var(--po)}
 .po-status.prog{color:var(--acc)}
 .po-card .po-status{margin:-4px 0 12px}
-/* pass-offs filters in orange */
+/* pass-offs filters in teal green */
 #po-view .fpill:hover,#po-view .dpill:hover{border-color:var(--po);color:var(--po)}
 #po-view .fpill.fp-on{background:var(--po-s);border-color:var(--po);color:var(--po)}
 #po-view .dpill.dp-on{background:var(--po-s);border-color:var(--po);color:var(--po)}
@@ -2032,6 +2032,10 @@ body.po-mode .tab-btn.on{color:var(--po);border-bottom-color:var(--po)}
 .m-ico{display:inline-flex;vertical-align:-5px;margin-right:9px}.m-ico svg{width:28px;height:28px}
 .tab-btn{display:inline-flex;align-items:center;gap:7px}.tab-ico{width:18px;height:18px;flex:none}
 .task-ico{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:var(--acc)}
+/* passed pass-offs: thicker, deeper green so they stand out on the green page */
+#po-view .po-card.done{border-color:var(--po-done);box-shadow:0 0 0 2px var(--po-done);background:var(--po-done-s)}
+#po-view .po-card.done .card-chk{background:var(--po-done);color:#fff}
+#po-view .po-card.done .po-status{color:var(--po-done);font-weight:800}
 </style>
 </head>
 <body>
