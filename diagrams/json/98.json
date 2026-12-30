@@ -1,0 +1,217 @@
+{
+ "format": "vapor-file",
+ "seal": "81ac6afdfadcfb8f",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "Z887-29WP",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.707Z",
+  "modified": "2026-12-30T17:02:22.708Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "98. Hardware Fault Injection",
+  "author": "",
+  "objective": "Unlock a stolen phone without knowing its PIN.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-624: Hardware Fault Injection",
+  "description": "An attacker has stolen a locked phone and wants the data on it. The software has no weakness: it compares the PIN with the right one and rejects a wrong one. A chip works correctly only when its power supply is steady, though, and the attacker has the phone on a workbench. They connect their own power supply and enter a wrong PIN. Just as the chip is about to reject it, they drop the voltage for a tiny moment. Usually nothing useful happens, but after many attempts the chip skips exactly that instruction and goes on to unlock. The attacker can read and change the stored data, which breaches confidentiality and integrity. Secure chips check the PIN twice, add random delays and switch off when they detect a sudden change in power.",
+  "steps": [
+   {
+    "id": "JW9DVFPBJV",
+    "text": "The attacker enters a wrong PIN, 0000, on a phone that is lying on their workbench.",
+    "marks": [
+     {
+      "id": "FBX2RYC12H",
+      "on": "P15AEGMB9A"
+     }
+    ]
+   },
+   {
+    "id": "9S12K2XB9M",
+    "text": "At the exact moment of the PIN check, the attacker cuts the chip's power for a few billionths of a second. This takes many tries.",
+    "marks": [
+     {
+      "id": "9AYW4E7ZHC",
+      "on": "YXMTDSRMZP"
+     }
+    ]
+   },
+   {
+    "id": "7NB1KAKYFE",
+    "text": "The chip skips one instruction, the one that should reject the wrong PIN.",
+    "marks": [
+     {
+      "id": "KYWM7787E2",
+      "on": "QS0Z7XBD6S"
+     }
+    ]
+   },
+   {
+    "id": "H6GV8AZ3WZ",
+    "text": "The phone unlocks, and its private data is open to be read and changed.",
+    "marks": [
+     {
+      "id": "1BZW9XJX5Y",
+      "on": "9TCJRK9X8R"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "P4JMHPV8DY",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "QS0Z7XBD6S",
+    "icon": "cpu",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Locked phone's chip",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "X6M6P6TZQW",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "NWQGX2SRP7",
+    "icon": "smartphone",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Phone's private data",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "EH52T6NPKE",
+      "icon": "monitored",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "7T6X75F8T9",
+      "icon": "pii",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "GWJGXS7C9Y",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "XPTVEN2YHX",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "21N0YX24NZ",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "P15AEGMB9A"
+   },
+   {
+    "id": "1HASSDJHPP",
+    "icon": "stop",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "Z9N5V2EK48",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "YXMTDSRMZP"
+   },
+   {
+    "id": "9KZR2X6YP3",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "9TCJRK9X8R"
+   }
+  ],
+  "edges": [
+   {
+    "id": "P15AEGMB9A",
+    "from": "P4JMHPV8DY",
+    "to": "QS0Z7XBD6S",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "YXMTDSRMZP",
+    "from": "P4JMHPV8DY",
+    "to": "QS0Z7XBD6S",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9TCJRK9X8R",
+    "from": "QS0Z7XBD6S",
+    "to": "NWQGX2SRP7",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

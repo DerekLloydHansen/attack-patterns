@@ -1,0 +1,295 @@
+{
+ "format": "vapor-file",
+ "seal": "becc78d1b7bc4800",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "YP3R-CWEM",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.168Z",
+  "modified": "2026-12-30T17:02:22.168Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "37. Evil Twin Wi-Fi",
+  "author": "",
+  "objective": "Steal an email password on a café's Wi-Fi.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-615: Evil Twin Wi-Fi Attack",
+  "description": "An attacker wants email logins and picks a café with free, open Wi-Fi. Phones rejoin networks by name and cannot tell which router is real. The attacker's laptop offers a network with the same name and a stronger signal, then sends forged messages that disconnect Silas's phone from the real router. The phone reconnects by itself, this time to the twin. Everything Silas does now passes through the attacker's laptop, which shows a page asking Silas to sign in with an email account. Silas does, and the attacker gets the password, which breaches confidentiality. A Wi-Fi page never needs an email password, so that request is the warning sign.",
+  "steps": [
+   {
+    "id": "5NN0PWCMKR",
+    "text": "Silas's phone is connected to Cafe-Guest, the café's free Wi-Fi, which has no password.",
+    "marks": [
+     {
+      "id": "9HP6BB2P13",
+      "on": "DX9HSAH0N9"
+     }
+    ]
+   },
+   {
+    "id": "K7JKKM0Y6M",
+    "text": "The attacker starts a second network with the same name and a stronger signal.",
+    "marks": [
+     {
+      "id": "MFVMM7YDTD",
+      "on": "C34GK7AKBW"
+     }
+    ]
+   },
+   {
+    "id": "6JYN355V00",
+    "text": "The attacker's laptop sends forged \"disconnect\" messages, and the phone reconnects to the stronger twin.",
+    "marks": [
+     {
+      "id": "2508GDDN5N",
+      "on": "THPAZTHE75"
+     }
+    ]
+   },
+   {
+    "id": "Q97QXVD7AP",
+    "text": "A sign-in page asks Silas for an email address and password to continue, and Silas types them.",
+    "marks": [
+     {
+      "id": "X839P6A3QG",
+      "on": "RWGVZ4BVFP"
+     }
+    ]
+   },
+   {
+    "id": "Z8T9BW4MPB",
+    "text": "The attacker saves the login.",
+    "marks": [
+     {
+      "id": "61X23P538P",
+      "on": "V4GTNZP2AK"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "2P5HB7C2QM",
+    "icon": "user",
+    "x": 120,
+    "y": 230,
+    "size": 64,
+    "label": "Silas",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "05FZANYC8D",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "ZJ79NHPHN1",
+    "icon": "router",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Cafe-Guest (real)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JFPAHQZ47X",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "QDHMSK6RRS",
+    "icon": "router",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Cafe-Guest (evil twin)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "VQ8XCNEC3H",
+      "icon": "disguised",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "0PR8CYY5VP",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "KGGVCKFC82",
+    "icon": "attacker",
+    "x": 822,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "PG6YKST9J8",
+    "icon": "online",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "DX9HSAH0N9"
+   },
+   {
+    "id": "SKW4GQEXJ2",
+    "icon": "online",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JHJFKMHPFT",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "C34GK7AKBW"
+   },
+   {
+    "id": "5616MDPAYB",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "HNYGWJB041",
+      "icon": "offline",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "X2B65EN7JW",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "THPAZTHE75"
+   },
+   {
+    "id": "40T2AD86X9",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "RWGVZ4BVFP"
+   },
+   {
+    "id": "0KCN1RFKM0",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "6J1SRF50K4",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ],
+    "on": "V4GTNZP2AK"
+   }
+  ],
+  "edges": [
+   {
+    "id": "DX9HSAH0N9",
+    "from": "2P5HB7C2QM",
+    "to": "ZJ79NHPHN1",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "C34GK7AKBW",
+    "from": "KGGVCKFC82",
+    "to": "QDHMSK6RRS",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "THPAZTHE75",
+    "from": "QDHMSK6RRS",
+    "to": "2P5HB7C2QM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "RWGVZ4BVFP",
+    "from": "2P5HB7C2QM",
+    "to": "QDHMSK6RRS",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "V4GTNZP2AK",
+    "from": "QDHMSK6RRS",
+    "to": "KGGVCKFC82",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

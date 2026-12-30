@@ -1,0 +1,281 @@
+{
+ "format": "vapor-file",
+ "seal": "3dede0dab48297c2",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "DKMK-G709",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.558Z",
+  "modified": "2026-12-30T17:02:22.558Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "78. HTTP Request Smuggling",
+  "author": "",
+  "objective": "Run a blocked request with another visitor's login.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-33: HTTP Request Smuggling",
+  "description": "An attacker wants to reach an admin page that the front server blocks. Large sites use a front server that passes many visitors' requests to a back server over one shared connection, one after another. Both must agree on where each request ends. The attacker's request gives two different lengths. The front server follows one and sees a harmless request. The back server follows the other and stops early, so the rest waits as the start of the next request. When a visitor's request arrives, the back server runs the attacker's hidden request with the visitor's cookie, which breaches confidentiality and integrity. The front server should refuse any request that states two lengths.",
+  "steps": [
+   {
+    "id": "KQT54T91YR",
+    "text": "The attacker sends one request that states its length in two ways that disagree.",
+    "marks": [
+     {
+      "id": "EGWCNSMZDD",
+      "on": "GXWW4PKTEW"
+     }
+    ]
+   },
+   {
+    "id": "P287DDE2C1",
+    "text": "The front server uses one length and passes everything on as a single request.",
+    "marks": [
+     {
+      "id": "AD2FRTCDR0",
+      "on": "4JC5TTW8XY"
+     }
+    ]
+   },
+   {
+    "id": "EB9WH10WDA",
+    "text": "The back server uses the other length, so it thinks the request ended early and keeps the leftover text.",
+    "marks": [
+     {
+      "id": "H1VTJ7VHBG",
+      "on": "YF2EWHW0KD"
+     }
+    ]
+   },
+   {
+    "id": "AX4STREMWA",
+    "text": "An ordinary visitor sends a request with their login cookie.",
+    "marks": [
+     {
+      "id": "5E8ZGV3TKH",
+      "on": "XRMY8SPFRG"
+     }
+    ]
+   },
+   {
+    "id": "0DKYAW7BZ4",
+    "text": "It arrives on the same connection, and the back server joins it to the leftover, which runs the attacker's request with the visitor's login.",
+    "marks": [
+     {
+      "id": "BB2FWEQEK3",
+      "on": "HYYY30K5Z9"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "Q2Q0TM6MZ5",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "BMXKFBC7BX",
+    "icon": "server",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Front server",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "YF2EWHW0KD",
+    "icon": "server",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Back server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RBNK122YBB",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "TKVWYB7YXZ",
+      "icon": "broken",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "N4MNCVVYFS",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "QX9BW2DJNX",
+    "icon": "user",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Visitor",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "MRZENDVX4G",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "37323X44Q7",
+      "icon": "broken",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "3RNSS67NZ4",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "GXWW4PKTEW"
+   },
+   {
+    "id": "7GAZVRFBQ2",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "J7G628CJ4C",
+      "icon": "broken",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "0WKBR9A1XP",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "4JC5TTW8XY"
+   },
+   {
+    "id": "G27T2E46SF",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "PZBQV0PBVN",
+      "icon": "cookie",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "XRMY8SPFRG"
+   },
+   {
+    "id": "RQZXKY5PX0",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "YCW00372N2",
+      "icon": "cookie",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "HYYY30K5Z9"
+   }
+  ],
+  "edges": [
+   {
+    "id": "GXWW4PKTEW",
+    "from": "Q2Q0TM6MZ5",
+    "to": "BMXKFBC7BX",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "4JC5TTW8XY",
+    "from": "BMXKFBC7BX",
+    "to": "YF2EWHW0KD",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "XRMY8SPFRG",
+    "from": "QX9BW2DJNX",
+    "to": "BMXKFBC7BX",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "HYYY30K5Z9",
+    "from": "BMXKFBC7BX",
+    "to": "YF2EWHW0KD",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

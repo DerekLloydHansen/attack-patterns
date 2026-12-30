@@ -1,0 +1,258 @@
+{
+ "format": "vapor-file",
+ "seal": "29632b4a7f5dd570",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "RVEB-T5QH",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.516Z",
+  "modified": "2026-12-30T17:02:22.516Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "73. Pass-the-Hash",
+  "author": "",
+  "objective": "Use an administrator's password hash to open a file server.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-644: Use of Captured Hashes (Pass The Hash)",
+  "description": "An attacker has taken over PC-07, an ordinary computer at CORP, and wants to reach the company's file server. Windows does not keep Simone's password, only a scrambled version called a hash. With an older login method, proving that you know the hash is enough, so the hash works just like the password. Simone signs in to PC-07 with her powerful administrator account to fix a problem, and her hash stays in the computer's memory. The attacker copies it and presents it to the file server. The server cannot tell the difference and opens Simone's files, which breaches confidentiality. The same hash opens every computer that she manages. Administrators should not use powerful accounts on everyday computers, and Windows can keep hashes in protected memory.",
+  "steps": [
+   {
+    "id": "M9224JZGDT",
+    "text": "Simone, an IT administrator, signs in to PC-07 to fix a problem, and Windows keeps a hash of her password in memory.",
+    "marks": [
+     {
+      "id": "3M3EE05BHR",
+      "on": "Z32TNEPPMF"
+     }
+    ]
+   },
+   {
+    "id": "RYYQBXRE4T",
+    "text": "The attacker already controls PC-07 and copies the hash out of its memory.",
+    "marks": [
+     {
+      "id": "0Q0MN8XC9N",
+      "on": "G707C7ENWP"
+     }
+    ]
+   },
+   {
+    "id": "6JBFGNB07Y",
+    "text": "The attacker sends the hash to the file server in place of a password.",
+    "marks": [
+     {
+      "id": "PN7M2TX0MM",
+      "on": "WPKVG1TM0F"
+     }
+    ]
+   },
+   {
+    "id": "78XSXKF1WX",
+    "text": "The server accepts it as proof that this is Simone and hands over private files.",
+    "marks": [
+     {
+      "id": "Z0WR64CKB4",
+      "on": "TZ9AW5YHMX"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "EKTFYJZWT6",
+    "icon": "user",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Simone (IT admin)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "B46X3Q3MH9",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "K8NYYJ3AAY",
+    "icon": "computer",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "PC-07",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KFYY1GPV98",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "NF38W7NWW3",
+    "icon": "attacker",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "ZNY2W3N4F1",
+    "icon": "server",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "File server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "HPY87EAWC5",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "1BA8C89XFA",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XVMT4HRDDB",
+      "icon": "hashed",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Z32TNEPPMF"
+   },
+   {
+    "id": "Y91GE8XNWX",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TSZ62MZKG2",
+      "icon": "hashed",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "G707C7ENWP"
+   },
+   {
+    "id": "53Q5XB4SS0",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "APSQ2Y0X23",
+      "icon": "hashed",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "WPKVG1TM0F"
+   },
+   {
+    "id": "HXWDWAP4EJ",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "PAXVVN5MNM",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "TZ9AW5YHMX"
+   }
+  ],
+  "edges": [
+   {
+    "id": "Z32TNEPPMF",
+    "from": "EKTFYJZWT6",
+    "to": "K8NYYJ3AAY",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "G707C7ENWP",
+    "from": "K8NYYJ3AAY",
+    "to": "NF38W7NWW3",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "WPKVG1TM0F",
+    "from": "NF38W7NWW3",
+    "to": "ZNY2W3N4F1",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "TZ9AW5YHMX",
+    "from": "ZNY2W3N4F1",
+    "to": "NF38W7NWW3",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

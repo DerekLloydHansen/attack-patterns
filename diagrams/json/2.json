@@ -1,0 +1,235 @@
+{
+ "format": "vapor-file",
+ "seal": "9abedf2c29d8d623",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "XSH6-WWMW",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.874Z",
+  "modified": "2026-12-30T17:02:21.874Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "2. Security Question Bypass",
+  "author": "",
+  "objective": "Take over Kofi's email account by resetting its password.",
+  "cia": [
+   "C",
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-50: Password Recovery Exploitation",
+  "description": "An attacker wants to get into Kofi's email, because many other accounts send their password resets there. The email service lets anyone who can answer two security questions choose a new password. The answers are supposed to be secret, but Kofi has posted the name of a first pet and a hometown on public social media. The attacker reads the posts, types the answers into the recovery form and sets a new password. The attacker can now read and send Kofi's mail, and Kofi is locked out, so confidentiality, integrity and availability are all breached. Random answers kept in a password manager, or recovery that needs a second factor, would prevent this.",
+  "steps": [
+   {
+    "id": "15DKDFFYWE",
+    "text": "Kofi posts about a childhood pet and hometown on a public social media page.",
+    "marks": [
+     {
+      "id": "4QM88TD10G",
+      "on": "ZCDXVGYSWS"
+     }
+    ]
+   },
+   {
+    "id": "EYP5BY4BNE",
+    "text": "The attacker reads the posts and finds the answers to Kofi's security questions.",
+    "marks": [
+     {
+      "id": "C5KD7BZR7D",
+      "on": "NPEMQ7H7GH"
+     }
+    ]
+   },
+   {
+    "id": "2AXNQ3Q3NN",
+    "text": "The attacker opens the \"Forgot password?\" form for Kofi's email and types in those answers.",
+    "marks": [
+     {
+      "id": "HFK1SWAQK5",
+      "on": "2SP3QCHFDN"
+     }
+    ]
+   },
+   {
+    "id": "YZBZHVWYR4",
+    "text": "The answers match, so the email service lets the attacker set a new password, which locks Kofi out.",
+    "marks": [
+     {
+      "id": "E7W7NMJPSS",
+      "on": "1924M4ANYA"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "R5HNSZVCNT",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Kofi",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZG9QN21D45",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "RGY0AD4R7Y",
+    "icon": "webpage",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "Social",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "E4PM7MKCXH",
+    "icon": "attacker",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "3A59PPKVZ8",
+    "icon": "webpage",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Email",
+    "color": "",
+    "ann": [
+     {
+      "id": "6Z2YM5TX28",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "7FP64H0XC7",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CIA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "JGS42TTXHG",
+    "icon": "pii",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "ZCDXVGYSWS"
+   },
+   {
+    "id": "X2PH8V21YW",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "NPEMQ7H7GH"
+   },
+   {
+    "id": "AKCHW56WW0",
+    "icon": "pii",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RHTSNXR5HW",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "2SP3QCHFDN"
+   },
+   {
+    "id": "290QT1XMGG",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "1924M4ANYA"
+   }
+  ],
+  "edges": [
+   {
+    "id": "ZCDXVGYSWS",
+    "from": "R5HNSZVCNT",
+    "to": "RGY0AD4R7Y",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "NPEMQ7H7GH",
+    "from": "E4PM7MKCXH",
+    "to": "RGY0AD4R7Y",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "2SP3QCHFDN",
+    "from": "E4PM7MKCXH",
+    "to": "3A59PPKVZ8",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "1924M4ANYA",
+    "from": "3A59PPKVZ8",
+    "to": "E4PM7MKCXH",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,259 @@
+{
+ "format": "vapor-file",
+ "seal": "a8408fe3e47312f5",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "65Y5-7D63",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.627Z",
+  "modified": "2026-12-30T17:02:22.627Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "88. Supply Chain Interdiction",
+  "author": "",
+  "objective": "Get inside a company's network with a router that was tampered with on its way.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-439: Manipulation During Distribution",
+  "description": "An attacker wants a lasting way into Acme's network, which is well defended against attacks from outside. New equipment is trusted from the moment it arrives. The attacker has a helper at a shipping hub and pulls out a router that is on its way to Acme. They open the box, add a chip smaller than a coin that can read and send traffic, and close the box with a copied seal. Acme's staff see a normal package and install the router. The chip starts to send information to the attacker, which breaches confidentiality. Nobody could find it by looking at the router. The seal number would have shown that something was wrong, because it did not match the maker's shipping record. A firewall alert about a router that contacts unknown servers is a second chance to catch it.",
+  "steps": [
+   {
+    "id": "RGYN0ZB8Y7",
+    "text": "The router leaves the factory, and the attacker takes the package aside at a shipping hub.",
+    "marks": [
+     {
+      "id": "PTS3RZ7ECY",
+      "on": "KJYCYW60AY"
+     }
+    ]
+   },
+   {
+    "id": "S65935Q74V",
+    "text": "The attacker opens it, adds a tiny chip to the circuit board and closes it with a look-alike seal.",
+    "marks": [
+     {
+      "id": "WCMF60BESV",
+      "on": "YQNT765B8J"
+     }
+    ]
+   },
+   {
+    "id": "F3YD9V6WQA",
+    "text": "The package arrives at Acme on time and looks untouched.",
+    "marks": [
+     {
+      "id": "NQ983EPB7N",
+      "on": "SKGWF7BPSZ"
+     }
+    ]
+   },
+   {
+    "id": "ARJ6AFSEXE",
+    "text": "Staff do not compare the seal number with the maker's record, and they install the router.",
+    "marks": [
+     {
+      "id": "659WXPDV83",
+      "on": "S2R44866KE"
+     }
+    ]
+   },
+   {
+    "id": "ZVNQX7BYRD",
+    "text": "The hidden chip contacts the attacker and passes on network traffic.",
+    "marks": [
+     {
+      "id": "8CQXY6445R",
+      "on": "AENFMTMFQJ"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "7CYGM0Z6RQ",
+    "icon": "building",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Router maker",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "YQNT765B8J",
+    "icon": "attacker",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "ND36H2JHQY",
+    "icon": "user",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Acme staff",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MB67P7C08Y",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "REF9625F4A",
+    "icon": "router",
+    "x": 822,
+    "y": 340,
+    "size": 64,
+    "label": "Acme's new router",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "GQ73SC1A4G",
+      "icon": "cpu",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "HX9ANMZ2NS",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "Q74WAN00E6",
+    "icon": "router",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "KJYCYW60AY"
+   },
+   {
+    "id": "NW44T6GNMB",
+    "icon": "router",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WHXVE71H43",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "SKGWF7BPSZ"
+   },
+   {
+    "id": "YD9DXNHWM5",
+    "icon": "router",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KR4RJBSFGZ",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "S2R44866KE"
+   },
+   {
+    "id": "CVZQPBMQH7",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "A1M0NH9926",
+      "icon": "cloaked",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "AENFMTMFQJ"
+   }
+  ],
+  "edges": [
+   {
+    "id": "KJYCYW60AY",
+    "from": "7CYGM0Z6RQ",
+    "to": "YQNT765B8J",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "SKGWF7BPSZ",
+    "from": "YQNT765B8J",
+    "to": "ND36H2JHQY",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "S2R44866KE",
+    "from": "ND36H2JHQY",
+    "to": "REF9625F4A",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "AENFMTMFQJ",
+    "from": "REF9625F4A",
+    "to": "YQNT765B8J",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

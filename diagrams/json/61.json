@@ -1,0 +1,277 @@
+{
+ "format": "vapor-file",
+ "seal": "ac0e00eb44df9cb7",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "VPP7-Y7J9",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.387Z",
+  "modified": "2026-12-30T17:02:22.387Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "61. Persistence at Logon",
+  "author": "",
+  "objective": "Keep control of Rafael's laptop after it restarts.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-564: Run Software at Logon",
+  "description": "An attacker has a program running on Rafael's laptop and wants to keep it there. Nothing would start it again after a restart. The Run key in the Windows registry lists programs that start by themselves, and any user can edit their own list. The attacker adds an entry with the harmless name \"WindowsUpdater\" that points to the program. Rafael notices that the laptop is slow and restarts it. Windows works through the list and launches the attacker's program again. The attacker can still read and change Rafael's files, which breaches confidentiality and integrity. Checking the startup list for unsigned programs in unusual folders reveals the fake entry.",
+  "steps": [
+   {
+    "id": "TET4QCBG8D",
+    "text": "The attacker's program is running on Rafael's laptop, but it would not survive a restart.",
+    "marks": [
+     {
+      "id": "WXZQ34RVME",
+      "on": "V3DCJQWRKH"
+     }
+    ]
+   },
+   {
+    "id": "B2QC2J2XEV",
+    "text": "The attacker adds the program to the Windows startup list (the Run key) under the name \"WindowsUpdater\".",
+    "marks": [
+     {
+      "id": "S50G0YTQN9",
+      "on": "FEY1GEJX8A"
+     }
+    ]
+   },
+   {
+    "id": "V08DR1HBVE",
+    "text": "Rafael restarts the laptop, which seems to clean things up.",
+    "marks": [
+     {
+      "id": "1CBSPAVSB5",
+      "on": "R8Z96NPBQ2"
+     }
+    ]
+   },
+   {
+    "id": "W90C9HVX2B",
+    "text": "Windows starts everything on the list, including the attacker's program.",
+    "marks": [
+     {
+      "id": "W5RPRBXNRK",
+      "on": "N91SJRXV6W"
+     }
+    ]
+   },
+   {
+    "id": "YXY69AC0TK",
+    "text": "The program connects to the attacker again.",
+    "marks": [
+     {
+      "id": "FVPWQ3PK2R",
+      "on": "F3GR70E8BX"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "CSSECHM6CY",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "RVK2506MBS",
+    "icon": "computer",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Rafael's laptop",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "DRF3KNAXRK",
+      "icon": "virus",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "A2BR7JBDH9",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "T3TV13XDK4",
+    "icon": "database",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Windows startup list",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "2GNJDYQ6SG",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "0WM3XR7S22",
+    "icon": "user",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Rafael",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "C24T4ZP3CA",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "VP5T6DYV56",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "V3DCJQWRKH"
+   },
+   {
+    "id": "54N924F5CV",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Run key",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "X4W8RR2CKS",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "FEY1GEJX8A"
+   },
+   {
+    "id": "28EBTJ6DJR",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "6WC11VQY2X",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "N91SJRXV6W"
+   },
+   {
+    "id": "GRBNVVA6BT",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "Q6AAYG90DD",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "F3GR70E8BX"
+   }
+  ],
+  "edges": [
+   {
+    "id": "V3DCJQWRKH",
+    "from": "CSSECHM6CY",
+    "to": "RVK2506MBS",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "FEY1GEJX8A",
+    "from": "RVK2506MBS",
+    "to": "T3TV13XDK4",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "R8Z96NPBQ2",
+    "from": "0WM3XR7S22",
+    "to": "RVK2506MBS",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "N91SJRXV6W",
+    "from": "T3TV13XDK4",
+    "to": "RVK2506MBS",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "F3GR70E8BX",
+    "from": "RVK2506MBS",
+    "to": "CSSECHM6CY",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

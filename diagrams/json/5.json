@@ -1,0 +1,251 @@
+{
+ "format": "vapor-file",
+ "seal": "8b6551d1f20808de",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "W75Z-61QE",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:31.710Z",
+  "modified": "2026-12-30T17:02:31.710Z",
+  "edits": 0,
+  "browsers": [
+   "686Y"
+  ],
+  "title": "5. Network Sniffing",
+  "author": "",
+  "objective": "Capture Leila's forum password on a café's Wi-Fi.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-158: Sniffing Network Traffic",
+  "description": "Marcus wants other people's passwords and sits in a café that offers open Wi-Fi. Wi-Fi is radio, so every laptop nearby can hear every network packet. Leila logs in to a forum that still uses plain HTTP, which means that her username and password cross the room unencrypted. Marcus's laptop runs a packet capture tool that listens without sending anything, so nobody notices. Marcus picks the login out of the capture and later uses it to read Leila's private messages, which breaches confidentiality. If the forum used HTTPS on every page, Marcus would capture only scrambled bytes. A VPN would also protect Leila on Wi-Fi that she does not trust.",
+  "steps": [
+   {
+    "id": "GSAFPTKQA6",
+    "text": "Leila logs in to a forum over the café's open Wi-Fi, and the site does not use HTTPS.",
+    "marks": [
+     {
+      "id": "574YVV9K2G",
+      "on": "AAJ7CE55SP"
+     },
+     {
+      "id": "B151N0EXPP",
+      "on": "06E6NQVQQ9"
+     }
+    ]
+   },
+   {
+    "id": "52A8437SR8",
+    "text": "Marcus records every network packet in range with a capture tool and reads Leila's password in plain text.",
+    "marks": [
+     {
+      "id": "G2BQ8A6F0E",
+      "on": "6BZ19A6YDZ"
+     }
+    ]
+   },
+   {
+    "id": "RN577ZJAKJ",
+    "text": "Marcus logs in to the forum as Leila and reads her private messages.",
+    "marks": [
+     {
+      "id": "M5XKDMJ54D",
+      "on": "S21SCJA7B6"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "S6EP3S6MNX",
+    "icon": "computer",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Leila's laptop",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "AS7P89ZWNE",
+    "icon": "router",
+    "x": 458,
+    "y": 120,
+    "size": 64,
+    "label": "Open café Wi-Fi",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3SJ584PX7V",
+      "icon": "unencrypted",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "GP0HX620J9",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "13XT3J2EDP",
+    "icon": "webpage",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Forum",
+    "color": "",
+    "ann": [
+     {
+      "id": "PRRGWN8JQZ",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "4FG3ESSWA0",
+    "icon": "attacker",
+    "x": 458,
+    "y": 340,
+    "size": 64,
+    "label": "Marcus",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "N5YNZ56AEE",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "Q8JW1616FX",
+      "icon": "unencrypted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "AAJ7CE55SP"
+   },
+   {
+    "id": "XMK3T4PTHY",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "FJWKB8EEJH",
+      "icon": "unencrypted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "06E6NQVQQ9"
+   },
+   {
+    "id": "M16NVVDVDF",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "NH5M6NFC2F",
+      "icon": "monitored",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "6BZ19A6YDZ"
+   },
+   {
+    "id": "75JCZ07678",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "X1K4FZB0KW",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "S21SCJA7B6"
+   }
+  ],
+  "edges": [
+   {
+    "id": "AAJ7CE55SP",
+    "from": "S6EP3S6MNX",
+    "to": "AS7P89ZWNE",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "06E6NQVQQ9",
+    "from": "AS7P89ZWNE",
+    "to": "13XT3J2EDP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "6BZ19A6YDZ",
+    "from": "AS7P89ZWNE",
+    "to": "4FG3ESSWA0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "S21SCJA7B6",
+    "from": "4FG3ESSWA0",
+    "to": "13XT3J2EDP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

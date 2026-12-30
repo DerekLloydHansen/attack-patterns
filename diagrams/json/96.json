@@ -1,0 +1,261 @@
+{
+ "format": "vapor-file",
+ "seal": "bc147246f32e85aa",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "9H7G-4M1S",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.668Z",
+  "modified": "2026-12-30T17:02:22.668Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "96. Debug Interface Exploitation",
+  "author": "",
+  "objective": "Get a homeowner's Wi-Fi password and account through a camera.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-121: Exploit Non-Production Interfaces",
+  "description": "An attacker wants to get into a home network and notices a cheap security camera outside the front door. The factory used a serial port on the circuit board for testing, and nobody switched it off. The attacker connects an adapter to three metal pads. The camera accepts commands with full rights and no password. The attacker reads the owner's Wi-Fi password and the token for the owner's online account. Both the network and the recordings are now open, which breaches confidentiality. The maker should switch off test ports and encrypt stored secrets.",
+  "steps": [
+   {
+    "id": "ZPTBJW41N5",
+    "text": "The attacker opens the camera and connects a $5 adapter to test points on its circuit board.",
+    "marks": [
+     {
+      "id": "9J1EKJP5KN",
+      "on": "BYK7G5Z55X"
+     }
+    ]
+   },
+   {
+    "id": "6H559H38SB",
+    "text": "The camera starts and gives full control without a password. Its files hold the Wi-Fi password and an account token.",
+    "marks": [
+     {
+      "id": "2F40JVDGC3",
+      "on": "XV9Y1W5XR6"
+     }
+    ]
+   },
+   {
+    "id": "X7XGSEJ582",
+    "text": "The attacker joins the owner's home network from the street.",
+    "marks": [
+     {
+      "id": "HBSYBTCVVG",
+      "on": "BPQS0MCYJK"
+     }
+    ]
+   },
+   {
+    "id": "Q7Y3YJSE51",
+    "text": "The attacker uses the token to open the owner's online camera account.",
+    "marks": [
+     {
+      "id": "E1K56PNPGE",
+      "on": "YC81E6CJN0"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "SSC9A7JGST",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "8XVKEVX4C8",
+    "icon": "camera",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "HomeCam",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7JJ2S5JQH5",
+      "icon": "port",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "ZMBJNC62AM",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "PVC222PC30",
+    "icon": "router",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Owner's Wi-Fi",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TDSKA9CC89",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "P4GR24BTH7",
+    "icon": "cloud",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Owner's account",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XM58TKB537",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "6FYW2S5VX8",
+    "icon": "port",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "BYK7G5Z55X"
+   },
+   {
+    "id": "PE2G2KFVYN",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "XV9Y1W5XR6"
+   },
+   {
+    "id": "2Y0REQVGK6",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "XV9Y1W5XR6"
+   },
+   {
+    "id": "A5EMXK7TKP",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "XV9Y1W5XR6"
+   },
+   {
+    "id": "973XNCS7R2",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "BPQS0MCYJK"
+   },
+   {
+    "id": "NJFE1F8CBB",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "YC81E6CJN0"
+   }
+  ],
+  "edges": [
+   {
+    "id": "BYK7G5Z55X",
+    "from": "SSC9A7JGST",
+    "to": "8XVKEVX4C8",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "XV9Y1W5XR6",
+    "from": "8XVKEVX4C8",
+    "to": "SSC9A7JGST",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "BPQS0MCYJK",
+    "from": "SSC9A7JGST",
+    "to": "PVC222PC30",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "YC81E6CJN0",
+    "from": "SSC9A7JGST",
+    "to": "P4GR24BTH7",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": -125
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

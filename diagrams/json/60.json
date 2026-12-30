@@ -1,0 +1,242 @@
+{
+ "format": "vapor-file",
+ "seal": "77a7733d72c0ff14",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "7NMT-Y445",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.378Z",
+  "modified": "2026-12-30T17:02:22.378Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "60. Audit Log Manipulation",
+  "author": "",
+  "objective": "Hide a break-in by deleting its traces from the log.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-268: Audit Log Manipulation",
+  "description": "An attacker has stolen a payroll file and does not want anyone to find out. The file server writes every login and file access into an audit log, so three entries describe exactly what happened. Deleting the whole log would raise questions. The attacker is an administrator on the server and uses a tool to remove only the three entries. Days later, an investigator reads the log and sees nothing between 02:58 and 07:30. The only clue is a gap in the record numbers, which is easy to miss. The theft breaches confidentiality, and the altered log breaches integrity, because it no longer tells the truth. Sending each entry to a separate log server as soon as it is written keeps a copy that the attacker cannot reach.",
+  "steps": [
+   {
+    "id": "MYXQDQHTZ1",
+    "text": "The attacker logs in to a file server at 03:14 and copies the payroll file.",
+    "marks": [
+     {
+      "id": "92EG080TP8",
+      "on": "NV8P51QCBK"
+     }
+    ]
+   },
+   {
+    "id": "68JSGTZ9HS",
+    "text": "The server writes three entries about this into its audit log.",
+    "marks": [
+     {
+      "id": "1FS30N2F1R",
+      "on": "6JZ4CC9JKG"
+     }
+    ]
+   },
+   {
+    "id": "P4QWJ0DV0K",
+    "text": "The attacker, who has administrator rights, deletes only those three entries.",
+    "marks": [
+     {
+      "id": "RGNXBYEMNE",
+      "on": "AWTXPE6CC4"
+     }
+    ]
+   },
+   {
+    "id": "YE098B0VYM",
+    "text": "Days later an investigator reads the log and sees a normal, quiet night.",
+    "marks": [
+     {
+      "id": "F4VSYWHDCK",
+      "on": "AXW1ZP6G2G"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "TMHTHWM09S",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "ZT6FSPQVQ9",
+    "icon": "server",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "File server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "G12TWRXVN0",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "C14FBVEJ5G",
+    "icon": "custom-file",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Audit log",
+    "text": "LOG",
+    "color": "",
+    "ann": [
+     {
+      "id": "NRV63Y7ME0",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "0M6B8DPY5W",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "QM4PBKQZ3B",
+    "icon": "protector",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Investigator",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "QQ7NTNNYY9",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XPKY79PQRX",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "NV8P51QCBK"
+   },
+   {
+    "id": "QS0NDXJRXT",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "9YPV1R7H89",
+      "icon": "monitored",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "6JZ4CC9JKG"
+   },
+   {
+    "id": "TEQ734V38W",
+    "icon": "remove",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "AWTXPE6CC4"
+   },
+   {
+    "id": "5XBTJT93MG",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "AXW1ZP6G2G"
+   }
+  ],
+  "edges": [
+   {
+    "id": "NV8P51QCBK",
+    "from": "TMHTHWM09S",
+    "to": "ZT6FSPQVQ9",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "6JZ4CC9JKG",
+    "from": "ZT6FSPQVQ9",
+    "to": "C14FBVEJ5G",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "AWTXPE6CC4",
+    "from": "TMHTHWM09S",
+    "to": "C14FBVEJ5G",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "AXW1ZP6G2G",
+    "from": "QM4PBKQZ3B",
+    "to": "C14FBVEJ5G",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

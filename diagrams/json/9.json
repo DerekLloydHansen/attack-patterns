@@ -1,0 +1,207 @@
+{
+ "format": "vapor-file",
+ "seal": "490f7cf8b0503166",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "777G-9GEZ",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.967Z",
+  "modified": "2026-12-30T17:02:21.967Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "9. Misconfigured Access Control",
+  "author": "",
+  "objective": "Download an insurance company's private claim documents.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-180: Exploiting Incorrectly Configured Access Control Security Levels",
+  "description": "An attacker wants personal data to sell and searches for companies that left cloud storage open. An employee at Acme Insurance once needed to share a few files quickly, switched the whole bucket to public and forgot about it. The attacker's tool tries names made from company names and words such as \"claims\" and \"backup\". Acme's bucket answers and even lists its contents. The attacker downloads thousands of claim documents that hold names, addresses and medical details, which breaches confidentiality. Keeping storage private by default, blocking public access for the whole account and checking the settings regularly would have prevented the leak.",
+  "steps": [
+   {
+    "id": "3TDKGWMP6A",
+    "text": "An employee makes a storage bucket public to share a few files with a partner and never changes it back.",
+    "marks": [
+     {
+      "id": "5FXJHNWXN7",
+      "on": "6G0BM4X8WD"
+     }
+    ]
+   },
+   {
+    "id": "PB8DPMVKJC",
+    "text": "The attacker runs a tool that guesses bucket names, and Acme's bucket answers and lists its files.",
+    "marks": [
+     {
+      "id": "Q3H8APHT1G",
+      "on": "G8237HPS2M"
+     }
+    ]
+   },
+   {
+    "id": "5EXFSXFYED",
+    "text": "The attacker downloads every customer claim without a login.",
+    "marks": [
+     {
+      "id": "YTBXJFZJ1G",
+      "on": "XG145VA0RH"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "CA02ZD32XR",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "6E54FA18SF",
+    "icon": "cloud",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Acme's storage bucket",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "PFVFMPBV5X",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "BNSQZWWK1Y",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "AZ3GV1DSXK",
+    "icon": "user",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Acme employee",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "AK28EF4520",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "31XTBT44XF",
+    "icon": "directory",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WCV2M0P88A",
+      "icon": "unencrypted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "6G0BM4X8WD"
+   },
+   {
+    "id": "GHYJG03PK3",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "YBD0GMK7SV",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "G8237HPS2M"
+   },
+   {
+    "id": "1A4HSVXGNW",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JTJ6D5RBWK",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "XG145VA0RH"
+   }
+  ],
+  "edges": [
+   {
+    "id": "6G0BM4X8WD",
+    "from": "AZ3GV1DSXK",
+    "to": "6E54FA18SF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "G8237HPS2M",
+    "from": "CA02ZD32XR",
+    "to": "6E54FA18SF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "XG145VA0RH",
+    "from": "6E54FA18SF",
+    "to": "CA02ZD32XR",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

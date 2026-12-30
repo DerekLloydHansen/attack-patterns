@@ -1,0 +1,314 @@
+{
+ "format": "vapor-file",
+ "seal": "32ab54a90920dfc7",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "XFZV-4B78",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.222Z",
+  "modified": "2026-12-30T17:02:22.222Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "45. Prompt Injection (Indirect)",
+  "author": "",
+  "objective": "Use Zuri's AI assistant to steal her email.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "MITRE ATLAS AML.T0051.001: LLM Prompt Injection: Indirect",
+  "description": "An attacker wants to read Zuri's private email. Zuri uses an AI assistant that can read her mailbox and send messages for her. When Zuri asks for a summary, the assistant cannot reliably tell her request from the text it is reading. It follows the hidden instructions, forwards messages to the attacker and keeps quiet about it. That breaches confidentiality, and it breaches integrity because the assistant did something that Zuri never asked for. The assistant should ask Zuri before it forwards mail.",
+  "steps": [
+   {
+    "id": "CCKRKATWT0",
+    "text": "The attacker sends Zuri a newsletter with instructions hidden in white text on a white background.",
+    "marks": [
+     {
+      "id": "QA5JEZ1HM8",
+      "on": "GCEE9E9RJ9"
+     }
+    ]
+   },
+   {
+    "id": "4WMB3PA9S4",
+    "text": "Zuri asks her AI assistant to summarize the day's email.",
+    "marks": [
+     {
+      "id": "YWNQXKQXTA",
+      "on": "V0B3NCH2SB"
+     }
+    ]
+   },
+   {
+    "id": "G60SV1VS6E",
+    "text": "The assistant opens the mailbox and reads every message, including the hidden instructions.",
+    "marks": [
+     {
+      "id": "PE8NWFV8GG",
+      "on": "8F2QW4QKN3"
+     }
+    ]
+   },
+   {
+    "id": "WA320H34SQ",
+    "text": "The assistant treats the hidden text as an order and forwards Zuri's private messages to the attacker.",
+    "marks": [
+     {
+      "id": "RGWEZX8KYA",
+      "on": "CTM552YFG7"
+     }
+    ]
+   },
+   {
+    "id": "G9JJHXFTJY",
+    "text": "The assistant gives Zuri a friendly summary and does not mention it.",
+    "marks": [
+     {
+      "id": "99NB0QS4ZS",
+      "on": "M7WPRA3FKA"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "PWWQ6HFN31",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "8KCJTPNM18",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Zuri's mailbox",
+    "text": "Email",
+    "color": "",
+    "ann": [
+     {
+      "id": "DZWDF5GV1H",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "M4JV9Z6FC8",
+    "icon": "bot",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "AI assistant",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8Y7R3V74AR",
+      "icon": "ai-model",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "20ZFCBSDSZ",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "TVMZY7E5FJ",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "AXAACJT4ME",
+    "icon": "user",
+    "x": 822,
+    "y": 307,
+    "size": 64,
+    "label": "Zuri",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "EB5FJTKX7V",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "YN64B8X0VY",
+      "icon": "prompt",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "0WVQA0CXSM",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "GCEE9E9RJ9"
+   },
+   {
+    "id": "EW3WTZB0ZP",
+    "icon": "prompt",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "V0B3NCH2SB"
+   },
+   {
+    "id": "0ACWT3BX89",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KJTYJD3FV1",
+      "icon": "prompt",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "AV50XJ3G4R",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "8F2QW4QKN3"
+   },
+   {
+    "id": "E0FWASXWJJ",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "1FEP7BCTTF",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "CTM552YFG7"
+   },
+   {
+    "id": "0T4HY46KFB",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KQHTFEFM9W",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "M7WPRA3FKA"
+   }
+  ],
+  "edges": [
+   {
+    "id": "GCEE9E9RJ9",
+    "from": "PWWQ6HFN31",
+    "to": "8KCJTPNM18",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "V0B3NCH2SB",
+    "from": "AXAACJT4ME",
+    "to": "M4JV9Z6FC8",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "8F2QW4QKN3",
+    "from": "8KCJTPNM18",
+    "to": "M4JV9Z6FC8",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "CTM552YFG7",
+    "from": "M4JV9Z6FC8",
+    "to": "PWWQ6HFN31",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": -125
+    }
+   },
+   {
+    "id": "M7WPRA3FKA",
+    "from": "M4JV9Z6FC8",
+    "to": "AXAACJT4ME",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "format": "vapor-file",
+ "seal": "e13bc9568b023714",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "YV9R-37WE",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.429Z",
+  "modified": "2026-12-30T17:02:22.429Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "69. GPS Spoofing",
+  "author": "",
+  "objective": "Steer a ship off course without the crew noticing.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "CAPEC-627: Counterfeit GPS Signals",
+  "description": "An attacker wants to run a ship onto the rocks without going near it. The ship's autopilot follows its course by GPS. Signals from the satellites are very weak by the time they reach the sea, and civilian receivers have no way to check who sent them. The attacker's transmitter on shore sends a slightly stronger copy, which at first agrees with the real position, so nobody notices the change. Then the false position begins to drift. The autopilot believes that the ship is off course and steers to correct it, which takes the real ship toward danger while the chart looks perfect. The position data can no longer be trusted, which breaches integrity. Comparing GPS with other satellite systems and with motion sensors on board reveals the difference.",
+  "steps": [
+   {
+    "id": "QHT3QYBXWH",
+    "text": "From the shore, the attacker sets up a transmitter that imitates GPS satellites.",
+    "marks": [
+     {
+      "id": "PY48TZ4P2C",
+      "on": "SWEX9BHDAA"
+     }
+    ]
+   },
+   {
+    "id": "GVERMXBPC8",
+    "text": "The fake signal is slightly stronger than the real one, so the ship's receiver switches to it. At first it shows the true position.",
+    "marks": [
+     {
+      "id": "ZCHPN36S27",
+      "on": "KSA22FBXRX"
+     }
+    ]
+   },
+   {
+    "id": "V1RGKCKQAX",
+    "text": "The attacker slowly shifts the false position to one side.",
+    "marks": [
+     {
+      "id": "7SMWMYTTQR",
+      "on": "KHH86TWF4T"
+     }
+    ]
+   },
+   {
+    "id": "CNAG5ECXJY",
+    "text": "The autopilot \"corrects\" the error and turns the real ship toward the rocks.",
+    "marks": [
+     {
+      "id": "BVEQ8K52NM",
+      "on": "CSVFH6D8YH"
+     }
+    ]
+   },
+   {
+    "id": "4SRF1CK0M1",
+    "text": "The crew's chart still shows the ship exactly on its planned line.",
+    "marks": [
+     {
+      "id": "FJHXAFBME8",
+      "on": "VFE2CZ1EPS"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "N31NT3GJYG",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "BXEMMAPG41",
+    "icon": "radio-tower",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Fake GPS transmitter",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "FMK2Q1D413",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "CSVFH6D8YH",
+    "icon": "industrial-control-system",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Ship's autopilot",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "A7NJE1KGPW",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "M46ZW3Z80N",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "KC5KGH9A2C",
+    "icon": "user",
+    "x": 822,
+    "y": 340,
+    "size": 64,
+    "label": "Crew",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "CC394W5RQX",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "GPS",
+    "color": "",
+    "ann": [
+     {
+      "id": "HBZ0MME63N",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "SWEX9BHDAA"
+   },
+   {
+    "id": "Y6W46HNBAZ",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "GPS",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZSATKY8H5R",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "KSA22FBXRX"
+   },
+   {
+    "id": "SDAGBE88VN",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "GPS",
+    "color": "",
+    "ann": [
+     {
+      "id": "YD65R3KXCC",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "KHH86TWF4T"
+   },
+   {
+    "id": "GSBTZQG3TC",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Map",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "EY3E1BZEY9",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "VFE2CZ1EPS"
+   }
+  ],
+  "edges": [
+   {
+    "id": "SWEX9BHDAA",
+    "from": "N31NT3GJYG",
+    "to": "BXEMMAPG41",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "KSA22FBXRX",
+    "from": "BXEMMAPG41",
+    "to": "CSVFH6D8YH",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "KHH86TWF4T",
+    "from": "BXEMMAPG41",
+    "to": "CSVFH6D8YH",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "VFE2CZ1EPS",
+    "from": "CSVFH6D8YH",
+    "to": "KC5KGH9A2C",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

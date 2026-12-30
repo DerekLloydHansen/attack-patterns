@@ -1,0 +1,250 @@
+{
+ "format": "vapor-file",
+ "seal": "fb96755f2bb7d8d1",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "Q7AA-MYGB",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.311Z",
+  "modified": "2026-12-30T17:02:22.311Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "51. HTTP Cookie Theft",
+  "author": "",
+  "objective": "Learn which medicine Keiko takes and use it to trick her.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-31: Accessing/Intercepting/Modifying HTTP Cookies",
+  "description": "An attacker wants to cheat people with messages that sound real. An online pharmacy remembers recent searches in a cookie. This cookie does not log anyone in, so nobody thought that it needed protection, but it holds the name of a medicine and an email address. The attacker breaks into the small company that supplies the pharmacy's chat window and adds a few lines to its script. The script runs on every page and copies the cookie. The attacker now knows that Keiko uses insulin, which breaches confidentiality, and writes to her about her \"order\". She believes it, because only her pharmacy should know. The pharmacy should keep health details on its server, store only a random number in the cookie and block scripts from reading it.",
+  "steps": [
+   {
+    "id": "3885J9GA2R",
+    "text": "Keiko searches for insulin, and the pharmacy saves her recent searches in a cookie in her browser.",
+    "marks": [
+     {
+      "id": "MBHZ5KYB4M",
+      "on": "3T3JFPAW32"
+     }
+    ]
+   },
+   {
+    "id": "GG2KY3D8AG",
+    "text": "The attacker hides a script in the pharmacy's chat window, which another company supplies.",
+    "marks": [
+     {
+      "id": "EWXSBM7QX2",
+      "on": "25V6T2BVBF"
+     }
+    ]
+   },
+   {
+    "id": "X335Z5K59W",
+    "text": "The script runs in Keiko's browser, reads the cookie and sends it to the attacker.",
+    "marks": [
+     {
+      "id": "EZQSG57PE6",
+      "on": "FFE6GGVEST"
+     }
+    ]
+   },
+   {
+    "id": "WZWR854GSJ",
+    "text": "The attacker poses as the pharmacy, mentions her insulin order and gets her card details.",
+    "marks": [
+     {
+      "id": "NTJMWW8RB6",
+      "on": "7PM3HW0M68"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "29FSZAWSAW",
+    "icon": "attacker",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "5NHA0S13CF",
+    "icon": "webpage",
+    "x": 328,
+    "y": 120,
+    "size": 64,
+    "label": "Online pharmacy",
+    "text": "Pharmacy",
+    "color": "",
+    "ann": [
+     {
+      "id": "QQX0P1Z2T8",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "F9QZ9NQ9F1",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "VNDZMH28GX",
+    "icon": "user",
+    "x": 536,
+    "y": 340,
+    "size": 64,
+    "label": "Keiko",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "8W85EV5SS7",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Insulin",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "FJJ0GK702W",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "3T3JFPAW32"
+   },
+   {
+    "id": "V4AT2ZQK4H",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "STR5KWFTS9",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "25V6T2BVBF"
+   },
+   {
+    "id": "KGYDX4XTVJ",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Insulin",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "FP8AWD95F6",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "FFE6GGVEST"
+   },
+   {
+    "id": "X5CAFKDCV4",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "2NZ6KTY6V5",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "7PM3HW0M68"
+   },
+   {
+    "id": "KAPNVBDCXD",
+    "icon": "financial-information",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "7PM3HW0M68"
+   }
+  ],
+  "edges": [
+   {
+    "id": "3T3JFPAW32",
+    "from": "5NHA0S13CF",
+    "to": "VNDZMH28GX",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "25V6T2BVBF",
+    "from": "29FSZAWSAW",
+    "to": "5NHA0S13CF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "FFE6GGVEST",
+    "from": "VNDZMH28GX",
+    "to": "29FSZAWSAW",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "7PM3HW0M68",
+    "from": "29FSZAWSAW",
+    "to": "VNDZMH28GX",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "format": "vapor-file",
+ "seal": "5d5775abbd1b3fec",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "ADVH-KKJA",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.403Z",
+  "modified": "2026-12-30T17:02:22.403Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "64. USB-Based Attack",
+  "author": "",
+  "objective": "Run a program on a company laptop without going online.",
+  "cia": [
+   "C",
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-457: USB Memory Attacks",
+  "description": "An attacker wants to get into a company whose network is well protected. The attacker leaves a USB stick in the parking lot with a label that makes people curious. Wendy picks it up and plugs it into her work laptop, partly to help its owner. A chip inside tells the laptop that it is a keyboard, and laptops accept a new keyboard without asking. In a few seconds it opens a command window and types commands that download the attacker's program. The program has the same access as Wendy, so the attacker can read, change or delete her files, which breaches confidentiality, integrity and availability. Nobody should plug in a device they have found.",
+  "steps": [
+   {
+    "id": "WQNN39T2B9",
+    "text": "The attacker drops a USB stick labeled \"Payroll Q3 - Confidential\" in the company's parking lot.",
+    "marks": [
+     {
+      "id": "6N3WD9BRXP",
+      "on": "3G6BBF36C4"
+     }
+    ]
+   },
+   {
+    "id": "J9AM6PREMA",
+    "text": "Wendy finds it and plugs it into her work laptop to see whose it is.",
+    "marks": [
+     {
+      "id": "2ZEER6YHA7",
+      "on": "EPHAMBRB9M"
+     }
+    ]
+   },
+   {
+    "id": "XRJP3VZA1P",
+    "text": "The stick tells the laptop that it is a keyboard and types commands faster than any person could.",
+    "marks": [
+     {
+      "id": "MYCR43RD84",
+      "on": "ZF13ER681Z"
+     }
+    ]
+   },
+   {
+    "id": "VWW350CB3B",
+    "text": "The commands download and run the attacker's program, which gives the attacker control.",
+    "marks": [
+     {
+      "id": "CMDJ503YGB",
+      "on": "FVWFFQQPCF"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "KCRR1S95A9",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "R6W845MSJ9",
+    "icon": "user",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Wendy",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MREDX7V9H9",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "ZF13ER681Z",
+    "icon": "computer",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Wendy's work laptop",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZFDREFV0GX",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CIA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "DFXZ7AFFJ5",
+    "icon": "usb",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "C5G57PCE2H",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "3G6BBF36C4"
+   },
+   {
+    "id": "7RRTD16Y0V",
+    "icon": "usb",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "K45REJE8TJ",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "EPHAMBRB9M"
+   },
+   {
+    "id": "BP9EKRXS8H",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "212W5NA2G3",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "FVWFFQQPCF"
+   }
+  ],
+  "edges": [
+   {
+    "id": "3G6BBF36C4",
+    "from": "KCRR1S95A9",
+    "to": "R6W845MSJ9",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "EPHAMBRB9M",
+    "from": "R6W845MSJ9",
+    "to": "ZF13ER681Z",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "FVWFFQQPCF",
+    "from": "ZF13ER681Z",
+    "to": "KCRR1S95A9",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,353 @@
+{
+ "format": "vapor-file",
+ "seal": "8cb27d7bf73324e5",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "G36W-QZR9",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.561Z",
+  "modified": "2026-12-30T17:02:22.561Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "79. DNS Rebinding",
+  "author": "",
+  "objective": "Read and change the settings of a victim's home router.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-275: DNS Rebinding",
+  "description": "An attacker wants to get into home routers, which cannot be reached from the internet. A browser inside the home can reach them, but it normally stops a script from one site from reading another. So the attacker makes the router look like the same site. The victim opens ads.example and its script starts. The attacker's DNS server makes each answer valid for only one second, and at the next lookup the name points to the router. The browser compares only names, so the script may now use the router's admin page, which asks for no password. This breaches confidentiality and integrity. A router that refuses requests addressed to any other name is safe.",
+  "steps": [
+   {
+    "id": "YCHNMW1MPJ",
+    "text": "The attacker runs both the website ads.example and the DNS server that says where to find it.",
+    "marks": [
+     {
+      "id": "YX961648X5",
+      "on": "QZPJ9TTDKC"
+     },
+     {
+      "id": "0RSDFCSMHT",
+      "on": "6WWARTBJ15"
+     }
+    ]
+   },
+   {
+    "id": "TN76XT2S94",
+    "text": "The victim opens the site and receives its script, which keeps running in the browser.",
+    "marks": [
+     {
+      "id": "YHMRVS8NHF",
+      "on": "W9TDG3TRT1"
+     }
+    ]
+   },
+   {
+    "id": "VR4HCXWEXQ",
+    "text": "When the browser looks up ads.example again, the attacker's DNS server answers with the address of the victim's own router.",
+    "marks": [
+     {
+      "id": "E7QG80NHS8",
+      "on": "JH6M9BBN1M"
+     }
+    ]
+   },
+   {
+    "id": "GV6HXFGZ1Y",
+    "text": "The browser thinks that the router is still ads.example, so it lets the script read and change the router's settings.",
+    "marks": [
+     {
+      "id": "447549S8RS",
+      "on": "TY335MZ992"
+     }
+    ]
+   },
+   {
+    "id": "GQMDE0NNY0",
+    "text": "The script sends the router's settings to the attacker.",
+    "marks": [
+     {
+      "id": "XD3G7JCRAM",
+      "on": "JW0BFMJBCT"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "DPEMYX10T5",
+    "icon": "server",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Attacker's DNS server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KKRJEYXAQF",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "KWN5D6E426",
+    "icon": "computer",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Victim's browser",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "5VXRRTHB9H",
+    "icon": "router",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Home router",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "QW87B0M40K",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "68R1VHGT57",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "MH83PECPMP",
+    "icon": "attacker",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "8B1AV636QR",
+    "icon": "webpage",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "ads.example",
+    "text": "Ads",
+    "color": "",
+    "ann": [
+     {
+      "id": "0KCKXJDV7Z",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "WNJ8RSZ5SG",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "DNS",
+    "color": "",
+    "ann": [],
+    "on": "QZPJ9TTDKC"
+   },
+   {
+    "id": "QMT4Y7631W",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "8K60PGVWAW",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "6WWARTBJ15"
+   },
+   {
+    "id": "JFRDDZ4DP9",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "0E9ZWWPPG6",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "W9TDG3TRT1"
+   },
+   {
+    "id": "YH4MPNQ7B3",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "DNS",
+    "color": "",
+    "ann": [
+     {
+      "id": "WWDV279NRX",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "JH6M9BBN1M"
+   },
+   {
+    "id": "EPAR2RCGFE",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "GMVM1EFQF6",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "TY335MZ992"
+   },
+   {
+    "id": "2NBC38Z22D",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "TY335MZ992"
+   },
+   {
+    "id": "3QMXPBG4ZQ",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "NRZ7671Y34",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "JW0BFMJBCT"
+   }
+  ],
+  "edges": [
+   {
+    "id": "QZPJ9TTDKC",
+    "from": "MH83PECPMP",
+    "to": "DPEMYX10T5",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "6WWARTBJ15",
+    "from": "MH83PECPMP",
+    "to": "8B1AV636QR",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "W9TDG3TRT1",
+    "from": "8B1AV636QR",
+    "to": "KWN5D6E426",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "JH6M9BBN1M",
+    "from": "DPEMYX10T5",
+    "to": "KWN5D6E426",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "TY335MZ992",
+    "from": "KWN5D6E426",
+    "to": "5VXRRTHB9H",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "JW0BFMJBCT",
+    "from": "KWN5D6E426",
+    "to": "MH83PECPMP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "format": "vapor-file",
+ "seal": "c203cc226a202b63",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "Y50D-R672",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.905Z",
+  "modified": "2026-12-30T17:02:21.905Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "4. Inducing Account Lockout",
+  "author": "",
+  "objective": "Stop a company's employees from submitting payroll before the deadline.",
+  "cia": [
+   "A"
+  ],
+  "attackType": "CAPEC-2: Inducing Account Lockout",
+  "description": "An attacker wants to disrupt Acme on the day payroll closes. The payroll portal locks an account for 30 minutes after five wrong passwords. That rule also lets any stranger lock out an employee whose username they know. Acme's usernames follow a simple pattern, so the attacker builds the full list from the public staff directory. A script enters five bad passwords for each account and repeats every half hour. Employees cannot log in to submit their hours, which breaches availability. Slowing down the guesser, instead of locking the owner out, avoids this.",
+  "steps": [
+   {
+    "id": "5YA0628FC4",
+    "text": "The attacker copies employee names from the public directory and works out their usernames.",
+    "marks": [
+     {
+      "id": "C8FS6HRN97",
+      "on": "B9GQ2H8D4J"
+     }
+    ]
+   },
+   {
+    "id": "ZG5XP52S6X",
+    "text": "The night before payroll closes, a script sends five wrong passwords to every account.",
+    "marks": [
+     {
+      "id": "9C1556W45K",
+      "on": "DTCNV1D7TY"
+     }
+    ]
+   },
+   {
+    "id": "Z12YKEBHK2",
+    "text": "The portal locks each account for 30 minutes after five failures, and the script starts again when the locks expire.",
+    "marks": [
+     {
+      "id": "WWY9S5C3Y9",
+      "on": "55CY2SVGVH"
+     }
+    ]
+   },
+   {
+    "id": "S85AZZZ00X",
+    "text": "In the morning, employees type the right passwords but are refused, and payroll closes without their hours.",
+    "marks": [
+     {
+      "id": "38FJC1YVZ2",
+      "on": "51ZFZANSF0"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "VEWBTG7JCD",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "N7S3VX8C90",
+    "icon": "webpage",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Public staff directory",
+    "text": "Staff",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "55CY2SVGVH",
+    "icon": "webpage",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Payroll",
+    "color": "",
+    "ann": [
+     {
+      "id": "DMYG5NAZR5",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "2S2NVA2PKC",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "A",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "5ZP65EHZ4V",
+    "icon": "user",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "312 employees",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "TYFRDBBQDZ",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "B9GQ2H8D4J"
+   },
+   {
+    "id": "V6BC8DSZ2A",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TS7X4RE20H",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "DTCNV1D7TY"
+   },
+   {
+    "id": "PG73T5S9BZ",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3HCCQW5M5J",
+      "icon": "stop",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "51ZFZANSF0"
+   }
+  ],
+  "edges": [
+   {
+    "id": "B9GQ2H8D4J",
+    "from": "VEWBTG7JCD",
+    "to": "N7S3VX8C90",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "DTCNV1D7TY",
+    "from": "VEWBTG7JCD",
+    "to": "55CY2SVGVH",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "51ZFZANSF0",
+    "from": "5ZP65EHZ4V",
+    "to": "55CY2SVGVH",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

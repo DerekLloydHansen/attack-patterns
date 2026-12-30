@@ -1,0 +1,249 @@
+{
+ "format": "vapor-file",
+ "seal": "e85038b14fbf576f",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "NBGT-BTA9",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:10:57.347Z",
+  "modified": "2026-12-30T17:10:57.347Z",
+  "edits": 0,
+  "browsers": [
+   "S0YH"
+  ],
+  "title": "91. TOCTOU Race Condition",
+  "author": "",
+  "objective": "Create an all-powerful account on a shared Linux computer.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "CAPEC-29: Leveraging Time-of-Check and Time-of-Use (TOCTOU) Race Conditions",
+  "description": "Felix has an ordinary account and wants full control of the computer. A backup tool runs as root, the all-powerful account, and will save data for any user. It checks that the file belongs to that user, and then it writes. In the tiny gap between the two, Felix replaces report.txt with a link to the file that lists the system's accounts. The data ends up in that file and creates a new root account. This breaches integrity. The tool should open the file once, then check and write that open file.",
+  "steps": [
+   {
+    "id": "NWFK1095K4",
+    "text": "Felix asks the backup tool to save some data into report.txt.",
+    "marks": [
+     {
+      "id": "PCGK2M4SAA",
+      "on": "H73GAA5W15"
+     }
+    ]
+   },
+   {
+    "id": "ZYBCH35FQW",
+    "text": "The tool checks that report.txt belongs to Felix, and it does.",
+    "marks": [
+     {
+      "id": "QY1DRPCNY0",
+      "on": "NBSD2BVHX3"
+     }
+    ]
+   },
+   {
+    "id": "CYE08V5D9M",
+    "text": "Before the tool starts to write, Felix replaces report.txt with a link, a shortcut that leads to the system's account file.",
+    "marks": [
+     {
+      "id": "6VTPZV4H22",
+      "on": "61SCQWXXT0"
+     }
+    ]
+   },
+   {
+    "id": "58XRYJJ2TZ",
+    "text": "The tool writes the data to \"report.txt\", but the shortcut sends it into the account file. The data adds a new account with full rights.",
+    "marks": [
+     {
+      "id": "M7T6K48TZV",
+      "on": "X5BTYXESGT"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "KPVDQR6SZ9",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Felix",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "Y9GQCJHNCW",
+    "icon": "software",
+    "x": 536,
+    "y": 120,
+    "size": 64,
+    "label": "Backup tool (root)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "N7DNZ2YPSY",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "J2KQJGM8BN",
+    "icon": "custom-file",
+    "x": 120,
+    "y": 362,
+    "size": 64,
+    "label": "report.txt",
+    "text": "TXT",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "CP3QPQ826M",
+    "icon": "database",
+    "x": 536,
+    "y": 362,
+    "size": 64,
+    "label": "System's account file",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MHC58WGS9H",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "NVV415HP2V",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "H73GAA5W15"
+   },
+   {
+    "id": "E56C4Y53Z3",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "4SE23PW28V",
+      "icon": "wait",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "NBSD2BVHX3"
+   },
+   {
+    "id": "THPDF8K7B3",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Link",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7NMZ8F1QPJ",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "Y7W3ZZAY5V",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "61SCQWXXT0"
+   },
+   {
+    "id": "N9S9KR6C2M",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "0A7RKAFTMP",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "X5BTYXESGT"
+   }
+  ],
+  "edges": [
+   {
+    "id": "H73GAA5W15",
+    "from": "KPVDQR6SZ9",
+    "to": "Y9GQCJHNCW",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "NBSD2BVHX3",
+    "from": "Y9GQCJHNCW",
+    "to": "J2KQJGM8BN",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "61SCQWXXT0",
+    "from": "KPVDQR6SZ9",
+    "to": "J2KQJGM8BN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "X5BTYXESGT",
+    "from": "J2KQJGM8BN",
+    "to": "CP3QPQ826M",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

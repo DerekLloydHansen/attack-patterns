@@ -1,0 +1,235 @@
+{
+ "format": "vapor-file",
+ "seal": "9b0d1814f9bc733d",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "YSAJ-WRCP",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.164Z",
+  "modified": "2026-12-30T17:02:22.164Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "36. Amplification DDoS",
+  "author": "",
+  "objective": "Knock a government website offline with traffic from other people's servers.",
+  "cia": [
+   "A"
+  ],
+  "attackType": "CAPEC-490: Amplification",
+  "description": "An attacker wants to push a government website offline but does not have enough bandwidth to do it alone. Open DNS servers can multiply it. The attacker sends each one a question of about 60 bytes and forges the return address so that it looks like the website asked. The servers politely send their answers of about 3,000 bytes to the website. No single server notices anything odd, because each sees only a trickle. Together, 10,000 of them turn 0.1 gigabits per second of questions into 5 gigabits per second of answers. The website's connection can carry only one, so citizens who need a form or a payment cannot get through, which breaches availability. Networks that refuse to send packets with forged addresses stop this attack at its source.",
+  "steps": [
+   {
+    "id": "ATPHAEA53X",
+    "text": "The attacker sends small questions to thousands of open DNS servers, with the government website's address forged as the sender.",
+    "marks": [
+     {
+      "id": "AWNMEXPWB9",
+      "on": "ZQCQ6JF4JM"
+     }
+    ]
+   },
+   {
+    "id": "C4D583TYAA",
+    "text": "Every server sends its answer to the website, and each answer is about 50 times larger than the question.",
+    "marks": [
+     {
+      "id": "4DBZWAGSPY",
+      "on": "H4JJPJSQ92"
+     }
+    ]
+   },
+   {
+    "id": "AC39A0EBC8",
+    "text": "The combined answers are five times more than the website's connection can carry.",
+    "marks": [
+     {
+      "id": "KJF8ABQ4BE",
+      "on": "CDNFFP8AXY"
+     }
+    ]
+   },
+   {
+    "id": "1XT9YYGSPW",
+    "text": "Citizens cannot reach the site.",
+    "marks": [
+     {
+      "id": "376ZY0R5RW",
+      "on": "G88F92SER4"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "9X9Z84M7DM",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "AWANRDY6ZG",
+    "icon": "server",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Open DNS servers",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "9KA6CW4B1Q",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "CDNFFP8AXY",
+    "icon": "webpage",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Government website",
+    "text": "USA",
+    "color": "",
+    "ann": [
+     {
+      "id": "H7S9T3M7Y5",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "A",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "N0YSA0QNCD",
+    "icon": "user",
+    "x": 848,
+    "y": 340,
+    "size": 64,
+    "label": "Citizens",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "PPFNGTZKSQ",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "CZ2NPHHGX2",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "A77PKM3Y6A",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ZQCQ6JF4JM"
+   },
+   {
+    "id": "9Z654KB3CH",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "1Y9MSZVWG3",
+      "icon": "dos",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "5EP7DWPGBV",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "H4JJPJSQ92"
+   },
+   {
+    "id": "FAJ1N13XMX",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "T9E7TB44MF",
+      "icon": "stop",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "G88F92SER4"
+   }
+  ],
+  "edges": [
+   {
+    "id": "ZQCQ6JF4JM",
+    "from": "9X9Z84M7DM",
+    "to": "AWANRDY6ZG",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "H4JJPJSQ92",
+    "from": "AWANRDY6ZG",
+    "to": "CDNFFP8AXY",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "G88F92SER4",
+    "from": "N0YSA0QNCD",
+    "to": "CDNFFP8AXY",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

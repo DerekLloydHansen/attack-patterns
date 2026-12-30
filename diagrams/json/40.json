@@ -1,0 +1,305 @@
+{
+ "format": "vapor-file",
+ "seal": "a6189a916f3db3ed",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "Z7G3-PQ5A",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.193Z",
+  "modified": "2026-12-30T17:02:22.193Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "40. Cross-Site Request Forgery",
+  "author": "",
+  "objective": "Make Hugo's browser transfer money to the attacker.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "CAPEC-62: Cross Site Request Forgery",
+  "description": "An attacker wants to move money out of the accounts of people who are logged in to their bank. Browsers add a site's cookie to every request to that site, whichever page caused it. The attacker makes a page of cat pictures that also contains a hidden transfer form addressed to the bank, and shares the link. Hugo, still logged in to the bank in another tab, opens it. The form submits itself, the browser adds the cookie, and the bank receives what looks like a normal request from Hugo. It transfers $5,000 that Hugo never agreed to send, which breaches integrity. The bank can put a secret, random token in its own forms and refuse any transfer without it, because the cat page cannot read that token.",
+  "steps": [
+   {
+    "id": "YPRKAAJH5S",
+    "text": "Hugo logs in to the bank, which gives the browser a session cookie.",
+    "marks": [
+     {
+      "id": "0KNM42KHTV",
+      "on": "838CHQ59EQ"
+     }
+    ]
+   },
+   {
+    "id": "07ENC23EN0",
+    "text": "The attacker sets up a funny cat page with a hidden bank transfer form in it.",
+    "marks": [
+     {
+      "id": "WH72D7DM81",
+      "on": "6WY4HDP3GM"
+     }
+    ]
+   },
+   {
+    "id": "TCAJC8J7N5",
+    "text": "Hugo opens the cat page in another tab, and the page submits the hidden form by itself.",
+    "marks": [
+     {
+      "id": "BWFQBCDRW1",
+      "on": "QPN9JRGWSS"
+     }
+    ]
+   },
+   {
+    "id": "FZPKGG5H0P",
+    "text": "The browser adds the bank's cookie to the request, as it does for every request to the bank.",
+    "marks": [
+     {
+      "id": "RZS53D7A88",
+      "on": "SZDDB675AW"
+     }
+    ]
+   },
+   {
+    "id": "NRJQRFY40F",
+    "text": "The bank sees a request from a logged-in customer and sends $5,000 to the attacker.",
+    "marks": [
+     {
+      "id": "G4DWZBHARW",
+      "on": "0B88QS7XMJ"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "BQHPM7624N",
+    "icon": "computer",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Hugo's browser",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "NHQY73STJW",
+    "icon": "webpage",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Bank",
+    "color": "",
+    "ann": [
+     {
+      "id": "3XMRHP21X0",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "95C1T87Z26",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "RFAQYTSAW5",
+    "icon": "webpage",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "Cats",
+    "color": "",
+    "ann": [
+     {
+      "id": "DS4YCM98HT",
+      "icon": "disguised",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "WP5G1EC0E9",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "36D2VZCGSF",
+    "icon": "attacker",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "BNTVBR2HP1",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "838CHQ59EQ"
+   },
+   {
+    "id": "W4HFRQT9V8",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Form",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "73KPPE0A1H",
+      "icon": "cloaked",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "CRY7RWW2S9",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "6WY4HDP3GM"
+   },
+   {
+    "id": "D21F8BWP3V",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Form",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "SEWWJF7ZMQ",
+      "icon": "cloaked",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "JDDNE8C48T",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "QPN9JRGWSS"
+   },
+   {
+    "id": "FEZYQXCBDH",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Form",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "SZDDB675AW"
+   },
+   {
+    "id": "YA896CMK8X",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "SZDDB675AW"
+   },
+   {
+    "id": "H6TY54QZBP",
+    "icon": "money",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "0B88QS7XMJ"
+   }
+  ],
+  "edges": [
+   {
+    "id": "838CHQ59EQ",
+    "from": "NHQY73STJW",
+    "to": "BQHPM7624N",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "6WY4HDP3GM",
+    "from": "36D2VZCGSF",
+    "to": "RFAQYTSAW5",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "QPN9JRGWSS",
+    "from": "RFAQYTSAW5",
+    "to": "BQHPM7624N",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "SZDDB675AW",
+    "from": "BQHPM7624N",
+    "to": "NHQY73STJW",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "0B88QS7XMJ",
+    "from": "NHQY73STJW",
+    "to": "36D2VZCGSF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

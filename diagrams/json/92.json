@@ -1,0 +1,253 @@
+{
+ "format": "vapor-file",
+ "seal": "efb37fe03479abcf",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "SD7N-WJ5E",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.648Z",
+  "modified": "2026-12-30T17:02:22.648Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "92. Process Injection",
+  "author": "",
+  "objective": "Hide malicious code inside a program that everyone trusts.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-640: Inclusion of Code in Existing Process",
+  "description": "An attacker has managed to run a program on a computer and wants to stay unnoticed. An unknown program that talks to the internet would soon attract attention, but nobody looks twice at Notepad. Windows allows a program to write into the memory of another program that belongs to the same user. The attacker's program uses this to copy its code into Notepad and start it, and then it closes. From now on, everything the attacker does appears under Notepad's name. The attacker reads files and changes settings, which breaches confidentiality and integrity. The name and signature are genuine, so checking them does not help. Security tools need to watch behavior: a text editor has no reason to connect to an unknown server, and programs rarely write into each other.",
+  "steps": [
+   {
+    "id": "Z6ET0NK63E",
+    "text": "The attacker starts an unknown program, mal.exe, on a victim's computer.",
+    "marks": [
+     {
+      "id": "7Z45SMRETT",
+      "on": "89Q5QBKSHT"
+     }
+    ]
+   },
+   {
+    "id": "Y472G0ZJQ2",
+    "text": "The program writes its code into the memory of Notepad, starts it there and then closes itself.",
+    "marks": [
+     {
+      "id": "1KWA60TC46",
+      "on": "3CCDMFT3YN"
+     }
+    ]
+   },
+   {
+    "id": "HG0RDAY18Y",
+    "text": "The code inside Notepad connects to the attacker, who can now use the computer.",
+    "marks": [
+     {
+      "id": "9H64YBZ070",
+      "on": "39B2G43ZK9"
+     }
+    ]
+   },
+   {
+    "id": "KA25AFHKKK",
+    "text": "The security team sees only Notepad, a genuine Windows program, and does not look further.",
+    "marks": [
+     {
+      "id": "G6BT3P8FR0",
+      "on": "93SA5FQW91"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "X2VK4GBRGF",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "87R4SSCFFR",
+    "icon": "software",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "mal.exe",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "4FA0R0R622",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "HTDDBNFGAA",
+    "icon": "software",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "notepad.exe",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "VNWHH8VDNW",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "JVWJZTDV4N",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "PY8B37J4BC",
+    "icon": "protector",
+    "x": 822,
+    "y": 340,
+    "size": 64,
+    "label": "Security team",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "HGPWQZ274G",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "89Q5QBKSHT"
+   },
+   {
+    "id": "3DHKV7B56J",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Code",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "CYAAN38GBR",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "3CCDMFT3YN"
+   },
+   {
+    "id": "4EB9SE6EMW",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XW811W6BCJ",
+      "icon": "cloaked",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "JFGW28VXBW",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "39B2G43ZK9"
+   },
+   {
+    "id": "8ND5964ED2",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "93SA5FQW91"
+   }
+  ],
+  "edges": [
+   {
+    "id": "89Q5QBKSHT",
+    "from": "X2VK4GBRGF",
+    "to": "87R4SSCFFR",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "3CCDMFT3YN",
+    "from": "87R4SSCFFR",
+    "to": "HTDDBNFGAA",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "39B2G43ZK9",
+    "from": "HTDDBNFGAA",
+    "to": "X2VK4GBRGF",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 150
+    }
+   },
+   {
+    "id": "93SA5FQW91",
+    "from": "PY8B37J4BC",
+    "to": "HTDDBNFGAA",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

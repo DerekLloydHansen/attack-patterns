@@ -1,0 +1,254 @@
+{
+ "format": "vapor-file",
+ "seal": "3e1e726f36a55737",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "5AXY-FN8V",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.567Z",
+  "modified": "2026-12-30T17:02:22.567Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "80. Buffer Overflow",
+  "author": "",
+  "objective": "Take control of a server by sending it too much data.",
+  "cia": [
+   "C",
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-100: Overflow Buffers",
+  "description": "An attacker wants to run code on a server. One of its services stores incoming data in a small space in memory called a buffer, and it never checks whether the data fits. Close behind the buffer sits the return address, which tells the processor where to continue when the current function is done. The attacker sends more data than the buffer can hold. The first part is machine code, and the last part replaces the return address with the location of that code. When the function ends, the processor jumps straight to it. The attacker now has the same control as the service, which breaches confidentiality, integrity and availability. The service must check the size before it copies. Modern systems add guards that notice the change and stop the program.",
+  "steps": [
+   {
+    "id": "XZQ750Q69D",
+    "text": "The attacker sends 12 bytes to a service that expects 8 at most. The extra bytes are chosen with care.",
+    "marks": [
+     {
+      "id": "2VRGZTTQKZ",
+      "on": "0CJMRG30TK"
+     }
+    ]
+   },
+   {
+    "id": "S7M7ZEM72Y",
+    "text": "The service copies all 12 into its 8-byte space, so the last 4 overwrite the return address stored next to it.",
+    "marks": [
+     {
+      "id": "VSHPD9TPRR",
+      "on": "CV8PD6FQN1"
+     }
+    ]
+   },
+   {
+    "id": "CBK7P15KWS",
+    "text": "When the function ends, the changed address sends the processor to the attacker's code.",
+    "marks": [
+     {
+      "id": "KFZ4FEGA0P",
+      "on": "JY89PSYHFB"
+     }
+    ]
+   },
+   {
+    "id": "J8SPR85YVR",
+    "text": "The code runs with the service's rights and gives the attacker a command line.",
+    "marks": [
+     {
+      "id": "AJN9PSH4YS",
+      "on": "MSX3DW8NND"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "CA95EDVCDY",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "1B9ZQDTADN",
+    "icon": "software",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Network service",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8XYWXA3161",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "Z9FXZAK4YM",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CIA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "ZEKPQWQ5X9",
+    "icon": "memory-ram",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Working memory",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "DHK3Y7733R",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Code",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "X4WC3NGV25",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "Q8D5CXQBSX",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "0CJMRG30TK"
+   },
+   {
+    "id": "81NFMJM8Q6",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Code",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "6TAJPS4R7F",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "VD8Z9CPG15",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "CV8PD6FQN1"
+   },
+   {
+    "id": "EQ2G6GXXB8",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Code",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TJVPQPP5NA",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "JY89PSYHFB"
+   },
+   {
+    "id": "QBFTNCKKMS",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7FNE8QPQP1",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "MSX3DW8NND"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0CJMRG30TK",
+    "from": "CA95EDVCDY",
+    "to": "1B9ZQDTADN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "CV8PD6FQN1",
+    "from": "1B9ZQDTADN",
+    "to": "ZEKPQWQ5X9",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "JY89PSYHFB",
+    "from": "ZEKPQWQ5X9",
+    "to": "1B9ZQDTADN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "MSX3DW8NND",
+    "from": "1B9ZQDTADN",
+    "to": "CA95EDVCDY",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

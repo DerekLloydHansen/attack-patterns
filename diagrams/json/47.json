@@ -1,0 +1,208 @@
+{
+ "format": "vapor-file",
+ "seal": "259a6ff678125cca",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "Q3ES-PS0N",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.248Z",
+  "modified": "2026-12-30T17:02:22.248Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "47. Model Stealing (Extraction)",
+  "author": "",
+  "objective": "Copy a company's secret AI model by asking it questions.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "MITRE ATLAS AML.T0005.001: Replicate AI Model Behavior: Replicate Behavior from Model Outputs",
+  "description": "A competitor wants a fraud-detection model like FraudShield's without spending years and millions of dollars to build one. FraudShield never shares the model itself, but customers can send it transactions and get back a risk score. The competitor writes a script that sends 100,000 invented transactions, changes the amount, country and time each time, and records every score. This costs about $1,000. The pairs of questions and answers are then used to train a new model, which soon agrees with the original almost every time. FraudShield's trade secret has been copied through its own front door, which breaches confidentiality. Limits on the number of questions, and less precise answers, make copying slower and easier to notice.",
+  "steps": [
+   {
+    "id": "F86YNVYZAC",
+    "text": "The competitor's script sends 100,000 made-up transactions to the service, at one cent each.",
+    "marks": [
+     {
+      "id": "XSCAGD33P5",
+      "on": "ZW4CC2WSN4"
+     }
+    ]
+   },
+   {
+    "id": "J8C6T7FKKG",
+    "text": "The service answers every one with a precise fraud score, and the script saves them all.",
+    "marks": [
+     {
+      "id": "45KCCX4PKS",
+      "on": "H3T9H0V0N1"
+     }
+    ]
+   },
+   {
+    "id": "BS56RRXC46",
+    "text": "The competitor trains its own model on the saved questions and answers.",
+    "marks": [
+     {
+      "id": "GBYY0ESKPA",
+      "on": "53Z2SNMMZB"
+     }
+    ]
+   },
+   {
+    "id": "K65M0T6VZ5",
+    "text": "The copy soon gives almost the same answers as the original.",
+    "marks": [
+     {
+      "id": "XKJH4D1TKR",
+      "on": "0GPHVX6NKF"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "8E4X6D161V",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Competitor",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "BWHM0SF17P",
+    "icon": "cloud",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "FraudShield's AI service",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "DQVAQ0ZZRN",
+      "icon": "ai-model",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "EJF0MJPQY2",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "QAS6XJ4D3Z",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "0GPHVX6NKF",
+    "icon": "ai-model",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Copied model",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "W421CMACD8",
+    "icon": "financial-information",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "J5VJFSCNZ1",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ZW4CC2WSN4"
+   },
+   {
+    "id": "GGDVE43C19",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "0.87",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "H3T9H0V0N1"
+   },
+   {
+    "id": "KWZ0NWVEA6",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "VA7Y12Q7C1",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "53Z2SNMMZB"
+   }
+  ],
+  "edges": [
+   {
+    "id": "ZW4CC2WSN4",
+    "from": "8E4X6D161V",
+    "to": "BWHM0SF17P",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "H3T9H0V0N1",
+    "from": "BWHM0SF17P",
+    "to": "8E4X6D161V",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "53Z2SNMMZB",
+    "from": "8E4X6D161V",
+    "to": "0GPHVX6NKF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

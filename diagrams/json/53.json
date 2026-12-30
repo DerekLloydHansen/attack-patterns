@@ -1,0 +1,286 @@
+{
+ "format": "vapor-file",
+ "seal": "f2d93de6eb3ab048",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "94MT-D8WY",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:32.123Z",
+  "modified": "2026-12-30T17:02:32.123Z",
+  "edits": 0,
+  "browsers": [
+   "686Y"
+  ],
+  "title": "53. Insider Threat / Logic Bomb",
+  "author": "",
+  "objective": "Destroy the company's database if the developer is ever fired.",
+  "cia": [
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-443: Malicious Logic Inserted Into Product by Authorized Developer",
+  "description": "T. Marsh is a developer who wants revenge if the company ever lets them go. Developers are trusted to change the company's software, so no hacking is needed. T. Marsh submits a long change that looks like ordinary housekeeping. Deep inside, a few lines check every night whether T. Marsh's account still exists. A teammate skims the change and approves it. For months nothing happens. Then T. Marsh is fired, and IT deletes the account as usual. That night the check fails for the first time, and the code wipes the customer database. That breaches integrity and availability, long after its author has left. Careful review of every line, and tested backups that are kept offline, are the main protections.",
+  "steps": [
+   {
+    "id": "4AQHK1KN3Q",
+    "text": "A developer hides a trap in a long, routine change called \"add nightly log cleanup\".",
+    "marks": [
+     {
+      "id": "CS046ZHA6F",
+      "on": "EFHQFR8CGC"
+     }
+    ]
+   },
+   {
+    "id": "03QK9CM5AT",
+    "text": "A teammate skims the change and approves it, so it goes into production.",
+    "marks": [
+     {
+      "id": "C41ZFAK5V3",
+      "on": "Y0XV8S1YQB"
+     }
+    ]
+   },
+   {
+    "id": "BZN4NKRP2X",
+    "text": "Months later the developer is fired, and IT deletes the developer's account.",
+    "marks": [
+     {
+      "id": "FRZQZ2KSB8",
+      "on": "2HREYY0GRC"
+     }
+    ]
+   },
+   {
+    "id": "GC6ZEFA4KD",
+    "text": "That night the hidden code checks for the account and no longer finds it.",
+    "marks": [
+     {
+      "id": "B6B749XEYJ",
+      "on": "7YJY9VGVRM"
+     }
+    ]
+   },
+   {
+    "id": "0E6SD3BC0E",
+    "text": "The code deletes the customer database.",
+    "marks": [
+     {
+      "id": "J2P14WTTYY",
+      "on": "3HQ7ENMT8Z"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "HMHRMS3VGV",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "T. Marsh (developer)",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "PBDNPTA65M",
+    "icon": "user",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Reviewer",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "GHMEV1P2GK",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "7YJY9VGVRM",
+    "icon": "server",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Production server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XGWHCY76EE",
+      "icon": "wait",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "W6B6FXPMM0",
+    "icon": "database",
+    "x": 822,
+    "y": 340,
+    "size": 64,
+    "label": "Customer database",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZM92DNQ3GN",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "IA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "GN1EVH67HB",
+    "icon": "protector",
+    "x": 471,
+    "y": 340,
+    "size": 64,
+    "label": "IT department",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "A8M191C98X",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Code",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "P7MGP0GS7F",
+      "icon": "cloaked",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "WMGDDD6VMW",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "EFHQFR8CGC"
+   },
+   {
+    "id": "EBT3PRMM1Q",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Code",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "EY9VTDZK15",
+      "icon": "cloaked",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "4JCQRR2R1K",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y0XV8S1YQB"
+   },
+   {
+    "id": "G8FXV9A3TT",
+    "icon": "user",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "T. Marsh",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "CM23DMHA96",
+      "icon": "remove",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "2HREYY0GRC"
+   },
+   {
+    "id": "MSZF8GK3AF",
+    "icon": "remove",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "3HQ7ENMT8Z"
+   }
+  ],
+  "edges": [
+   {
+    "id": "EFHQFR8CGC",
+    "from": "HMHRMS3VGV",
+    "to": "PBDNPTA65M",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Y0XV8S1YQB",
+    "from": "PBDNPTA65M",
+    "to": "7YJY9VGVRM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "2HREYY0GRC",
+    "from": "GN1EVH67HB",
+    "to": "7YJY9VGVRM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "3HQ7ENMT8Z",
+    "from": "7YJY9VGVRM",
+    "to": "W6B6FXPMM0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

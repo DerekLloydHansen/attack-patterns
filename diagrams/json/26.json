@@ -1,0 +1,231 @@
+{
+ "format": "vapor-file",
+ "seal": "845437cf8b45abd4",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "49XY-7YGR",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.110Z",
+  "modified": "2026-12-30T17:02:22.110Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "26. SQL Injection",
+  "author": "",
+  "objective": "Log in to a website without knowing a password.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-66: SQL Injection",
+  "description": "An attacker wants to get into a website's member area without an account. The login form builds its database query by gluing the typed text into a sentence of SQL. The attacker types ' OR '1'='1' -- as the username. The quote mark ends the name early, the OR adds a condition that is always true, and the two dashes turn the password check into a comment. The database does what the altered query says and returns the first account in the table. The site takes this as a successful login and shows the attacker that person's private data, which breaches confidentiality. Parameterized queries prevent this, because the database then treats typed text only as data.",
+  "steps": [
+   {
+    "id": "EMW1JNCVYG",
+    "text": "The attacker types a piece of SQL code into the username box instead of a name.",
+    "marks": [
+     {
+      "id": "5RVBMWQJH5",
+      "on": "66MK96KX36"
+     }
+    ]
+   },
+   {
+    "id": "J3PSMW3RZ0",
+    "text": "The site pastes that text straight into its database query, which changes what the query means.",
+    "marks": [
+     {
+      "id": "H6EBENEW92",
+      "on": "9XKRXHQDCC"
+     }
+    ]
+   },
+   {
+    "id": "JMPKZQWDGN",
+    "text": "The altered query is always true and skips the password check, so the database returns the first user.",
+    "marks": [
+     {
+      "id": "ZXMVJKSWQR",
+      "on": "M7RZCQSKQB"
+     }
+    ]
+   },
+   {
+    "id": "TP4MSF54P7",
+    "text": "The site logs the attacker in as that user.",
+    "marks": [
+     {
+      "id": "TRYB2MJGKD",
+      "on": "W1B6ZGPFZ0"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "000VJV4MR6",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "0YG9NP1RJ2",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Login",
+    "color": "",
+    "ann": [
+     {
+      "id": "664S25JJRY",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "GQS4BDZTZN",
+    "icon": "database",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "User accounts",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "T33VQCZ854",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "PCFK5ACKFQ",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "SQL",
+    "color": "",
+    "ann": [
+     {
+      "id": "9GT4434HW1",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "66MK96KX36"
+   },
+   {
+    "id": "CXN1XN4V6F",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "SQL",
+    "color": "",
+    "ann": [
+     {
+      "id": "WH4FE55RSG",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "9XKRXHQDCC"
+   },
+   {
+    "id": "EVYWCV5JBC",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "GDA4AA70PH",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "M7RZCQSKQB"
+   },
+   {
+    "id": "1M3N2F4YMS",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "W1B6ZGPFZ0"
+   }
+  ],
+  "edges": [
+   {
+    "id": "66MK96KX36",
+    "from": "000VJV4MR6",
+    "to": "0YG9NP1RJ2",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9XKRXHQDCC",
+    "from": "0YG9NP1RJ2",
+    "to": "GQS4BDZTZN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "M7RZCQSKQB",
+    "from": "GQS4BDZTZN",
+    "to": "0YG9NP1RJ2",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "W1B6ZGPFZ0",
+    "from": "0YG9NP1RJ2",
+    "to": "000VJV4MR6",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

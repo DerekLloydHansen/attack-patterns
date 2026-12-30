@@ -1,0 +1,256 @@
+{
+ "format": "vapor-file",
+ "seal": "6d934b959f17657f",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "682H-TGH6",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.934Z",
+  "modified": "2026-12-30T17:02:21.934Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "7. Clickjacking",
+  "author": "",
+  "objective": "Trick a logged-in person into sending the attacker money.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "CAPEC-103: Clickjacking",
+  "description": "An attacker targets people who stay logged in to a payment site. The attacker prepares a $500 payment that needs one more click, then builds a prize page and lays the real payment page over it, transparent, with \"Pay Now\" exactly over \"Spin Now\". The victim sees only the game. The click reaches the hidden page with the victim's login cookie, and the site sends the money. The victim never approved this payment, which breaches integrity. The site should tell browsers not to show its pages in other sites' frames.",
+  "steps": [
+   {
+    "id": "89V3GGJTTG",
+    "text": "The attacker builds a prize page and places the real payment page over it in an invisible frame.",
+    "marks": [
+     {
+      "id": "BMSR1N62A9",
+      "on": "GEDE8V6RQV"
+     }
+    ]
+   },
+   {
+    "id": "QM365GBHA5",
+    "text": "The victim, still logged in to the payment site, opens the page and clicks \"Spin Now\".",
+    "marks": [
+     {
+      "id": "C61KYDVCBC",
+      "on": "V9V6AVSCQT"
+     }
+    ]
+   },
+   {
+    "id": "HSCF6VRN0C",
+    "text": "The click lands on the invisible \"Pay Now\" button, so the browser sends a real payment request.",
+    "marks": [
+     {
+      "id": "VSQDW7AT2K",
+      "on": "NN8H65KVQE"
+     }
+    ]
+   },
+   {
+    "id": "GVHGV7C9XQ",
+    "text": "The payment site sees a genuine click from a logged-in user and sends $500 to the attacker.",
+    "marks": [
+     {
+      "id": "P77QAQ9PPS",
+      "on": "FMN3MNDSMJ"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "5BYA6SKRF8",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "RJ73MM54ZB",
+    "icon": "webpage",
+    "x": 458,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Prizes",
+    "color": "",
+    "ann": [
+     {
+      "id": "PGE6MCYKJS",
+      "icon": "disguised",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "V5B12SNB7H",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "Y7VY6WA4MS",
+    "icon": "webpage",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "Payment site",
+    "text": "Pay",
+    "color": "",
+    "ann": [
+     {
+      "id": "R7JC0Z0NS1",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "WSMRDYFHEH",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "J32MGRJARN",
+    "icon": "user",
+    "x": 458,
+    "y": 307,
+    "size": 64,
+    "label": "Victim",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "6SJFCCJ7JX",
+    "icon": "webpage",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "Pay",
+    "color": "",
+    "ann": [
+     {
+      "id": "5FKDAN12NV",
+      "icon": "cloaked",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "GEDE8V6RQV"
+   },
+   {
+    "id": "5DYE8D01SH",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "V9V6AVSCQT"
+   },
+   {
+    "id": "WYAW1VMAS1",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "NN8H65KVQE"
+   },
+   {
+    "id": "DM4NTWS05H",
+    "icon": "financial-information",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "NN8H65KVQE"
+   },
+   {
+    "id": "DS9AG44XPW",
+    "icon": "money",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "FMN3MNDSMJ"
+   }
+  ],
+  "edges": [
+   {
+    "id": "GEDE8V6RQV",
+    "from": "5BYA6SKRF8",
+    "to": "RJ73MM54ZB",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "V9V6AVSCQT",
+    "from": "J32MGRJARN",
+    "to": "RJ73MM54ZB",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "NN8H65KVQE",
+    "from": "RJ73MM54ZB",
+    "to": "Y7VY6WA4MS",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "FMN3MNDSMJ",
+    "from": "Y7VY6WA4MS",
+    "to": "5BYA6SKRF8",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": -115
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

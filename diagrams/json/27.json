@@ -1,0 +1,239 @@
+{
+ "format": "vapor-file",
+ "seal": "051d60dc2f18349e",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "0K9Y-S9Q1",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.113Z",
+  "modified": "2026-12-30T17:02:22.113Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "27. OS Command Injection",
+  "author": "",
+  "objective": "Read private files on a company's web server.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-88: OS Command Injection",
+  "description": "An attacker wants to see what is on Acme's web server. The admin site has a small tool that checks whether another computer answers a ping. It takes the typed host name, adds it to a command and hands the line to the operating system. On a command line, a semicolon means that a new command follows. The attacker types a host name, a semicolon and a command that prints the server's list of user accounts. The server runs both and shows the result on the page, which breaches confidentiality. The same hole would let the attacker run any command that the web server is allowed to run. Programs should be started directly with a list of arguments, so that typed text never reaches a command line.",
+  "steps": [
+   {
+    "id": "YHR63PDAX9",
+    "text": "The attacker types a host name into the ping tool, followed by a semicolon and a second command.",
+    "marks": [
+     {
+      "id": "XXJ2VPZ729",
+      "on": "3NQ05WW4EH"
+     }
+    ]
+   },
+   {
+    "id": "TFGVC8KTEW",
+    "text": "The site puts the whole text on a command line and passes it to the operating system.",
+    "marks": [
+     {
+      "id": "RFZB1TXS5W",
+      "on": "Y45Y8YW5KN"
+     }
+    ]
+   },
+   {
+    "id": "EYHCVEQHVQ",
+    "text": "The system runs the ping, then runs the attacker's command and returns a list of the server's user accounts.",
+    "marks": [
+     {
+      "id": "TF9552K9DW",
+      "on": "F1X017G2G7"
+     }
+    ]
+   },
+   {
+    "id": "Z251F0VGEE",
+    "text": "The web page shows the attacker everything that both commands printed.",
+    "marks": [
+     {
+      "id": "6CS5240ZPC",
+      "on": "PEVTMVV558"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "V59T50G842",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "P42WW6ZDM2",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Network tool",
+    "text": "Ping",
+    "color": "",
+    "ann": [
+     {
+      "id": "FDNHT7XZFH",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "ZCR20BYRDE",
+    "icon": "shell",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Server's command line",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "4CBJWSJG0B",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "6B04WHZJ0C",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "CMD",
+    "color": "",
+    "ann": [
+     {
+      "id": "25XPD2Y3BH",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "3NQ05WW4EH"
+   },
+   {
+    "id": "323EJM8GCR",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "CMD",
+    "color": "",
+    "ann": [
+     {
+      "id": "SJRXWWHP5W",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y45Y8YW5KN"
+   },
+   {
+    "id": "594MMX2WP8",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "QNWXVQZJAA",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "F1X017G2G7"
+   },
+   {
+    "id": "MWQZQY3JEJ",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XFF08PQNH8",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "PEVTMVV558"
+   }
+  ],
+  "edges": [
+   {
+    "id": "3NQ05WW4EH",
+    "from": "V59T50G842",
+    "to": "P42WW6ZDM2",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Y45Y8YW5KN",
+    "from": "P42WW6ZDM2",
+    "to": "ZCR20BYRDE",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "F1X017G2G7",
+    "from": "ZCR20BYRDE",
+    "to": "P42WW6ZDM2",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "PEVTMVV558",
+    "from": "P42WW6ZDM2",
+    "to": "V59T50G842",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

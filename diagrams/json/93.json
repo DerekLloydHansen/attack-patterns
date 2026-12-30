@@ -1,0 +1,291 @@
+{
+ "format": "vapor-file",
+ "seal": "3fb4d28364d83ec2",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "KGTR-VQZD",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.651Z",
+  "modified": "2026-12-30T17:02:22.651Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "93. Rootkit",
+  "author": "",
+  "objective": "Keep malware running where nobody can see it.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-552: Install Rootkit",
+  "description": "An attacker has infected a computer and wants the malware to stay there for months. An administrator could find it by looking at the list of running programs. That list comes from the operating system, so the attacker changes the operating system. The rootkit steps in whenever a tool asks what is running and removes one name, evilsvc, from the answer. The administrator sees a clean list. Meanwhile, evilsvc sends files to the attacker. The altered system breaches integrity, and the stolen files breach confidentiality. A computer that has been changed in this way cannot be trusted to report on itself. It has to be examined from outside, for example by starting it from clean media.",
+  "steps": [
+   {
+    "id": "TDDAKSF98K",
+    "text": "The attacker installs a rootkit, which changes part of the operating system itself.",
+    "marks": [
+     {
+      "id": "SJ8SDNGQCH",
+      "on": "WNV7BXKJVV"
+     }
+    ]
+   },
+   {
+    "id": "57AQD1N5DB",
+    "text": "The changed system hides the attacker's program, evilsvc, from every list.",
+    "marks": [
+     {
+      "id": "TGYA4V6KGQ",
+      "on": "BQQP6P67P9"
+     }
+    ]
+   },
+   {
+    "id": "4ZDAG3SNC0",
+    "text": "An administrator checks which programs are running.",
+    "marks": [
+     {
+      "id": "9WNQHBQN9N",
+      "on": "4HQWYWB3XA"
+     }
+    ]
+   },
+   {
+    "id": "P15S2JMHF1",
+    "text": "The operating system leaves evilsvc out of its answer, so the computer looks healthy.",
+    "marks": [
+     {
+      "id": "WA6V969ZVX",
+      "on": "BSDDABYG5P"
+     }
+    ]
+   },
+   {
+    "id": "N9VV264TZ5",
+    "text": "The hidden program keeps sending files to the attacker.",
+    "marks": [
+     {
+      "id": "T694J2MFSV",
+      "on": "YFC2PV9W5D"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "VWFA36JWRH",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "AA7PW34KZ7",
+    "icon": "computer",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Visible operating system",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "K5XX0RMX0S",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "AFG64WH100",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "XNFVBZNRVW",
+    "icon": "virus",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "evilsvc (hidden)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "5W6CPFV3DK",
+      "icon": "cloaked",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "ABZKF5BD7Q",
+    "icon": "protector",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Administrator",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "A74CMEJM56",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3V2E8SDM6Z",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "WNV7BXKJVV"
+   },
+   {
+    "id": "74JVTQ2W5R",
+    "icon": "cloaked",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "BQQP6P67P9"
+   },
+   {
+    "id": "BKQSS2YVCN",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "4HQWYWB3XA"
+   },
+   {
+    "id": "Z7SM9MBRAY",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "K3HSTMBPG1",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "BSDDABYG5P"
+   },
+   {
+    "id": "C7H4Y89S0F",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "51TFGQQPKW",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "YFC2PV9W5D"
+   }
+  ],
+  "edges": [
+   {
+    "id": "WNV7BXKJVV",
+    "from": "VWFA36JWRH",
+    "to": "AA7PW34KZ7",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "BQQP6P67P9",
+    "from": "AA7PW34KZ7",
+    "to": "XNFVBZNRVW",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "4HQWYWB3XA",
+    "from": "ABZKF5BD7Q",
+    "to": "AA7PW34KZ7",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "BSDDABYG5P",
+    "from": "AA7PW34KZ7",
+    "to": "ABZKF5BD7Q",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "YFC2PV9W5D",
+    "from": "XNFVBZNRVW",
+    "to": "VWFA36JWRH",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [
+   {
+    "id": "T225EA0W73",
+    "x": 384,
+    "y": 46,
+    "w": 201,
+    "h": 369,
+    "label": "Infected computer",
+    "dash": false
+   }
+  ],
+  "texts": [],
+  "icons": {}
+ }
+}

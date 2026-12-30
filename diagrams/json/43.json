@@ -1,0 +1,184 @@
+{
+ "format": "vapor-file",
+ "seal": "a748e5d3b3ddd871",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "2JJH-R09H",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.214Z",
+  "modified": "2026-12-30T17:02:22.214Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "43. ReDoS (Regex Denial of Service)",
+  "author": "",
+  "objective": "Freeze a website with a single short request.",
+  "cia": [
+   "A"
+  ],
+  "attackType": "CAPEC-492: Regular Expression Exponential Blowup",
+  "description": "An attacker wants to take a signup site offline without a flood of traffic. The site checks usernames with a search pattern called a regular expression, and this one has a loop inside another loop. Normal names match at once. A long run of a's that ends in an exclamation mark can never match, but the server tries every possible way to divide the letters between the two loops before it gives up. Each extra letter doubles the time. With 30 letters the check takes about five seconds, and with 40 it takes more than an hour. The server does one thing at a time, so every other visitor waits, which breaches availability. Removing the inner loop and limiting the length of the input fixes the problem.",
+  "steps": [
+   {
+    "id": "JP1D8QCYA8",
+    "text": "The attacker submits a username made of about 40 letter a's, followed by an exclamation mark.",
+    "marks": [
+     {
+      "id": "80PE2R3AF4",
+      "on": "ZSW7MGZSG7"
+     }
+    ]
+   },
+   {
+    "id": "E4RNKPEWDG",
+    "text": "The rule that checks usernames tries every way to split up the a's, and each extra letter doubles the work.",
+    "marks": [
+     {
+      "id": "9VXZCRY15C",
+      "on": "43B87FVX0P"
+     }
+    ]
+   },
+   {
+    "id": "G24XDFT73Z",
+    "text": "The server handles one task at a time, so nobody else gets an answer while the check runs.",
+    "marks": [
+     {
+      "id": "YE7TCB39W4",
+      "on": "ZFFDKD6B01"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "FRDPA49V8T",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "43B87FVX0P",
+    "icon": "server",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Signup server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8MHCEMYHPX",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "JNGDRMT6XA",
+      "icon": "cpu",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "X1J2DDEQW5",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "A",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "D9NVW999SX",
+    "icon": "user",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Other visitors",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "XY1K7W7JGR",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "aaaa...!",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "29T9HBBDF4",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "67RS43WFM5",
+      "icon": "dos",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ZSW7MGZSG7"
+   },
+   {
+    "id": "0HZE70RA9Z",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "DR2B44HZ31",
+      "icon": "stop",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ZFFDKD6B01"
+   }
+  ],
+  "edges": [
+   {
+    "id": "ZSW7MGZSG7",
+    "from": "FRDPA49V8T",
+    "to": "43B87FVX0P",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "ZFFDKD6B01",
+    "from": "D9NVW999SX",
+    "to": "43B87FVX0P",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

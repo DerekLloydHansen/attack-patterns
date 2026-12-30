@@ -1,0 +1,281 @@
+{
+ "format": "vapor-file",
+ "seal": "c12e3ef0e34be2a5",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "1XBJ-K9NJ",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.186Z",
+  "modified": "2026-12-30T17:02:22.186Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "39. Cross-Site Scripting",
+  "author": "",
+  "objective": "Get into Rowan's blog account through a comment.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-63: Cross-Site Scripting (XSS)",
+  "description": "An attacker wants to use other people's accounts on a blog. The blog places readers' comments into its pages exactly as they were typed. The attacker posts a comment that is really a small script. When Rowan opens the post, the browser has no way to know that the script came from a stranger and not from the blog. The script reads Rowan's session cookie and sends it to the attacker, who puts it into their own browser and is logged in as Rowan. The attacker can read private drafts and publish posts, which breaches confidentiality and integrity. The blog should encode comments when it displays them, so that code appears as harmless text.",
+  "steps": [
+   {
+    "id": "Q5QFG3Q1RF",
+    "text": "The attacker posts a comment that contains a script instead of ordinary text.",
+    "marks": [
+     {
+      "id": "EYAY25X1JK",
+      "on": "AX8X4KDKA1"
+     }
+    ]
+   },
+   {
+    "id": "SGTBHE2KCX",
+    "text": "The blog saves the comment exactly as it was typed and loads it whenever someone opens the post.",
+    "marks": [
+     {
+      "id": "QW5RAVBWNZ",
+      "on": "P7BMTXNV78"
+     }
+    ]
+   },
+   {
+    "id": "GX8BQDEVBQ",
+    "text": "Rowan, who is logged in, opens the post, and the blog sends the script as part of the page.",
+    "marks": [
+     {
+      "id": "X45QXMSGJS",
+      "on": "FHZBT8V20J"
+     }
+    ]
+   },
+   {
+    "id": "S1ZSSJ7Z4T",
+    "text": "Rowan's browser runs the script, which sends Rowan's session cookie to the attacker.",
+    "marks": [
+     {
+      "id": "N5AHT53NRH",
+      "on": "TV5X78G8JJ"
+     }
+    ]
+   },
+   {
+    "id": "PH8KNSG5P1",
+    "text": "The attacker uses the cookie to act as Rowan on the blog.",
+    "marks": [
+     {
+      "id": "D8DS4XV9TG",
+      "on": "8EHC0KAC4J"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "82HJB4D2KM",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "W6K4V94VG0",
+    "icon": "webpage",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Blog",
+    "color": "",
+    "ann": [
+     {
+      "id": "4M1F0G9KXF",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "890ACN6ZCT",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "PAANE7VS63",
+    "icon": "database",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Comments",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "QAK62F3RQF",
+    "icon": "computer",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Rowan's browser",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "M3B09A0GKH",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "C5SS2Z0PXC",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "AX8X4KDKA1"
+   },
+   {
+    "id": "P83X4EW7M0",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "HKH4YE8X5B",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "P7BMTXNV78"
+   },
+   {
+    "id": "QBQ9SC1FDN",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZZPNJE87WV",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "FHZBT8V20J"
+   },
+   {
+    "id": "RZ95HD3VQC",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "TV5X78G8JJ"
+   },
+   {
+    "id": "4EB4CPPC32",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZHGBN0ZQB6",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "8EHC0KAC4J"
+   }
+  ],
+  "edges": [
+   {
+    "id": "AX8X4KDKA1",
+    "from": "82HJB4D2KM",
+    "to": "W6K4V94VG0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "P7BMTXNV78",
+    "from": "W6K4V94VG0",
+    "to": "PAANE7VS63",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "FHZBT8V20J",
+    "from": "W6K4V94VG0",
+    "to": "QAK62F3RQF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "TV5X78G8JJ",
+    "from": "QAK62F3RQF",
+    "to": "82HJB4D2KM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "8EHC0KAC4J",
+    "from": "82HJB4D2KM",
+    "to": "W6K4V94VG0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

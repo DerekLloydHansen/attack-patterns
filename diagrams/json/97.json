@@ -1,0 +1,224 @@
+{
+ "format": "vapor-file",
+ "seal": "bcaf36f97dfc2dbc",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "GTN1-0YTH",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.697Z",
+  "modified": "2026-12-30T17:02:22.697Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "97. EM Side-Channel Attack",
+  "author": "",
+  "objective": "Find the secret key inside a smart card without opening it.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-622: Electromagnetic Side-Channel Attack",
+  "description": "An attacker has a smart card and wants the secret key inside it, for example to make a working copy. The card uses the key to encrypt messages but never reveals it. Every calculation, however, gives off faint signals that depend slightly on the numbers being processed. The attacker holds a small coil over the chip while the card encrypts 1,000 known messages. Across all the recordings, a computer can test each possible value for the first byte of the key, and one value fits far better than the rest. The attacker repeats this for all 16 bytes, which breaches confidentiality. Chips can mix random numbers into each calculation so that the signals no longer match the key.",
+  "steps": [
+   {
+    "id": "SWDAXRACCK",
+    "text": "The attacker sends the card 1,000 different messages to encrypt.",
+    "marks": [
+     {
+      "id": "0N5DG9AZSJ",
+      "on": "65WE0S5N29"
+     }
+    ]
+   },
+   {
+    "id": "J7FH2X5S6T",
+    "text": "A small coil above the chip records the faint radio signals that it gives off during each encryption.",
+    "marks": [
+     {
+      "id": "JWWM5KXRJ1",
+      "on": "TZTC7FA2XF"
+     }
+    ]
+   },
+   {
+    "id": "QWXWKE1MPC",
+    "text": "The recorder passes all 1,000 recordings to the attacker.",
+    "marks": [
+     {
+      "id": "4MN11EAM2W",
+      "on": "0T926V2K8H"
+     }
+    ]
+   },
+   {
+    "id": "BVZZFZR5HY",
+    "text": "The attacker tries all 256 values for each byte of the key and keeps the one that fits the recordings best, until the whole key is known.",
+    "marks": [
+     {
+      "id": "2R4E6H4ZEN",
+      "on": "7YGJCNKVSQ"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "7YGJCNKVSQ",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "REB2DZ7T7W",
+      "icon": "generic-key",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "VN5SECXTBW",
+      "icon": "ad-nauseam",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "SN0HYKCSKN",
+    "icon": "cpu",
+    "x": 536,
+    "y": 120,
+    "size": 64,
+    "label": "Smart card's chip",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZK2WJ1V90H",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "4041F8VPCB",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "785CZP8JNB",
+    "icon": "computer",
+    "x": 536,
+    "y": 307,
+    "size": 64,
+    "label": "Probe and recorder",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "85EJRS0VJ1",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "M9J6YKPSVF",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "65WE0S5N29"
+   },
+   {
+    "id": "P770CCJNW3",
+    "icon": "online",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "EFSQDACD91",
+      "icon": "monitored",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "TZTC7FA2XF"
+   },
+   {
+    "id": "AK0X9ZY1WD",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8HP15NEYTE",
+      "icon": "online",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "0T926V2K8H"
+   }
+  ],
+  "edges": [
+   {
+    "id": "65WE0S5N29",
+    "from": "7YGJCNKVSQ",
+    "to": "SN0HYKCSKN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "TZTC7FA2XF",
+    "from": "SN0HYKCSKN",
+    "to": "785CZP8JNB",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "0T926V2K8H",
+    "from": "785CZP8JNB",
+    "to": "7YGJCNKVSQ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

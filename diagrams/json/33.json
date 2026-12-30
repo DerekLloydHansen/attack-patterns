@@ -1,0 +1,333 @@
+{
+ "format": "vapor-file",
+ "seal": "f10c4b8a241caf06",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "SQ73-Q69Z",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.132Z",
+  "modified": "2026-12-30T17:02:22.132Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "33. Credential Stuffing",
+  "author": "",
+  "objective": "Take over accounts with passwords leaked from another site.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-600: Credential Stuffing",
+  "description": "An attacker wants working accounts on popular sites and does not need to break into any of them. A small recipe site was breached, and its members' emails and passwords are for sale. The attacker buys the list and gives it to a bot, which tries every pair on email, shopping, gaming and bank sites. Most attempts fail, but many people reuse passwords. Paloma used one password for both the recipe site and her email, so the bot gets in. The attacker can read her mail and send messages as her, which breaches confidentiality and integrity. Even a tiny success rate gives thousands of accounts when the list has millions of entries. A different password for every site limits a breach to that one site.",
+  "steps": [
+   {
+    "id": "3A8C8FAY9W",
+    "text": "Paloma uses the same password for a small recipe site and for her email.",
+    "marks": [
+     {
+      "id": "V54S7M7YSA",
+      "on": "NDDEER8A9W"
+     },
+     {
+      "id": "DHFGNPBE36",
+      "on": "WVYJRPM9G9"
+     }
+    ]
+   },
+   {
+    "id": "ASHS2R37WP",
+    "text": "The recipe site is breached, and its list of emails and passwords goes on sale.",
+    "marks": [
+     {
+      "id": "HCSWANCNTN",
+      "on": "3R6ZH4KEV9"
+     }
+    ]
+   },
+   {
+    "id": "ZV9N6H56QQ",
+    "text": "The attacker buys the list.",
+    "marks": [
+     {
+      "id": "MZHW285HQA",
+      "on": "2XV3T94QBH"
+     }
+    ]
+   },
+   {
+    "id": "NCSKDFQ8XN",
+    "text": "The attacker loads millions of leaked pairs into a bot, which reports back the ones that work.",
+    "marks": [
+     {
+      "id": "4XZ6Y84DKB",
+      "on": "F40YZHB1F0"
+     }
+    ]
+   },
+   {
+    "id": "PN85RZ52F4",
+    "text": "The bot tries each pair on many popular sites, and Paloma's pair opens her email.",
+    "marks": [
+     {
+      "id": "YCSVSQBD8C",
+      "on": "HGS1DX1MN8"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "AY7204WXMS",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Paloma",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "96N6YK97FE",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "31NYJ2Q966",
+    "icon": "database",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Recipe site's users",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "NCMPKJH8Z7",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "FWWN33D6GC",
+    "icon": "dark-web",
+    "x": 458,
+    "y": 340,
+    "size": 64,
+    "label": "Dark web seller",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "PNGDCN187E",
+    "icon": "attacker",
+    "x": 796,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "QX6BC0T84T",
+    "icon": "bot",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "Login bot",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "EXSR2M2WSQ",
+    "icon": "webpage",
+    "x": 458,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Email",
+    "color": "",
+    "ann": [
+     {
+      "id": "8KDB8KGN6R",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "2DD1N0FQ4D",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "NDDEER8A9W"
+   },
+   {
+    "id": "5NFFEBS863",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "WVYJRPM9G9"
+   },
+   {
+    "id": "PM93G5VXBN",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8MK77KP7C4",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "3R6ZH4KEV9"
+   },
+   {
+    "id": "HDFXD9YGNT",
+    "icon": "money",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "2XV3T94QBH"
+   },
+   {
+    "id": "3343GY5NAQ",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "2XV3T94QBH"
+   },
+   {
+    "id": "0HTNWWAASP",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "R7B69T0JVB",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "F40YZHB1F0"
+   },
+   {
+    "id": "KWP9PE521W",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "HGS1DX1MN8"
+   }
+  ],
+  "edges": [
+   {
+    "id": "NDDEER8A9W",
+    "from": "AY7204WXMS",
+    "to": "31NYJ2Q966",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "WVYJRPM9G9",
+    "from": "AY7204WXMS",
+    "to": "EXSR2M2WSQ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "3R6ZH4KEV9",
+    "from": "31NYJ2Q966",
+    "to": "FWWN33D6GC",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "2XV3T94QBH",
+    "from": "FWWN33D6GC",
+    "to": "PNGDCN187E",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "F40YZHB1F0",
+    "from": "PNGDCN187E",
+    "to": "QX6BC0T84T",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "HGS1DX1MN8",
+    "from": "QX6BC0T84T",
+    "to": "EXSR2M2WSQ",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

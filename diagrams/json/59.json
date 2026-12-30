@@ -1,0 +1,223 @@
+{
+ "format": "vapor-file",
+ "seal": "c733e09badbbf3b1",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "QD60-P67W",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.371Z",
+  "modified": "2026-12-30T17:02:22.371Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "59. Disable Security Software",
+  "author": "",
+  "objective": "Switch off the antivirus so that ransomware can run.",
+  "cia": [
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-578: Disable Security Software",
+  "description": "An attacker has broken into a workstation at Acme and wants to run ransomware on it to demand money. The antivirus removes it as soon as it arrives. An option called tamper protection stops anyone on the computer from changing the antivirus settings, but nobody turned it on. The attacker switches scanning off with a short script and copies the same file again. This time it stays, runs and encrypts the employee's files. Changing the security settings breaches integrity, and the encrypted files breach availability. With tamper protection on, the change would have been refused, and an alert about the attempt would have warned the security team early.",
+  "steps": [
+   {
+    "id": "VC1DFB92VY",
+    "text": "The attacker, who already has administrator rights on the workstation, copies ransomware to it, but the antivirus running there removes it.",
+    "marks": [
+     {
+      "id": "4GTGBPGNCX",
+      "on": "SW80HZHJZ7"
+     }
+    ]
+   },
+   {
+    "id": "GPSE7FWXGY",
+    "text": "The attacker turns off real-time scanning, which works because nobody switched on tamper protection.",
+    "marks": [
+     {
+      "id": "K9HP8MZ9CZ",
+      "on": "VQ5Z68XQRM"
+     }
+    ]
+   },
+   {
+    "id": "5TTFMFB8NZ",
+    "text": "The attacker copies the same file again, and nothing checks it.",
+    "marks": [
+     {
+      "id": "3M9H0KZ859",
+      "on": "8XJ720ZN3P"
+     }
+    ]
+   },
+   {
+    "id": "XPPVT0Z2EG",
+    "text": "The ransomware runs and encrypts the workstation's files.",
+    "marks": [
+     {
+      "id": "M5MXSFM423",
+      "on": "V3PBSAD88X"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "642B2TK3DJ",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "XS02CBMB9P",
+    "icon": "software",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Antivirus",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "314A91A6MX",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "MHWQX2R6DQ",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "V3PBSAD88X",
+    "icon": "directory",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Employee's files",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KM96VVPPJV",
+      "icon": "encrypted",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "TRT1RHA258",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "A",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "8Y4S94416J",
+    "icon": "virus",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TF04RWQN0K",
+      "icon": "stop",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "SW80HZHJZ7"
+   },
+   {
+    "id": "R7KXDX3PS5",
+    "icon": "stop",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "VQ5Z68XQRM"
+   },
+   {
+    "id": "SQ1S44HCTM",
+    "icon": "virus",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "8XJ720ZN3P"
+   }
+  ],
+  "edges": [
+   {
+    "id": "SW80HZHJZ7",
+    "from": "642B2TK3DJ",
+    "to": "XS02CBMB9P",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "VQ5Z68XQRM",
+    "from": "642B2TK3DJ",
+    "to": "XS02CBMB9P",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "8XJ720ZN3P",
+    "from": "642B2TK3DJ",
+    "to": "V3PBSAD88X",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 60
+    }
+   }
+  ],
+  "containers": [
+   {
+    "id": "JPKE4GWHK7",
+    "x": 433,
+    "y": 46,
+    "w": 172,
+    "h": 369,
+    "label": "Acme workstation",
+    "dash": false
+   }
+  ],
+  "texts": [],
+  "icons": {}
+ }
+}

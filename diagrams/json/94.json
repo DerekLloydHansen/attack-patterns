@@ -1,0 +1,242 @@
+{
+ "format": "vapor-file",
+ "seal": "015752449c6ed349",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "25BZ-J6KG",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.654Z",
+  "modified": "2026-12-30T17:02:22.654Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "94. Signing Malicious Code",
+  "author": "",
+  "objective": "Make malware look like software from a real company.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-206: Signing Malicious Code",
+  "description": "An attacker has written malware, but Windows shows a warning whenever someone opens a program from an unknown maker, and many people stop there. A digital signature would remove the warning. The attacker breaks into Contoso, an honest software company, and steals the private key that it uses to sign its programs. The malware now carries a perfect signature. Windows shows Contoso's name, and the user clicks Yes with confidence. The attacker gains access to the computer, which breaches confidentiality and integrity. A signature proves only which key was used, not who used it or why. Companies should keep signing keys in secure hardware.",
+  "steps": [
+   {
+    "id": "6SQXF4WB7T",
+    "text": "The attacker steals the private key that Contoso, a real company, uses to sign its programs.",
+    "marks": [
+     {
+      "id": "MX9T9MBF4V",
+      "on": "PW2C8V5PBF"
+     }
+    ]
+   },
+   {
+    "id": "CVKFSY3H9M",
+    "text": "The attacker signs malware with the stolen key.",
+    "marks": [
+     {
+      "id": "0SS3TW5HJ0",
+      "on": "KSERKMCHCS"
+     }
+    ]
+   },
+   {
+    "id": "YB5HGP3WQ1",
+    "text": "The user downloads the program, and Windows says that it comes from a verified publisher, Contoso.",
+    "marks": [
+     {
+      "id": "GRQ68Z1PEM",
+      "on": "QZQZEXMAKB"
+     }
+    ]
+   },
+   {
+    "id": "47N7ETDQWA",
+    "text": "The user trusts the message and runs the program.",
+    "marks": [
+     {
+      "id": "KZQW9FFACE",
+      "on": "CR2QHGXBTW"
+     }
+    ]
+   },
+   {
+    "id": "W525NJRA65",
+    "text": "The malware connects to the attacker, who can now read and change the user's files.",
+    "marks": [
+     {
+      "id": "3SB0GHX1QZ",
+      "on": "42A0WQY3ED"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "BPWNWRPXC4",
+    "icon": "building",
+    "x": 120,
+    "y": 307,
+    "size": 64,
+    "label": "Contoso Software",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ESCGGFSDHT",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "KSERKMCHCS",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "HTP68XM8H0",
+    "icon": "user",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "User",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "CR2QHGXBTW",
+    "icon": "computer",
+    "x": 510,
+    "y": 207,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "SG6CFE7EHA",
+      "icon": "trojan",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "XTGF51HX5A",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "XAXWT7D1MB",
+    "icon": "private-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "PW2C8V5PBF"
+   },
+   {
+    "id": "BFNECFNEQW",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "2N20YSB90V",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "K7TZR6PDBM",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "QZQZEXMAKB"
+   },
+   {
+    "id": "TNDEKJQYKD",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "DNX2QN17S4",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "42A0WQY3ED"
+   }
+  ],
+  "edges": [
+   {
+    "id": "PW2C8V5PBF",
+    "from": "BPWNWRPXC4",
+    "to": "KSERKMCHCS",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "QZQZEXMAKB",
+    "from": "KSERKMCHCS",
+    "to": "HTP68XM8H0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "42A0WQY3ED",
+    "from": "CR2QHGXBTW",
+    "to": "KSERKMCHCS",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 110
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

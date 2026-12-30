@@ -1,0 +1,261 @@
+{
+ "format": "vapor-file",
+ "seal": "6a9ae8a67f52bda8",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "JE6P-WJ65",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.448Z",
+  "modified": "2026-12-30T17:02:22.448Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "71. Insecure Deserialization",
+  "author": "",
+  "objective": "Delete an online shop's home page.",
+  "cia": [
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-586: Object Injection",
+  "description": "An attacker wants to damage Acme's online shop. The shop stores each visitor's settings as a program object in a cookie and rebuilds the object at every visit. The cookie also names the type of object, and the visitor can edit it. The shop's code is open source, so the attacker can read it and finds a type called TempInvoice. It holds an invoice for printing and deletes its file afterward. The attacker describes a TempInvoice whose file is index.html, the home page. The shop builds it and then cleans up, which deletes the home page. That breaches integrity and availability. Settings should be stored as plain data, such as JSON, which cannot create program objects.",
+  "steps": [
+   {
+    "id": "28TXYJJNZS",
+    "text": "The shop saves the visitor's settings, such as language, as a program object in a cookie.",
+    "marks": [
+     {
+      "id": "5H6TEN9559",
+      "on": "5SNY9APRRA"
+     }
+    ]
+   },
+   {
+    "id": "EEMQHDGF0B",
+    "text": "The attacker edits the cookie. It now describes a TempInvoice, a temporary invoice file, and names index.html as that file.",
+    "marks": [
+     {
+      "id": "BZMSQCT6K0",
+      "on": "2RK45P8QE8"
+     }
+    ]
+   },
+   {
+    "id": "0X719ZVZ69",
+    "text": "The attacker's browser sends the altered cookie back to the shop.",
+    "marks": [
+     {
+      "id": "M318CJ6VM7",
+      "on": "GHDZ5PT7MV"
+     }
+    ]
+   },
+   {
+    "id": "3R2R305FSN",
+    "text": "The shop expects settings, but it builds the TempInvoice for index.html, because it never checks the type.",
+    "marks": [
+     {
+      "id": "DXKY2M5N6R",
+      "on": "74C2SXE3GQ"
+     }
+    ]
+   },
+   {
+    "id": "WHW1KABHHF",
+    "text": "A TempInvoice deletes its file when the shop is done with it, so the home page is gone.",
+    "marks": [
+     {
+      "id": "7EHCWMSXAA",
+      "on": "HTWNA7MNNQ"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "2RK45P8QE8",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "V1RFRA0E2Z",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Shop",
+    "color": "",
+    "ann": [
+     {
+      "id": "XXHGYQ2ZND",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "9EHKN077SG",
+    "icon": "file",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "TempInvoice object",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KM5XAGHDEP",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "WVPPZ2TMAP",
+    "icon": "directory",
+    "x": 822,
+    "y": 340,
+    "size": 64,
+    "label": "Website files",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZXJRJZBDHY",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "IA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "A7FQR9FCYB",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Settings",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "5SNY9APRRA"
+   },
+   {
+    "id": "FRKW1Q71VR",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "TempInvoice",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "FAPV7YYAGM",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "GHDZ5PT7MV"
+   },
+   {
+    "id": "EVRB3J1428",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "Z4VZNFJZY5",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "74C2SXE3GQ"
+   },
+   {
+    "id": "Y4NSFEC421",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "index.html",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "0JTV07S04G",
+      "icon": "remove",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "HTWNA7MNNQ"
+   }
+  ],
+  "edges": [
+   {
+    "id": "5SNY9APRRA",
+    "from": "V1RFRA0E2Z",
+    "to": "2RK45P8QE8",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "GHDZ5PT7MV",
+    "from": "2RK45P8QE8",
+    "to": "V1RFRA0E2Z",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "74C2SXE3GQ",
+    "from": "V1RFRA0E2Z",
+    "to": "9EHKN077SG",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "HTWNA7MNNQ",
+    "from": "9EHKN077SG",
+    "to": "WVPPZ2TMAP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "format": "vapor-file",
+ "seal": "40807454d39b0b1c",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "WEKY-NDAX",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.124Z",
+  "modified": "2026-12-30T17:02:22.124Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "31. LDAP Injection",
+  "author": "",
+  "objective": "Sign in to a company intranet as the administrator.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-136: LDAP Injection",
+  "description": "An attacker wants to get into Acme's intranet as its administrator. The site checks logins by asking the company's LDAP directory for an entry that matches both the username and the password. It builds that question by pasting in whatever was typed. In LDAP, a star is a wildcard that stands for any value. When the attacker types admin and a star, the question becomes \"is there an admin with any password at all?\", and the answer is yes. The attacker is signed in and can read and change internal information, which breaches confidentiality and integrity. The site should replace special characters such as the star with harmless codes before it searches the directory.",
+  "steps": [
+   {
+    "id": "0XEY2KRK5B",
+    "text": "The attacker enters the username \"admin\" and a single star (*) as the password.",
+    "marks": [
+     {
+      "id": "C92DZ4MG5T",
+      "on": "YDJHY3AVC6"
+     }
+    ]
+   },
+   {
+    "id": "VNED34WGW2",
+    "text": "The intranet pastes the star into its directory search filter without changing it.",
+    "marks": [
+     {
+      "id": "VET3WJHJJK",
+      "on": "H8DXQ7PPP9"
+     }
+    ]
+   },
+   {
+    "id": "JC9AA8X8VP",
+    "text": "In LDAP a star matches anything, so the directory reports that the admin entry matches.",
+    "marks": [
+     {
+      "id": "61WMNB0J62",
+      "on": "R9CV74BT15"
+     }
+    ]
+   },
+   {
+    "id": "HRRDEG9BNX",
+    "text": "The intranet signs the attacker in as the administrator.",
+    "marks": [
+     {
+      "id": "45PH68JRY7",
+      "on": "YJ5GFNZZG9"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "QHKHZ018DE",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "R90QW19HHP",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Intranet",
+    "color": "",
+    "ann": [
+     {
+      "id": "QA5DQVPA4R",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "8QEQMEZV19",
+    "icon": "directory",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Employee directory (LDAP)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "CPE3BCAM17",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "41CNJ29NW2",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "*",
+    "color": "",
+    "ann": [
+     {
+      "id": "CEXC3MP9QS",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "YDJHY3AVC6"
+   },
+   {
+    "id": "GWNB78BPE8",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "*",
+    "color": "",
+    "ann": [
+     {
+      "id": "HP8ZY42WZH",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "H8DXQ7PPP9"
+   },
+   {
+    "id": "VZ6MRQ5CT2",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7Z0Z99DYHJ",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "R9CV74BT15"
+   },
+   {
+    "id": "ZFCRKP9HH3",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "YJ5GFNZZG9"
+   }
+  ],
+  "edges": [
+   {
+    "id": "YDJHY3AVC6",
+    "from": "QHKHZ018DE",
+    "to": "R90QW19HHP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "H8DXQ7PPP9",
+    "from": "R90QW19HHP",
+    "to": "8QEQMEZV19",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "R9CV74BT15",
+    "from": "8QEQMEZV19",
+    "to": "R90QW19HHP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "YJ5GFNZZG9",
+    "from": "R90QW19HHP",
+    "to": "QHKHZ018DE",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

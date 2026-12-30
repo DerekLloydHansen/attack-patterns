@@ -1,0 +1,272 @@
+{
+ "format": "vapor-file",
+ "seal": "454018a9febb8776",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "WVNR-HHR3",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.056Z",
+  "modified": "2026-12-30T17:02:22.056Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "18. OSINT Footprinting",
+  "author": "",
+  "objective": "Map a company's weak points without touching its systems.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-169: Footprinting",
+  "description": "An attacker is preparing to break into AcmeCorp and wants a map first. Search engines have indexed a settings file that staff left in a public folder, and a search limited to AcmeCorp's site and that file type brings it up, password included. Job ads name the software the company runs, and staff profiles show who manages it and how email addresses are formed. Each fact seems harmless, but together they show where AcmeCorp is weak and whom to target, which breaches confidentiality. A company can run the same searches on itself, remove what should not be public and keep job ads general.",
+  "steps": [
+   {
+    "id": "2CKYEWTSDZ",
+    "text": "AcmeCorp staff leave a settings file with a password in a public web folder, where a search engine indexes it.",
+    "marks": [
+     {
+      "id": "HFT1NH43JS",
+      "on": "CRFX0CZT8S"
+     }
+    ]
+   },
+   {
+    "id": "RS05WMQB25",
+    "text": "Job ads and staff profiles name the software that AcmeCorp uses and the people who run it.",
+    "marks": [
+     {
+      "id": "KG2G9M081Z",
+      "on": "X3ATARHECD"
+     }
+    ]
+   },
+   {
+    "id": "EWXQMPDM1G",
+    "text": "The attacker uses special search terms (e.g., google dorking) to find the exposed file.",
+    "marks": [
+     {
+      "id": "7VXWW008FQ",
+      "on": "AF348EGPVD"
+     }
+    ]
+   },
+   {
+    "id": "79XMTP6BXP",
+    "text": "The attacker collects names, email patterns and software versions from job ads and profiles.",
+    "marks": [
+     {
+      "id": "XGD6V0M7V2",
+      "on": "NHFTRFP9FA"
+     }
+    ]
+   },
+   {
+    "id": "8FDW0G34ZQ",
+    "text": "The attacker combines the pieces into a plan: where to attack, with what, and whom to target.",
+    "marks": [
+     {
+      "id": "X0N8SV9WYF",
+      "on": "58SAJX2MY8"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "34BEQP71RS",
+    "icon": "user",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "AcmeCorp staff",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "1FDTMNAWKN",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "FQBZS0BGS6",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Search engine",
+    "text": "Search",
+    "color": "",
+    "ann": [
+     {
+      "id": "Y78YMXVZG8",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "58SAJX2MY8",
+    "icon": "attacker",
+    "x": 120,
+    "y": 241,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "6FKHKG9E2Q",
+    "icon": "webpage",
+    "x": 471,
+    "y": 362,
+    "size": 64,
+    "label": "Job ads and profiles",
+    "text": "Jobs",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "GA0HPXBXKR",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Code",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "5A8JJCD4PC",
+      "icon": "password",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "CRFX0CZT8S"
+   },
+   {
+    "id": "3YDKBQKX73",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Jobs",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "X3ATARHECD"
+   },
+   {
+    "id": "F910Q2YVEB",
+    "icon": "pii",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "X3ATARHECD"
+   },
+   {
+    "id": "8KSC7VJQ28",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "AF348EGPVD"
+   },
+   {
+    "id": "VFMN35R30N",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "AF348EGPVD"
+   },
+   {
+    "id": "W7WGK77239",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "NHFTRFP9FA"
+   },
+   {
+    "id": "GJH3W0SFMW",
+    "icon": "pii",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "NHFTRFP9FA"
+   }
+  ],
+  "edges": [
+   {
+    "id": "CRFX0CZT8S",
+    "from": "34BEQP71RS",
+    "to": "FQBZS0BGS6",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "X3ATARHECD",
+    "from": "34BEQP71RS",
+    "to": "6FKHKG9E2Q",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "AF348EGPVD",
+    "from": "58SAJX2MY8",
+    "to": "FQBZS0BGS6",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "NHFTRFP9FA",
+    "from": "58SAJX2MY8",
+    "to": "6FKHKG9E2Q",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

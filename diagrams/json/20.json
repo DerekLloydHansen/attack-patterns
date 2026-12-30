@@ -1,0 +1,245 @@
+{
+ "format": "vapor-file",
+ "seal": "dc4b31f010ce3aaf",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "P86E-34NY",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.081Z",
+  "modified": "2026-12-30T17:02:22.081Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "20. Malicious File Download",
+  "author": "",
+  "objective": "Gain remote control of Kenji's computer.",
+  "cia": [
+   "C",
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-185: Malicious Software Download",
+  "description": "An attacker wants control of as many computers as possible and uses a trusted website to get it. There is no need to break into the site, because it shows ads from outside companies and does not check them well. The attacker buys an ad that looks like a critical browser update. Kenji clicks it and receives an installer from the attacker's server. Windows warns about an unknown publisher, but Kenji runs it anyway. The attacker can now read, change or lock Kenji's files, which breaches confidentiality, integrity and availability. Browsers update themselves, so an update offered in an ad is fake.",
+  "steps": [
+   {
+    "id": "9XB004X31Y",
+    "text": "The attacker pays for an ad on a news site. It looks like a warning that the browser is out of date, and it links to malware.",
+    "marks": [
+     {
+      "id": "78X9C3WNBP",
+      "on": "4M1H3J9XZT"
+     }
+    ]
+   },
+   {
+    "id": "EG4RFKQHZJ",
+    "text": "Kenji clicks the ad and downloads BrowserUpdate.exe.",
+    "marks": [
+     {
+      "id": "V7CMN8KGTS",
+      "on": "DTP3BWXA4P"
+     }
+    ]
+   },
+   {
+    "id": "MG1N8ZAGFR",
+    "text": "Kenji clicks past the Windows warning and runs the file, which installs a remote-access program.",
+    "marks": [
+     {
+      "id": "MC26YMHWNF",
+      "on": "BJH69Y1KAX"
+     }
+    ]
+   },
+   {
+    "id": "HP3HVJNC0N",
+    "text": "The program connects to the attacker, who can now control Kenji's computer.",
+    "marks": [
+     {
+      "id": "4Z3B6PR5SP",
+      "on": "WGC1F6NQS2"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "38HBAPD9T0",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Kenji",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3RE6CSZJ1P",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "BJH69Y1KAX",
+    "icon": "computer",
+    "x": 120,
+    "y": 207,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "9YB83Q8BN0",
+      "icon": "trojan",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "P1T8508M9P",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CIA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "YPEHSQKHTR",
+    "icon": "webpage",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "News",
+    "color": "",
+    "ann": [
+     {
+      "id": "TD3XXVRG6T",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "54HNVW1VWH",
+    "icon": "attacker",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "BMZ5CDRVGM",
+    "icon": "webpage",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "Ad",
+    "color": "",
+    "ann": [
+     {
+      "id": "6XJQK3K45S",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "Y61RH2PWYF",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "4M1H3J9XZT"
+   },
+   {
+    "id": "ZJ9HSWGSQ1",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "QS49A7YCZK",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "DTP3BWXA4P"
+   },
+   {
+    "id": "8J32D1V8JY",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "AM0QF7EAXE",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "WGC1F6NQS2"
+   }
+  ],
+  "edges": [
+   {
+    "id": "4M1H3J9XZT",
+    "from": "54HNVW1VWH",
+    "to": "YPEHSQKHTR",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "DTP3BWXA4P",
+    "from": "YPEHSQKHTR",
+    "to": "38HBAPD9T0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "WGC1F6NQS2",
+    "from": "BJH69Y1KAX",
+    "to": "54HNVW1VWH",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

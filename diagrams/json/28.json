@@ -1,0 +1,223 @@
+{
+ "format": "vapor-file",
+ "seal": "ef4047c308da3a56",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "FP0G-J2VG",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.116Z",
+  "modified": "2026-12-30T17:02:22.116Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "28. Code Injection",
+  "author": "",
+  "objective": "Steal the database password that a website keeps secret.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-242: Code Injection",
+  "description": "An attacker wants the secrets that Acme's website keeps on its server. The site offers a calculator, and to save time the developer passed whatever people type to eval(), which runs text as program code. It works for 2 + 2, but it also works for anything else written in JavaScript. The attacker types an instruction that reads the server's secret settings. The code runs with all the powers of the website itself, and the calculator displays the database password as the result, which breaches confidentiality. The attacker could also change files or start other programs in the same way. A small math parser that understands only numbers and operators would treat the attack as a typing mistake.",
+  "steps": [
+   {
+    "id": "9W8YPACDSQ",
+    "text": "The attacker types JavaScript code into a calculator that expects a math problem.",
+    "marks": [
+     {
+      "id": "MSZKHVNH1K",
+      "on": "VRR8WGZZY7"
+     }
+    ]
+   },
+   {
+    "id": "0T3E5HBF51",
+    "text": "The website passes the text to eval(), a function that runs any text as code.",
+    "marks": [
+     {
+      "id": "ZMV2MAZ5EP",
+      "on": "67SGQEV2N9"
+     }
+    ]
+   },
+   {
+    "id": "H120A4ES2R",
+    "text": "The code runs inside the website's own program and reads the database password from its settings.",
+    "marks": [
+     {
+      "id": "YKE8VW3W5R",
+      "on": "R8KKMJ6EVF"
+     }
+    ]
+   },
+   {
+    "id": "PYYZEJZ2K8",
+    "text": "The calculator shows the password to the attacker as if it were the answer.",
+    "marks": [
+     {
+      "id": "ZKD5P8DG1D",
+      "on": "KV6RA93BJ4"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "5XJY0V7GP3",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "YBT3GYM3HQ",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Calculator",
+    "text": "Calc",
+    "color": "",
+    "ann": [
+     {
+      "id": "2XXNERTD80",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "SK2DYZP8QN",
+    "icon": "server",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Website's server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7D1KJX2AHB",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "YFNF3B3TX2",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "P1KSBT38PX",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "VRR8WGZZY7"
+   },
+   {
+    "id": "EMM9W84Z98",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "EXSS36MT0R",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "67SGQEV2N9"
+   },
+   {
+    "id": "VJYSF7WSTM",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "R8KKMJ6EVF"
+   },
+   {
+    "id": "70G4BRCQ4Q",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "KV6RA93BJ4"
+   }
+  ],
+  "edges": [
+   {
+    "id": "VRR8WGZZY7",
+    "from": "5XJY0V7GP3",
+    "to": "YBT3GYM3HQ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "67SGQEV2N9",
+    "from": "YBT3GYM3HQ",
+    "to": "SK2DYZP8QN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "R8KKMJ6EVF",
+    "from": "SK2DYZP8QN",
+    "to": "YBT3GYM3HQ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "KV6RA93BJ4",
+    "from": "YBT3GYM3HQ",
+    "to": "5XJY0V7GP3",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "format": "vapor-file",
+ "seal": "998bddb7632f5baf",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "GVP0-KHYA",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.244Z",
+  "modified": "2026-12-30T17:02:22.244Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "46. Training Data Poisoning",
+  "author": "",
+  "objective": "Teach a spam filter to let phishing emails through.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "MITRE ATLAS AML.T0020: Training Data Poisoning",
+  "description": "An attacker wants phishing emails to reach people's inboxes, but the email provider's AI filter catches them. The filter keeps learning: whenever a user clicks \"Not spam\", that email becomes a new training example. The attacker opens thousands of free accounts, sends them messages that look like the planned attack and marks every one as \"not spam\". The filter cannot tell these false votes from honest ones. After its nightly training, the line between spam and safe mail has moved, and the phishing emails now land on the safe side. Nobody changed the filter's code, but its judgment can no longer be trusted, which breaches integrity. The provider should give new accounts little influence and test each retrained filter on known phishing emails before using it.",
+  "steps": [
+   {
+    "id": "1VAMRHG32P",
+    "text": "From thousands of fake accounts, the attacker marks phishing emails as \"not spam\".",
+    "marks": [
+     {
+      "id": "96ZPYCA9A5",
+      "on": "5E1S854ASD"
+     }
+    ]
+   },
+   {
+    "id": "N5AZX1RN17",
+    "text": "The filter learns from these false examples when it is retrained that night.",
+    "marks": [
+     {
+      "id": "XYC1AEV884",
+      "on": "V8644RZX8Z"
+     }
+    ]
+   },
+   {
+    "id": "DC3PH4YPBY",
+    "text": "The attacker sends the real phishing email.",
+    "marks": [
+     {
+      "id": "PGBR4XMX5H",
+      "on": "DZ3WRW057K"
+     }
+    ]
+   },
+   {
+    "id": "K6G4FT1Q2W",
+    "text": "The filter now judges it to be safe and delivers it to people's inboxes.",
+    "marks": [
+     {
+      "id": "PFNQQN58FC",
+      "on": "R17C0ZP4BB"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "ZQF5SWWZNN",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "GQK0KJZRBE",
+    "icon": "database",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Training examples",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RMW5NZMGK7",
+      "icon": "corrupted",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "837HNZNX7P",
+    "icon": "ai-model",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Spam filter (AI)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "Q26C0ST522",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "PBFQ6S4V96",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "WWEWJZ1HTF",
+    "icon": "user",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Email users",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "MNBMTQMFKJ",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Bad examples",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7QZQQV7Y8X",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "SW4R76D13M",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "5E1S854ASD"
+   },
+   {
+    "id": "6GCY9FPBQN",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "M4PBNHVN19",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "V8644RZX8Z"
+   },
+   {
+    "id": "GJH2J7JVMT",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7Q8VCFB79J",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "DZ3WRW057K"
+   },
+   {
+    "id": "7S1YF27417",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "80Y8BXND35",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "R17C0ZP4BB"
+   }
+  ],
+  "edges": [
+   {
+    "id": "5E1S854ASD",
+    "from": "ZQF5SWWZNN",
+    "to": "GQK0KJZRBE",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "V8644RZX8Z",
+    "from": "GQK0KJZRBE",
+    "to": "837HNZNX7P",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "DZ3WRW057K",
+    "from": "ZQF5SWWZNN",
+    "to": "837HNZNX7P",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "R17C0ZP4BB",
+    "from": "837HNZNX7P",
+    "to": "WWEWJZ1HTF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

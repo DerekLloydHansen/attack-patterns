@@ -1,0 +1,245 @@
+{
+ "format": "vapor-file",
+ "seal": "91edd7c04e779bb0",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "CR0J-HB2W",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.136Z",
+  "modified": "2026-12-30T17:02:22.136Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "34. Password Spraying",
+  "author": "",
+  "objective": "Get into one employee account without locking any of them.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-565: Password Spraying",
+  "description": "An attacker wants any account at Acme, and it does not matter whose. Acme locks an account after three wrong passwords, so guessing many passwords for one person would fail quickly. The attacker turns the idea around and tries one very common password on many accounts. Staff names from public pages and Acme's predictable email format give the attacker 240 usernames. Each account sees a single wrong guess, so nothing locks and nobody is warned. Astrid chose Spring2024!, and that one match lets the attacker read her mail and files, which breaches confidentiality. A second login factor stops the attacker even when the password is right, and a list of banned passwords keeps such choices out.",
+  "steps": [
+   {
+    "id": "TRHF2YSWSE",
+    "text": "Astrid, an Acme employee, chooses a password that many people use: Spring2024!",
+    "marks": [
+     {
+      "id": "E23DC9FVZ3",
+      "on": "D84C2GHXCN"
+     }
+    ]
+   },
+   {
+    "id": "G71HDCG6J6",
+    "text": "The attacker collects staff names from public pages and turns them into 240 usernames.",
+    "marks": [
+     {
+      "id": "HSCYAB180G",
+      "on": "YXRKX5Z54T"
+     }
+    ]
+   },
+   {
+    "id": "FVQ98Z6HS1",
+    "text": "The attacker tries that one password once on every account, which stays below the limit that would lock them.",
+    "marks": [
+     {
+      "id": "XADG3DDD37",
+      "on": "ANAQ6JD2RQ"
+     }
+    ]
+   },
+   {
+    "id": "2DZ16CZ4NQ",
+    "text": "Astrid's account opens, and the attacker is inside Acme's systems.",
+    "marks": [
+     {
+      "id": "YYH3PXPYHH",
+      "on": "FKR916MSKG"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "0KKBTTPKG9",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "3QSEGQZFCJ",
+    "icon": "webpage",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Public staff names",
+    "text": "Staff",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "S5X6P8C4GM",
+    "icon": "webpage",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Acme's login",
+    "text": "Login",
+    "color": "",
+    "ann": [
+     {
+      "id": "2JEP924KYR",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "8R8PBRRX83",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "XHDA9JEZ0F",
+    "icon": "user",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Astrid",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "PCNQXKXWKP",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "2BX8HWKJSZ",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "D84C2GHXCN"
+   },
+   {
+    "id": "NV012RQJEF",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "YXRKX5Z54T"
+   },
+   {
+    "id": "S990FNZRGX",
+    "icon": "pii",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "YXRKX5Z54T"
+   },
+   {
+    "id": "5FYGXBHQHK",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "72BGM3M15S",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ANAQ6JD2RQ"
+   },
+   {
+    "id": "CJ2W1CJW94",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "FKR916MSKG"
+   }
+  ],
+  "edges": [
+   {
+    "id": "D84C2GHXCN",
+    "from": "XHDA9JEZ0F",
+    "to": "S5X6P8C4GM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "YXRKX5Z54T",
+    "from": "0KKBTTPKG9",
+    "to": "3QSEGQZFCJ",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "ANAQ6JD2RQ",
+    "from": "0KKBTTPKG9",
+    "to": "S5X6P8C4GM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "FKR916MSKG",
+    "from": "S5X6P8C4GM",
+    "to": "0KKBTTPKG9",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

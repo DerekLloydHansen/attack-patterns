@@ -1,0 +1,229 @@
+{
+ "format": "vapor-file",
+ "seal": "ba10d3f9834aa46d",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "B5P6-HC61",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:32.401Z",
+  "modified": "2026-12-30T17:02:32.401Z",
+  "edits": 0,
+  "browsers": [
+   "686Y"
+  ],
+  "title": "89. Privilege Escalation",
+  "author": "",
+  "objective": "Turn an ordinary user account into an administrator account.",
+  "cia": [
+   "C",
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-69: Target Programs with Elevated Privileges",
+  "description": "An attacker already controls Mateo's account at Acme, but Mateo is an ordinary user who cannot install software or open other people's files. The attacker looks for something powerful that is badly protected. A task called NightlyBackup runs every night as SYSTEM, the most powerful account in Windows, and it runs a script file. The task itself is protected, but by mistake every user may change the script. The attacker adds a single line and waits. At 2:00 a.m., Windows runs the line together with the backup. In the morning, Mateo's account can read, change and delete everything, which breaches confidentiality, integrity and availability. No password was cracked. Files that run with high rights must be editable only by administrators, and new administrators should trigger an alert.",
+  "steps": [
+   {
+    "id": "06MJ696YS3",
+    "text": "The attacker, using Mateo's ordinary account, finds a nightly backup script that any user can edit.",
+    "marks": [
+     {
+      "id": "5J9F922BBD",
+      "on": "CA92DRQDF4"
+     }
+    ]
+   },
+   {
+    "id": "TW06EJ4J04",
+    "text": "The attacker adds one line to it: \"add Mateo to the administrators\".",
+    "marks": [
+     {
+      "id": "G56704FVF9",
+      "on": "BH73W4AHRD"
+     }
+    ]
+   },
+   {
+    "id": "FWWF67BAGW",
+    "text": "At 2:00 a.m., Windows runs the whole script with its highest rights.",
+    "marks": [
+     {
+      "id": "B569VMJK54",
+      "on": "0SSF83MHBR"
+     }
+    ]
+   },
+   {
+    "id": "WYJ05KP5KV",
+    "text": "Mateo's account is now an administrator, and the attacker controls the computer.",
+    "marks": [
+     {
+      "id": "YJAZ8C9PKJ",
+      "on": "9PWC37XHND"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "8J0GS2ZD2M",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Attacker (as Mateo)",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "SBWT1VWVQD",
+    "icon": "custom-file",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "backup.ps1",
+    "text": "PS1",
+    "color": "",
+    "ann": [
+     {
+      "id": "XF7NDWPDWQ",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "9HA2Y1B2DT",
+    "icon": "server",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Windows (SYSTEM)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "S64SX4CK8X",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CIA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "TQAA816SVE",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "CA92DRQDF4"
+   },
+   {
+    "id": "49SJE6VYE4",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "CMD",
+    "color": "",
+    "ann": [
+     {
+      "id": "HBJF57EHB4",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "BH73W4AHRD"
+   },
+   {
+    "id": "AEVNJRQTY4",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "PS1",
+    "color": "",
+    "ann": [
+     {
+      "id": "HWXT9FN2KT",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "0SSF83MHBR"
+   },
+   {
+    "id": "7QDHDZDGZZ",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "9PWC37XHND"
+   }
+  ],
+  "edges": [
+   {
+    "id": "CA92DRQDF4",
+    "from": "8J0GS2ZD2M",
+    "to": "SBWT1VWVQD",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "BH73W4AHRD",
+    "from": "8J0GS2ZD2M",
+    "to": "SBWT1VWVQD",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "0SSF83MHBR",
+    "from": "SBWT1VWVQD",
+    "to": "9HA2Y1B2DT",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9PWC37XHND",
+    "from": "9HA2Y1B2DT",
+    "to": "8J0GS2ZD2M",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 150
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

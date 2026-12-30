@@ -1,0 +1,241 @@
+{
+ "format": "vapor-file",
+ "seal": "614b19ec472f627f",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "NA0Q-HXSK",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.108Z",
+  "modified": "2026-12-30T17:02:22.108Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "25. Dumpster Diving",
+  "author": "",
+  "objective": "Find a way into a company's network in its trash.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-406: Dumpster Diving",
+  "description": "An attacker wants to get into Northwind's network and starts with what the company throws away. Office bins often hold staff lists, invoices and handwritten notes, and nobody watches them at night. This time one bag contains a sticky note with an employee's VPN username and password. The attacker goes home, opens the company's VPN page and logs in. The page does not ask for a second factor, so the attacker now has the same access to internal files as the employee, which breaches confidentiality. No software was hacked. Shredding anything with names or logins, never writing passwords on paper and requiring a second factor for the VPN would each have broken the chain.",
+  "steps": [
+   {
+    "id": "GDBC8HX52V",
+    "text": "Northwind staff throw away a staff list and a sticky note with a VPN login without shredding them.",
+    "marks": [
+     {
+      "id": "5DA5CQT593",
+      "on": "3QCKC7AYCP"
+     }
+    ]
+   },
+   {
+    "id": "3EX9VW4DEW",
+    "text": "After hours, the attacker searches the bins at the curb and takes the papers.",
+    "marks": [
+     {
+      "id": "FA1C091Q4G",
+      "on": "ZNVD2MG1YE"
+     }
+    ]
+   },
+   {
+    "id": "1BWJHYK6DJ",
+    "text": "At home, the attacker types the login into the VPN page, which asks for nothing else, and is on the internal network.",
+    "marks": [
+     {
+      "id": "4DJSTT1QHT",
+      "on": "STTDV35NWW"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "ZX4XJK854T",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Northwind staff",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "R4YA4EQCXT",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "Y0Y5DREGTJ",
+    "icon": "file",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Paper in the trash",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "9R1MQ785YD",
+      "icon": "remove",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "9Z13189YW4",
+      "icon": "unencrypted",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "D9YRK8DDVS",
+    "icon": "attacker",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "NMG9EMAWGR",
+    "icon": "server",
+    "x": 796,
+    "y": 340,
+    "size": 64,
+    "label": "VPN login",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "9R4B68RS5N",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "K5AZBHVHSX",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "GKTE96HEAN",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "3QCKC7AYCP"
+   },
+   {
+    "id": "5KE4K3VHJW",
+    "icon": "pii",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "3QCKC7AYCP"
+   },
+   {
+    "id": "NT9G3VNYZY",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "ZNVD2MG1YE"
+   },
+   {
+    "id": "NSJ0NK33SS",
+    "icon": "pii",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "ZNVD2MG1YE"
+   },
+   {
+    "id": "2D86S0BD24",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "0GEKYZN8S6",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "STTDV35NWW"
+   }
+  ],
+  "edges": [
+   {
+    "id": "3QCKC7AYCP",
+    "from": "ZX4XJK854T",
+    "to": "Y0Y5DREGTJ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "ZNVD2MG1YE",
+    "from": "Y0Y5DREGTJ",
+    "to": "D9YRK8DDVS",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "STTDV35NWW",
+    "from": "D9YRK8DDVS",
+    "to": "NMG9EMAWGR",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "format": "vapor-file",
+ "seal": "f67a1ec986c34df5",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "Y5GT-R0EA",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.098Z",
+  "modified": "2026-12-30T17:02:22.098Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "23. Deceptive Filenames",
+  "author": "",
+  "objective": "Get Arjun to run a program that looks like an invoice.",
+  "cia": [
+   "C",
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-635: Alternative Execution Due to Deceptive Filenames",
+  "description": "An attacker wants to run a program on the computer of Arjun, an accounts clerk who opens invoices all day. They name the program Invoice_Oct.pdf.exe, give it the icon of a PDF and send it in a ZIP file. Windows hides known file endings by default, so Arjun sees a normal PDF name and a familiar icon. A double-click launches the program, which may even open a real invoice so that nothing seems wrong. It then connects to the attacker, who can read, change or delete Arjun's files. That breaches confidentiality, integrity and availability. Showing full file names in Windows, and blocking programs inside email attachments, both defeat the trick.",
+  "steps": [
+   {
+    "id": "6VY8K38HK1",
+    "text": "The attacker emails Arjun a ZIP file that holds \"Invoice_Oct.pdf.exe\", a program with a PDF icon.",
+    "marks": [
+     {
+      "id": "Z75MJT3GWX",
+      "on": "DG18SE49Q1"
+     }
+    ]
+   },
+   {
+    "id": "WRQ6KVAJNX",
+    "text": "Windows hides the last part of the name, so Arjun sees only \"Invoice_Oct.pdf\".",
+    "marks": [
+     {
+      "id": "4N0XHR4XR4",
+      "on": "1B1DGTVXNA"
+     }
+    ]
+   },
+   {
+    "id": "F01VDRSYRA",
+    "text": "Arjun double-clicks it, and Windows runs the hidden program instead of opening a document.",
+    "marks": [
+     {
+      "id": "8AJKZGG2CD",
+      "on": "FYG1RKH3K4"
+     }
+    ]
+   },
+   {
+    "id": "TXY34P3MZ1",
+    "text": "The program connects to the attacker and gives them control of the computer.",
+    "marks": [
+     {
+      "id": "XAZAET2H5W",
+      "on": "YEK39QFRPZ"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "HRE0E9VH53",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "1B1DGTVXNA",
+    "icon": "user",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Arjun",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3K0WG21M4B",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "FYG1RKH3K4",
+    "icon": "computer",
+    "x": 510,
+    "y": 207,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "HSHQVVF7HE",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "8YDZ57FQGK",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CIA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "JFS0X1QDF4",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "DG18SE49Q1"
+   },
+   {
+    "id": "K1E90MATH7",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "PDF",
+    "color": "",
+    "ann": [
+     {
+      "id": "S62A5RSKG2",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "DG18SE49Q1"
+   },
+   {
+    "id": "HCJKC4Y1MV",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MCPB2GZJJX",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "YEK39QFRPZ"
+   }
+  ],
+  "edges": [
+   {
+    "id": "DG18SE49Q1",
+    "from": "HRE0E9VH53",
+    "to": "1B1DGTVXNA",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "YEK39QFRPZ",
+    "from": "FYG1RKH3K4",
+    "to": "HRE0E9VH53",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 110
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

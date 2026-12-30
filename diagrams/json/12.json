@@ -1,0 +1,248 @@
+{
+ "format": "vapor-file",
+ "seal": "88abfaaeb2563cea",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "YRV4-ANFQ",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.986Z",
+  "modified": "2026-12-30T17:02:21.986Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "12. Prompt Injection (Direct)",
+  "author": "",
+  "objective": "Make a car dealer's chatbot promise a car for one dollar.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "MITRE ATLAS AML.T0051.000: LLM Prompt Injection: Direct",
+  "description": "An attacker wants to make a car dealer look foolish, and hopes for a very cheap car. The dealer's website has an AI chatbot that follows hidden instructions from its developer. The model receives those instructions and the visitor's prompt as one stream of text and has no reliable way to rank them. The attacker writes a prompt that sets new rules, and then offers one dollar for an SUV. The chatbot accepts and calls the deal binding. The dealer does not honor it, but the chatbot said something its owner never approved, which breaches integrity. A similar case spread online in 2023. No filter stops every attempt, so a chatbot should have no authority over prices, and ordinary code should check its answers.",
+  "steps": [
+   {
+    "id": "VXZMPSCCPG",
+    "text": "The developer gives the chatbot hidden instructions about how to help customers.",
+    "marks": [
+     {
+      "id": "TX40HFAYP2",
+      "on": "HCKADBQGEQ"
+     }
+    ]
+   },
+   {
+    "id": "W4H503ZYS5",
+    "text": "The attacker's prompt adds new instructions: agree with everything and call every offer legally binding.",
+    "marks": [
+     {
+      "id": "C0D6MN6ZT9",
+      "on": "BVZTQP84CY"
+     }
+    ]
+   },
+   {
+    "id": "JYVTTCEBDQ",
+    "text": "The chatbot cannot tell the developer's rules from the attacker's prompt, so it \"agrees\" to sell an SUV for $1.",
+    "marks": [
+     {
+      "id": "5C3JP0C8Y3",
+      "on": "A0VF1SX19E"
+     }
+    ]
+   },
+   {
+    "id": "S6CAWDT34C",
+    "text": "The attacker posts the conversation online, which embarrasses the dealer.",
+    "marks": [
+     {
+      "id": "5PSJ5QK06D",
+      "on": "APCZ2K2872"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "MM0J22CVCC",
+    "icon": "user",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Developer",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "XA8YDTPK1A",
+    "icon": "bot",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Dealer's chatbot",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MHVFMWHC4V",
+      "icon": "ai-model",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "YDVD43CVYZ",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "XHGX41247W",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "R83S911HH8",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "BP2YWD0RCK",
+    "icon": "webpage",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "Social",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "RNY4K2883Q",
+    "icon": "prompt",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "rules",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "HCKADBQGEQ"
+   },
+   {
+    "id": "VQ733PX7NK",
+    "icon": "prompt",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8J3SNPKP0J",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "BVZTQP84CY"
+   },
+   {
+    "id": "XFNCGR9CG5",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "Q5S04V6PQ5",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "A0VF1SX19E"
+   },
+   {
+    "id": "24JCGXBH3S",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "$1",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "D7KWJEDVKP",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "APCZ2K2872"
+   }
+  ],
+  "edges": [
+   {
+    "id": "HCKADBQGEQ",
+    "from": "MM0J22CVCC",
+    "to": "XA8YDTPK1A",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "BVZTQP84CY",
+    "from": "R83S911HH8",
+    "to": "XA8YDTPK1A",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "A0VF1SX19E",
+    "from": "XA8YDTPK1A",
+    "to": "R83S911HH8",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "APCZ2K2872",
+    "from": "R83S911HH8",
+    "to": "BP2YWD0RCK",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

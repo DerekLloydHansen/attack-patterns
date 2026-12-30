@@ -1,0 +1,254 @@
+{
+ "format": "vapor-file",
+ "seal": "f7562579cdd60e60",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "XM7V-MMRH",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.364Z",
+  "modified": "2026-12-30T17:02:22.364Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "57. Fuzzing",
+  "author": "",
+  "objective": "Find an input that crashes an image viewer.",
+  "cia": [
+   "A"
+  ],
+  "attackType": "CAPEC-28: Fuzzing",
+  "description": "An attacker wants to find a flaw in PhotoView that nobody knows about yet. Reading millions of instructions by hand would take too long, so the attacker lets a program called a fuzzer do the searching. It takes one valid image, changes a byte or two at random and opens the result, again and again. Most copies do nothing interesting. Number 4,118 has an absurdly large width. PhotoView multiplies the numbers without checking them, the result is too big for its variable, and it reserves far too little memory. Writing the image runs past the end, and the program crashes, which breaches availability. The attacker can send that file to others or turn it into a stronger attack. Developers should run fuzzers on their own programs first.",
+  "steps": [
+   {
+    "id": "11JPY8BRBK",
+    "text": "The attacker gives the fuzzer one valid image file to start from.",
+    "marks": [
+     {
+      "id": "Y2K9RJR1AW",
+      "on": "94GTRPFMXJ"
+     }
+    ]
+   },
+   {
+    "id": "M79D8YBN0T",
+    "text": "The fuzzer makes thousands of copies, changes a byte or two in each, and opens every copy in PhotoView.",
+    "marks": [
+     {
+      "id": "MBGPT0045J",
+      "on": "6XABXW39NA"
+     }
+    ]
+   },
+   {
+    "id": "R0HKBRGM34",
+    "text": "Copy 4,118 claims a gigantic width, so PhotoView reserves too little memory, writes past the end and crashes.",
+    "marks": [
+     {
+      "id": "5KVATCY0AM",
+      "on": "X7C2S53VK2"
+     }
+    ]
+   },
+   {
+    "id": "BVGF83Z4FS",
+    "text": "The fuzzer notices the crash and saves the exact file that caused it.",
+    "marks": [
+     {
+      "id": "DP65AYD3Y3",
+      "on": "0M7H9197PB"
+     }
+    ]
+   },
+   {
+    "id": "RAGZ7CFD2C",
+    "text": "The attacker now has a file that crashes PhotoView every time, and studies whether it can do more.",
+    "marks": [
+     {
+      "id": "XBV5A7BHQW",
+      "on": "BX6EVTR8A6"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "BJDVETRNTE",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "FGM04CWRNP",
+    "icon": "bot",
+    "x": 458,
+    "y": 120,
+    "size": 64,
+    "label": "Fuzzer",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "X7C2S53VK2",
+    "icon": "software",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "PhotoView",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TE5G2W681H",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "842A6349YG",
+      "icon": "buggy",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "BN3FVNXTY3",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "A",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "M1FMSWDXQH",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "IMG",
+    "color": "",
+    "ann": [],
+    "on": "94GTRPFMXJ"
+   },
+   {
+    "id": "1G46MBP9GK",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "IMG",
+    "color": "",
+    "ann": [
+     {
+      "id": "KSF9SJS6GH",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "GVTQ1S6TZG",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "6XABXW39NA"
+   },
+   {
+    "id": "7GB5XP2BMV",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "IMG",
+    "color": "",
+    "ann": [
+     {
+      "id": "P9VTFEGGDD",
+      "icon": "broken",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "0M7H9197PB"
+   },
+   {
+    "id": "1YEZEDR1CE",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "IMG",
+    "color": "",
+    "ann": [
+     {
+      "id": "JW4BJ0X9YH",
+      "icon": "broken",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "BX6EVTR8A6"
+   }
+  ],
+  "edges": [
+   {
+    "id": "94GTRPFMXJ",
+    "from": "BJDVETRNTE",
+    "to": "FGM04CWRNP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "6XABXW39NA",
+    "from": "FGM04CWRNP",
+    "to": "X7C2S53VK2",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "0M7H9197PB",
+    "from": "X7C2S53VK2",
+    "to": "FGM04CWRNP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "BX6EVTR8A6",
+    "from": "FGM04CWRNP",
+    "to": "BJDVETRNTE",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

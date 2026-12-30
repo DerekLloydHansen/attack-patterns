@@ -1,0 +1,312 @@
+{
+ "format": "vapor-file",
+ "seal": "f34957e06cf086af",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "3KX2-2SG5",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.977Z",
+  "modified": "2026-12-30T17:02:21.977Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "10. Sensitive Data Exposure",
+  "author": "",
+  "objective": "Use leaked cloud keys to copy a company's data.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-37: Retrieve Embedded Sensitive Data",
+  "description": "An attacker wants access to company cloud accounts without breaking in. Bots that search new code on GitHub for keys make this easy. A developer at Acme pastes real cloud keys into a settings file while testing and pushes the file to a public GitHub repository. The bot finds them within minutes. The developer soon deletes the lines, but the old version remains in the GitHub repository's history. The attacker uses the keys to download customer files, which breaches confidentiality. A leaked key must be replaced, not just deleted.",
+  "steps": [
+   {
+    "id": "Z1PDMFSJ3A",
+    "text": "A developer pastes cloud keys into a settings file and publishes it to a public GitHub repository.",
+    "marks": [
+     {
+      "id": "8PXD710JZZ",
+      "on": "JCR03FYZ00"
+     }
+    ]
+   },
+   {
+    "id": "QS7YMDK6Q4",
+    "text": "The attacker's bot watches new code on GitHub and finds the keys within minutes.",
+    "marks": [
+     {
+      "id": "MG2H9GG0WX",
+      "on": "P5GB155VAC"
+     }
+    ]
+   },
+   {
+    "id": "GDDEWK77GG",
+    "text": "The bot passes the keys to the attacker.",
+    "marks": [
+     {
+      "id": "DAG50QMF92",
+      "on": "WKJSNXEV3K"
+     }
+    ]
+   },
+   {
+    "id": "ZX632BEAGN",
+    "text": "The developer notices and deletes the keys, but the repository's history still shows them.",
+    "marks": [
+     {
+      "id": "S0F87J1WT7",
+      "on": "QHGXJQ2YXD"
+     }
+    ]
+   },
+   {
+    "id": "G6MFYVWKH7",
+    "text": "The keys still work, so the attacker uses them to copy customer files from Acme's cloud.",
+    "marks": [
+     {
+      "id": "1DQY17RV4W",
+      "on": "A90TWRA3V2"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "8W7DVXB54X",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Developer",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7P5ETERNEE",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "CDF69E2QZE",
+    "icon": "webpage",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "GitHub repository",
+    "text": "Code",
+    "color": "",
+    "ann": [
+     {
+      "id": "6PAVQN4QRR",
+      "icon": "online",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "PTSY00H3Z8",
+    "icon": "bot",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "Search bot",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "P7RQ9MYMW7",
+    "icon": "attacker",
+    "x": 796,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "RC0Q42XA1D",
+    "icon": "cloud",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Acme's cloud",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TSPWVAM9YG",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "GXVYRYE84Y",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Code",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "AG8P4GK83K",
+      "icon": "generic-key",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "JCR03FYZ00"
+   },
+   {
+    "id": "P1292G0J2W",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "G5FQKJTPAJ",
+      "icon": "remove",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "QHGXJQ2YXD"
+   },
+   {
+    "id": "HBQMN5NZN5",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "EEQWHY28FR",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "P5GB155VAC"
+   },
+   {
+    "id": "X3SYMY1C1D",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "WKJSNXEV3K"
+   },
+   {
+    "id": "CMYGYT23A0",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "A90TWRA3V2"
+   },
+   {
+    "id": "24XN1NAA1Y",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZSGZJSX4X9",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "A90TWRA3V2"
+   }
+  ],
+  "edges": [
+   {
+    "id": "JCR03FYZ00",
+    "from": "8W7DVXB54X",
+    "to": "CDF69E2QZE",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "QHGXJQ2YXD",
+    "from": "8W7DVXB54X",
+    "to": "CDF69E2QZE",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "P5GB155VAC",
+    "from": "PTSY00H3Z8",
+    "to": "CDF69E2QZE",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "WKJSNXEV3K",
+    "from": "PTSY00H3Z8",
+    "to": "P7RQ9MYMW7",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "A90TWRA3V2",
+    "from": "P7RQ9MYMW7",
+    "to": "RC0Q42XA1D",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

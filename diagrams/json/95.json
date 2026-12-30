@@ -1,0 +1,281 @@
+{
+ "format": "vapor-file",
+ "seal": "5e98cbd70252a5ed",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "FPHA-2VR5",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.661Z",
+  "modified": "2026-12-30T17:02:22.661Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "95. Spectre",
+  "author": "",
+  "objective": "Read a secret that the processor should keep out of reach.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-663: Exploitation of Transient Instruction Execution",
+  "description": "An attacker can run a program on a computer and wants another program's secret. Modern processors save time by guessing. At a check, they predict the result and work ahead, and they throw the work away if the guess was wrong. The attacker trains it to expect that a number is always in range, and then gives it one that is not. For a moment the processor reads the secret and uses it to load one of 256 slots into its fast cache. The result is discarded, but the slot stays loaded. By timing each slot, the attacker finds the fast one and learns the value, which breaches confidentiality. Updates to processors and operating systems each close part of the problem.",
+  "steps": [
+   {
+    "id": "N2F6DN6V9J",
+    "text": "The attacker runs a range check many times with valid numbers, so the processor learns to expect \"in range\".",
+    "marks": [
+     {
+      "id": "G692E2YAMR",
+      "on": "2V79D1BBKG"
+     }
+    ]
+   },
+   {
+    "id": "YKB5AEVCS3",
+    "text": "The attacker then sends a number far out of range, which points at the secret.",
+    "marks": [
+     {
+      "id": "N483BYST2S",
+      "on": "JF35WWC949"
+     }
+    ]
+   },
+   {
+    "id": "GNK3V9EP65",
+    "text": "The processor guesses \"in range\" again and reads the secret before the check is finished.",
+    "marks": [
+     {
+      "id": "7HNJZN9H0B",
+      "on": "NF9P5H2NB8"
+     }
+    ]
+   },
+   {
+    "id": "WF75MJTCMY",
+    "text": "It notices the mistake and discards the result, but the read has left a trace in the cache.",
+    "marks": [
+     {
+      "id": "KH3CC592JF",
+      "on": "Q4QDZPFFV6"
+     }
+    ]
+   },
+   {
+    "id": "BZAMZRG03P",
+    "text": "The attacker measures which cache slot answers fastest, and that slot reveals the secret.",
+    "marks": [
+     {
+      "id": "K87CT5WXFP",
+      "on": "0KQ1K10MNM"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "5VZVV6JE9J",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "FCJF5GGBFE",
+    "icon": "cpu",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Processor",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "R60S8NRC2Y",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "Y4YQ4RX26V",
+    "icon": "memory-ram",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Secret in memory",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "Z5YYFP1HDQ",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "KS23DKWE78",
+    "icon": "memory-ram",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Processor's cache",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "J5GB9G7PSX",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "in range",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "YDZRXWE142",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "2V79D1BBKG"
+   },
+   {
+    "id": "07B6KG8N4J",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "out of range",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RJKWGB1J6Q",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "JF35WWC949"
+   },
+   {
+    "id": "DK00GF97K2",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "NF9P5H2NB8"
+   },
+   {
+    "id": "KV92MYWPHQ",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3TN5V7NVK5",
+      "icon": "wait",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Q4QDZPFFV6"
+   },
+   {
+    "id": "SK3983VEHS",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XDER4SH4WG",
+      "icon": "monitored",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "0KQ1K10MNM"
+   }
+  ],
+  "edges": [
+   {
+    "id": "2V79D1BBKG",
+    "from": "5VZVV6JE9J",
+    "to": "FCJF5GGBFE",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "JF35WWC949",
+    "from": "5VZVV6JE9J",
+    "to": "FCJF5GGBFE",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "NF9P5H2NB8",
+    "from": "Y4YQ4RX26V",
+    "to": "FCJF5GGBFE",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Q4QDZPFFV6",
+    "from": "FCJF5GGBFE",
+    "to": "KS23DKWE78",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "0KQ1K10MNM",
+    "from": "KS23DKWE78",
+    "to": "5VZVV6JE9J",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

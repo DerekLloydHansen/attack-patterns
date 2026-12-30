@@ -1,0 +1,211 @@
+{
+ "format": "vapor-file",
+ "seal": "9c3c06b0d6d50691",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "CCX9-V3Z7",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.426Z",
+  "modified": "2026-12-30T17:02:22.426Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "68. Cryptanalysis",
+  "author": "",
+  "objective": "Read a secret message without having the key.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-97: Cryptanalysis",
+  "description": "An attacker wants to know what two people are saying to each other. They write in a code of their own that always replaces one letter with the same other letter. The attacker intercepts one of their messages and does not have the key. The code hides the letters but not their pattern. In English, E is the most common letter, and one letter in the message appears far more often than any other. The attacker takes it to be E, tries short words that fit and corrects mistakes along the way. The text soon reads \"FLEE AT ONCE WE ARE DISCOVERED\", which breaches confidentiality. No computer was needed. People should not invent their own codes. A modern, public method such as AES-GCM leaves no pattern to count.",
+  "steps": [
+   {
+    "id": "B9X6GDMMMW",
+    "text": "The sender hides a message with a home-made code that swaps every letter for another one.",
+    "marks": [
+     {
+      "id": "K5W7S97K9B",
+      "on": "YV5PPQZZSW"
+     }
+    ]
+   },
+   {
+    "id": "Y9EXSE4T6C",
+    "text": "The message travels to the receiver, who knows the code.",
+    "marks": [
+     {
+      "id": "BTH8P42G43",
+      "on": "Q6FR90JBR0"
+     }
+    ]
+   },
+   {
+    "id": "Z0GH1GVM0J",
+    "text": "The attacker intercepts a copy, which looks like nonsense.",
+    "marks": [
+     {
+      "id": "BDCB8VPQJN",
+      "on": "GB8GWV0TPJ"
+     }
+    ]
+   },
+   {
+    "id": "EC17S81RXA",
+    "text": "The attacker counts the letters and guesses that the most common one stands for E, then fills in likely words until the message makes sense.",
+    "marks": [
+     {
+      "id": "SX0JEGNBFQ",
+      "on": "1QDM853PM8"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "AR8QQKEPXP",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Sender",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "DBD55S225D",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "GHAZCYJTGY",
+    "icon": "message",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Coded message",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8EBNT8SWHK",
+      "icon": "encrypted",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "7NRGYYR7BD",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "XVTRVK5BDY",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "0T13V23NAP",
+    "icon": "user",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Receiver",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "1QDM853PM8",
+    "icon": "attacker",
+    "x": 471,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "3B6ZDVQ957",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "YV5PPQZZSW"
+   },
+   {
+    "id": "MDT59DNGDX",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "Q6FR90JBR0"
+   },
+   {
+    "id": "MCFE4685EA",
+    "icon": "monitored",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "GB8GWV0TPJ"
+   }
+  ],
+  "edges": [
+   {
+    "id": "YV5PPQZZSW",
+    "from": "AR8QQKEPXP",
+    "to": "GHAZCYJTGY",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Q6FR90JBR0",
+    "from": "GHAZCYJTGY",
+    "to": "0T13V23NAP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "GB8GWV0TPJ",
+    "from": "GHAZCYJTGY",
+    "to": "1QDM853PM8",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

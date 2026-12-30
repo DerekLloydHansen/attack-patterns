@@ -1,0 +1,239 @@
+{
+ "format": "vapor-file",
+ "seal": "862df996d143c180",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "AHA2-H8S9",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.433Z",
+  "modified": "2026-12-30T17:02:22.433Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "70. Tapjacking",
+  "author": "",
+  "objective": "Get permission to read Vera's text messages.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-506: Tapjacking",
+  "description": "An attacker wants the one-time login codes that Vera's bank sends her by text message. Vera would refuse if a game asked to read her messages. The game therefore opens the real permission request and immediately covers it with a cheerful picture. Its PLAY button sits exactly over the hidden Allow button. Vera's phone runs an older version of Android that lets a tap pass through the top layer to the one below. Vera thinks that she has started a game, but she has given it permission to read her messages. The codes now go to the attacker, which breaches confidentiality. Newer versions of Android block taps that pass through another app's window.",
+  "steps": [
+   {
+    "id": "RQYH5XHVBJ",
+    "text": "Vera installs a free game that the attacker made.",
+    "marks": [
+     {
+      "id": "J5MHKV32J3",
+      "on": "3N5QZDNND4"
+     }
+    ]
+   },
+   {
+    "id": "PADAZ4AY3B",
+    "text": "The game opens Android's real permission request for text messages and covers it with its own screen.",
+    "marks": [
+     {
+      "id": "PENEGGHRRK",
+      "on": "0MVM2VVZ5G",
+      "dx": 22,
+      "dy": 0
+     }
+    ]
+   },
+   {
+    "id": "B7TQFA9FFY",
+    "text": "Vera taps PLAY, but the tap passes through and lands on the hidden Allow button.",
+    "marks": [
+     {
+      "id": "DCE6S3C33Q",
+      "on": "RKNYFCQK3B"
+     }
+    ]
+   },
+   {
+    "id": "4PV465JR0N",
+    "text": "The game can now read Vera's text messages, and it sends her bank's login codes to the attacker.",
+    "marks": [
+     {
+      "id": "EJ2V9MRDE7",
+      "on": "6G9MNYQMGZ"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "JKV0SY2DBM",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "0MVM2VVZ5G",
+    "icon": "smartphone",
+    "x": 510,
+    "y": 120,
+    "size": 170,
+    "label": "Vera's phone",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "BQ2N7KV6NN",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": "",
+      "dx": 72,
+      "dy": -58
+     },
+     {
+      "id": "Z5S754G0SJ",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": "",
+      "dx": 72,
+      "dy": 62
+     }
+    ]
+   },
+   {
+    "id": "834QYE02V8",
+    "icon": "user",
+    "x": 510,
+    "y": 384,
+    "size": 64,
+    "label": "Vera",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "W6FK9J9FS0",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "5YH2ZT7AF5",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "3N5QZDNND4"
+   },
+   {
+    "id": "5F5GW3K2BV",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XZG01HXCKE",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "RKNYFCQK3B"
+   },
+   {
+    "id": "EWF6XJ44BH",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Bank login",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "V7GJVW85SM",
+      "icon": "token",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "6G9MNYQMGZ"
+   }
+  ],
+  "edges": [
+   {
+    "id": "3N5QZDNND4",
+    "from": "JKV0SY2DBM",
+    "to": "0MVM2VVZ5G",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "RKNYFCQK3B",
+    "from": "834QYE02V8",
+    "to": "0MVM2VVZ5G",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "6G9MNYQMGZ",
+    "from": "0MVM2VVZ5G",
+    "to": "JKV0SY2DBM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [
+   {
+    "id": "2EMAHV38XE",
+    "x": 469,
+    "y": 83,
+    "w": 82,
+    "h": 62,
+    "label": "Allow",
+    "dash": true
+   }
+  ],
+  "texts": [
+   {
+    "id": "NR5TCP8AFK",
+    "x": 479,
+    "y": 113,
+    "w": 62,
+    "h": 26,
+    "text": "PLAY",
+    "size": 13,
+    "bold": true,
+    "border": true,
+    "align": "center",
+    "color": ""
+   }
+  ],
+  "icons": {}
+ }
+}

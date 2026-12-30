@@ -1,0 +1,220 @@
+{
+ "format": "vapor-file",
+ "seal": "cb2f78f3e70f41d7",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "XN1Y-R9AF",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.572Z",
+  "modified": "2026-12-30T17:02:22.572Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "82. Adversarial Examples (Stop Sign)",
+  "author": "",
+  "objective": "Make a self-driving car misread a stop sign.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "MITRE ATLAS AML.T0015: Evade AI Model",
+  "description": "An attacker wants to cause accidents at an intersection. A self-driving car recognizes signs with an AI model that has learned which patterns of pixels usually belong to which sign. It does not understand signs as people do. The attacker tries many sticker patterns on a copy of the model and keeps those that push it toward a wrong answer. A few black and white stickers on a real stop sign are enough. To people they look like ordinary vandalism, but the car reads a speed limit and drives on. The attacker never touched the car, yet its picture of the world is wrong, which breaches integrity. Researchers showed this with a real sign in 2018. The car should also check its map and compare many frames before it decides.",
+  "steps": [
+   {
+    "id": "833B10DS6J",
+    "text": "The attacker tests many sticker patterns on a copy of the AI model to find some that confuse it.",
+    "marks": [
+     {
+      "id": "FFPQE8SB13",
+      "on": "WT3F5E7S9Q"
+     }
+    ]
+   },
+   {
+    "id": "1949EV9SP0",
+    "text": "The attacker puts the stickers on a real stop sign, which the car's camera then sees.",
+    "marks": [
+     {
+      "id": "NXND88BQTS",
+      "on": "DZEA38SXFZ"
+     }
+    ]
+   },
+   {
+    "id": "9KBPA7J3Q3",
+    "text": "The camera sends the picture to the AI. A person would still see a stop sign.",
+    "marks": [
+     {
+      "id": "GZG1N572YM",
+      "on": "V9R971RMMY"
+     }
+    ]
+   },
+   {
+    "id": "272HRW7NPP",
+    "text": "The AI reports \"Speed Limit 45\", and the car does not stop.",
+    "marks": [
+     {
+      "id": "DZEPGAGRPE",
+      "on": "AZFK5G1QCH"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "WT3F5E7S9Q",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "XKX3E68FZS",
+    "icon": "camera",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Car's camera",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "6T6XPT4P7S",
+    "icon": "ai-model",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Sign recognition (AI)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "5HSWVR4FFJ",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "5VGSSWC1Y2",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "KTMWZT7VDN",
+    "icon": "industrial-control-system",
+    "x": 822,
+    "y": 340,
+    "size": 64,
+    "label": "Car's controls",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "0E5K46D9GS",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "STOP",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JR5HS94HB9",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "DZEA38SXFZ"
+   },
+   {
+    "id": "5QVWY8GVY9",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "STOP",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KFFZ2VJAE4",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "V9R971RMMY"
+   },
+   {
+    "id": "TX5B5DFMB5",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "45",
+    "color": "",
+    "ann": [
+     {
+      "id": "WNM54STF8J",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "AZFK5G1QCH"
+   }
+  ],
+  "edges": [
+   {
+    "id": "DZEA38SXFZ",
+    "from": "WT3F5E7S9Q",
+    "to": "XKX3E68FZS",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "V9R971RMMY",
+    "from": "XKX3E68FZS",
+    "to": "6T6XPT4P7S",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "AZFK5G1QCH",
+    "from": "6T6XPT4P7S",
+    "to": "KTMWZT7VDN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

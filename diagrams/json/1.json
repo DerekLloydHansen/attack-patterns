@@ -1,0 +1,162 @@
+{
+ "format": "vapor-file",
+ "seal": "4facfab0ab2578d1",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "DASX-NRGB",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.839Z",
+  "modified": "2026-12-30T17:02:21.840Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "1. Brute Force Attack",
+  "author": "",
+  "objective": "Log in to a shopper's account by guessing the password.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-49: Password Brute Forcing",
+  "description": "An attacker wants to use Nora's account at an online shop but does not know her password. Trying every possible combination could take years, so the attacker's script starts with the passwords that people choose most often. The shop allows unlimited guesses and never slows them down. Nora picked a common password, and the script finds it on the ninth try. The attacker is now logged in as Nora, reads her saved address and card details, and orders goods in her name. That breaches confidentiality and integrity. Limiting the number of guesses, requiring a second login factor, and choosing a long random password would each have stopped the attack.",
+  "steps": [
+   {
+    "id": "XSYXED3NPX",
+    "text": "The attacker loads a script with a list of the passwords people choose most often.",
+    "marks": [
+     {
+      "id": "QYNJ01BNVN",
+      "on": "2N4TSQ1JTT"
+     }
+    ]
+   },
+   {
+    "id": "3N8YVS6WX8",
+    "text": "The script tries one password after another on Nora's account.",
+    "marks": [
+     {
+      "id": "0F8ZDCZ45H",
+      "on": "Y4MV9V9QAR"
+     }
+    ]
+   },
+   {
+    "id": "8FQWQEJJQH",
+    "text": "The shop never slows or blocks the guesses, and the ninth one, hunter2, is correct.",
+    "marks": [
+     {
+      "id": "7VB75EHB7T",
+      "on": "1746QM7Y44"
+     }
+    ]
+   },
+   {
+    "id": "VGM2T8N92B",
+    "text": "The shop returns a logged-in session, so the attacker can see Nora's saved details and place orders.",
+    "marks": [
+     {
+      "id": "8X0TDY5JWB",
+      "on": "2Q6MX5NA92"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "2N4TSQ1JTT",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "1746QM7Y44",
+    "icon": "webpage",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Login page",
+    "text": "Shop",
+    "color": "",
+    "ann": [
+     {
+      "id": "VW5VR2YKNZ",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "CSBEGNDD10",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "ZZZJ5FVHMJ",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "W4H5TRKN06",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y4MV9V9QAR"
+   },
+   {
+    "id": "VRFMJY5E86",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "2Q6MX5NA92"
+   }
+  ],
+  "edges": [
+   {
+    "id": "Y4MV9V9QAR",
+    "from": "2N4TSQ1JTT",
+    "to": "1746QM7Y44",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "2Q6MX5NA92",
+    "from": "1746QM7Y44",
+    "to": "2N4TSQ1JTT",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

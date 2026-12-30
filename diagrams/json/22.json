@@ -1,0 +1,284 @@
+{
+ "format": "vapor-file",
+ "seal": "ff2a390c7f94548f",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "T1T9-H95V",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.092Z",
+  "modified": "2026-12-30T17:02:22.092Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "22. Malicious Browser Extension",
+  "author": "",
+  "objective": "Track people's browsing through an extension they already trust.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-698: Install Malicious Extension",
+  "description": "An attacker wants to see what millions of people do online, and buying their trust is easier than breaking in. A free extension that puts unused tabs to sleep has two million users and permission to read the pages they visit. Its tired developer sells it to a company nobody knows. A few weeks later the new owner publishes an update that downloads extra instructions, which the store's reviewers never saw. Luca's browser installs it without asking. The extension keeps doing its job, but it also records every address Luca visits and sends the list to the new owner, which breaches confidentiality. Keeping only a few extensions, and letting companies approve them, limits this risk.",
+  "steps": [
+   {
+    "id": "0SQWXC0RE4",
+    "text": "The developer of a popular browser extension sells it to an unknown company without checking who they are.",
+    "marks": [
+     {
+      "id": "JZ0DDJ5N37",
+      "on": "GNRVX2GY72"
+     }
+    ]
+   },
+   {
+    "id": "HDCNRQ6SDQ",
+    "text": "The new owner publishes an update that contains a tracking code, and the browser extension store does not notice it.",
+    "marks": [
+     {
+      "id": "89G4BVKVT2",
+      "on": "DGS2WXVATM"
+     }
+    ]
+   },
+   {
+    "id": "GP7YGE2BSG",
+    "text": "Luca's browser installs the update automatically, because it came from the usual place.",
+    "marks": [
+     {
+      "id": "DBTWGQX139",
+      "on": "E3MT9DA5BF"
+     }
+    ]
+   },
+   {
+    "id": "6RG9N9KRY4",
+    "text": "The extension still works, but it now reports every page Luca visits to the new owner.",
+    "marks": [
+     {
+      "id": "0QM1Y3JESK",
+      "on": "ARB5T406VS"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "C42J5WMM8R",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Luca",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "51YD3EZPQZ",
+    "icon": "computer",
+    "x": 120,
+    "y": 207,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "FKYK3MNFBM",
+      "icon": "trojan",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "NW3W6EG08K",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "GRTAJ6HV0S",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Browser extension store",
+    "text": "Store",
+    "color": "",
+    "ann": [
+     {
+      "id": "A83JS9Y32S",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "MQ5YDH0NJ0",
+    "icon": "attacker",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "New owner",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "K3QEQHGR7P",
+    "icon": "user",
+    "x": 796,
+    "y": 340,
+    "size": 64,
+    "label": "First developer",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MBMP65WM0V",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "MV94DRJ0EM",
+    "icon": "money",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "GNRVX2GY72"
+   },
+   {
+    "id": "J1NDYP82G1",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "GNRVX2GY72"
+   },
+   {
+    "id": "56H248DFNH",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "E8H7B50XDQ",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "DGS2WXVATM"
+   },
+   {
+    "id": "QKGP4MMF2V",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "HVRJPWMA4X",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "E3MT9DA5BF"
+   },
+   {
+    "id": "5PGW1NVNVC",
+    "icon": "pii",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3F703D1Z9B",
+      "icon": "monitored",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ARB5T406VS"
+   }
+  ],
+  "edges": [
+   {
+    "id": "GNRVX2GY72",
+    "from": "MQ5YDH0NJ0",
+    "to": "K3QEQHGR7P",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "DGS2WXVATM",
+    "from": "MQ5YDH0NJ0",
+    "to": "GRTAJ6HV0S",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "E3MT9DA5BF",
+    "from": "GRTAJ6HV0S",
+    "to": "C42J5WMM8R",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "ARB5T406VS",
+    "from": "51YD3EZPQZ",
+    "to": "MQ5YDH0NJ0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 150
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "format": "vapor-file",
+ "seal": "9a0f4f1d546a976e",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "MRW0-MG1K",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.211Z",
+  "modified": "2026-12-30T17:02:22.211Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "42. Path Traversal",
+  "author": "",
+  "objective": "Download files that a website never meant to share.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-126: Path Traversal",
+  "description": "An attacker wants files that Acme's website does not offer. The site lets people download reports with a link that ends in the file's name, and it simply adds that name to the path of its reports folder. In a path, two dots mean \"go up one folder\". The attacker replaces the name with ../../../etc/passwd. The path climbs out of the reports folder, reaches the top of the disk and comes down to the server's list of user accounts. The site never checks where the path ends up, so it sends the file, which breaches confidentiality. The same trick can reach settings files that hold passwords. The site should work out the final path and refuse anything outside the reports folder.",
+  "steps": [
+   {
+    "id": "YYB2CQ2CTJ",
+    "text": "The attacker asks for a file called ../../../etc/passwd instead of report.pdf.",
+    "marks": [
+     {
+      "id": "DZ14M5GTVK",
+      "on": "DK8CESMZSC"
+     }
+    ]
+   },
+   {
+    "id": "06NW1T4VB1",
+    "text": "The site adds the name to its reports folder, and each ../ climbs one folder up, out of the reports folder.",
+    "marks": [
+     {
+      "id": "HB7YCZSVWP",
+      "on": "RT68VDHF2S"
+     }
+    ]
+   },
+   {
+    "id": "HCD61S87BZ",
+    "text": "The path now leads to the server's list of user accounts, and the site reads that file.",
+    "marks": [
+     {
+      "id": "1G3AG2V36J",
+      "on": "Y9AGKJ4GYK"
+     }
+    ]
+   },
+   {
+    "id": "XS279G3Q2M",
+    "text": "The site sends the file to the attacker as if it were a report.",
+    "marks": [
+     {
+      "id": "MPM9XSWR4W",
+      "on": "7QJYNXKHDM"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "CC90HNX0NC",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "85D1G38GXW",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Reports",
+    "color": "",
+    "ann": [
+     {
+      "id": "Z05WYZNKKE",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "169P7RWFND",
+    "icon": "directory",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Server's folders",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "B0J2B5XNE7",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "6N2W1T474P",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "../../",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "Y4WEZCXN74",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "DK8CESMZSC"
+   },
+   {
+    "id": "S86DPVGWA3",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "../../",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "EDHHS92SGV",
+      "icon": "investigate",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "RT68VDHF2S"
+   },
+   {
+    "id": "QRA15G0SMJ",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7BPPF6DCYT",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y9AGKJ4GYK"
+   },
+   {
+    "id": "JJFF452WJP",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WCY62WZSJ6",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "7QJYNXKHDM"
+   }
+  ],
+  "edges": [
+   {
+    "id": "DK8CESMZSC",
+    "from": "CC90HNX0NC",
+    "to": "85D1G38GXW",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "RT68VDHF2S",
+    "from": "85D1G38GXW",
+    "to": "169P7RWFND",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Y9AGKJ4GYK",
+    "from": "169P7RWFND",
+    "to": "85D1G38GXW",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "7QJYNXKHDM",
+    "from": "85D1G38GXW",
+    "to": "CC90HNX0NC",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

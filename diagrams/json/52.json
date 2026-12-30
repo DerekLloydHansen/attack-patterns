@@ -1,0 +1,217 @@
+{
+ "format": "vapor-file",
+ "seal": "bb969bb82536d693",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "C4DV-A076",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.319Z",
+  "modified": "2026-12-30T17:02:22.319Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "52. Predictable Session IDs",
+  "author": "",
+  "objective": "Open a stranger's ticket account by guessing a session number.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-59: Session Credential Falsification through Prediction",
+  "description": "An attacker wants to get into other people's accounts on a ticket site. After each login, the site puts a session number in a cookie and uses it to recognize the visitor. The attacker logs in a few times and notices that the numbers go up by one. Anyone who logged in a little earlier must therefore have a number just below. The attacker edits the cookie, counts downward and reloads the page each time. Most numbers belong to people who have logged out, but 427 is still active and belongs to Chloe. The site shows the attacker her name, tickets and payment details, which breaches confidentiality. Long session IDs from a secure random generator have no neighbors to guess.",
+  "steps": [
+   {
+    "id": "79EFMM6XJD",
+    "text": "Chloe logs in to a ticket site, and the site gives her browser session number 427.",
+    "marks": [
+     {
+      "id": "RRT3J48YX0",
+      "on": "6ND41MF5DB"
+     }
+    ]
+   },
+   {
+    "id": "VP1F2TS30M",
+    "text": "The attacker logs in three times and receives the numbers 432, 433 and 434.",
+    "marks": [
+     {
+      "id": "4A44T68V8H",
+      "on": "GMKMYWQ2WS"
+     }
+    ]
+   },
+   {
+    "id": "8ZGBRMQXKY",
+    "text": "The attacker sees that the site simply counts upward.",
+    "marks": [
+     {
+      "id": "CM3FA98GYJ",
+      "on": "XV1G0RGV4A"
+     }
+    ]
+   },
+   {
+    "id": "SYWH6PFEBT",
+    "text": "The attacker edits the cookie and counts down until number 427 opens Chloe's account.",
+    "marks": [
+     {
+      "id": "GCWRTQ419G",
+      "on": "4V255Z68CA"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "XV1G0RGV4A",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "NWVP3P4Y59",
+    "icon": "webpage",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Tickets",
+    "color": "",
+    "ann": [
+     {
+      "id": "5B06GFN3QP",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "2CXF36C3GX",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "B08GYAXNR0",
+    "icon": "user",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Chloe",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "WETYF7T2F2",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "6ND41MF5DB"
+   },
+   {
+    "id": "8ZH0BMCPZM",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "427",
+    "color": "",
+    "ann": [],
+    "on": "6ND41MF5DB"
+   },
+   {
+    "id": "7BFW45VY62",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "GMKMYWQ2WS"
+   },
+   {
+    "id": "FVEPB95H6P",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Sequential #s",
+    "text": "434",
+    "color": "",
+    "ann": [],
+    "on": "GMKMYWQ2WS"
+   },
+   {
+    "id": "JXGZSN0CJ7",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "427",
+    "color": "",
+    "ann": [
+     {
+      "id": "M9PX6C24B6",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "4V255Z68CA"
+   }
+  ],
+  "edges": [
+   {
+    "id": "6ND41MF5DB",
+    "from": "B08GYAXNR0",
+    "to": "NWVP3P4Y59",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "GMKMYWQ2WS",
+    "from": "NWVP3P4Y59",
+    "to": "XV1G0RGV4A",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "4V255Z68CA",
+    "from": "XV1G0RGV4A",
+    "to": "NWVP3P4Y59",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

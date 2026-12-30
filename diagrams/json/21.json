@@ -1,0 +1,352 @@
+{
+ "format": "vapor-file",
+ "seal": "b68394aaf33f86dd",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "K180-ASSP",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.087Z",
+  "modified": "2026-12-30T17:02:22.087Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "21. Keylogger",
+  "author": "",
+  "objective": "Steal Theo's bank password as it is typed.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-568: Capture Credentials via Keylogger",
+  "description": "An attacker wants bank passwords and knows that attacking the bank itself is hard. It is easier to watch a customer type. Theo installs a free card game from a website that the attacker runs. The game works, but a hidden keylogger comes with it and starts whenever Windows does. When Theo logs in to the bank, the screen shows only dots, but the keylogger records the real characters and the name of the window. Every so often it sends the file back to the website. The attacker finds the email address and password in order and opens the account, which breaches confidentiality. A password manager that fills in the login leaves fewer keystrokes to record, and a second login factor makes the stolen password less useful.",
+  "steps": [
+   {
+    "id": "EJ7RB4Q8V6",
+    "text": "The attacker puts a free card game on a website, and Theo downloads it. A keylogger is hidden inside.",
+    "marks": [
+     {
+      "id": "FS21R8Z06Y",
+      "on": "7HTXSZASRA"
+     },
+     {
+      "id": "394EA7MH81",
+      "on": "QK065GQ3DM"
+     }
+    ]
+   },
+   {
+    "id": "G8QZ421Z4J",
+    "text": "Theo logs in to the bank by typing an email address and password.",
+    "marks": [
+     {
+      "id": "09M8EM0A4X",
+      "on": "S7T7T1NCQQ"
+     }
+    ]
+   },
+   {
+    "id": "A4N44201ET",
+    "text": "The keylogger records every key and the window it was pressed in.",
+    "marks": [
+     {
+      "id": "4YXYNGJEBS",
+      "on": "8HT2Y1M9F2"
+     }
+    ]
+   },
+   {
+    "id": "MC4AHRHWKQ",
+    "text": "The keylogger sends its file of keystrokes to the website, where the attacker collects it.",
+    "marks": [
+     {
+      "id": "S4DGG0VPXV",
+      "on": "K3BEM1JMSA"
+     },
+     {
+      "id": "XYMXPG9VHX",
+      "on": "S5BG4HJPNB"
+     }
+    ]
+   },
+   {
+    "id": "4VGQC0XEC8",
+    "text": "The attacker reads the password in the file and logs in to Theo's bank account.",
+    "marks": [
+     {
+      "id": "XWGB535SAZ",
+      "on": "861XYQ99YV"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "ZQJ269FWH2",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Theo",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "84ZCZNVW8N",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "8HT2Y1M9F2",
+    "icon": "computer",
+    "x": 120,
+    "y": 207,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WCDRMKJJSZ",
+      "icon": "trojan",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "MPRSAEH9GW",
+      "icon": "monitored",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "9W0079YMQ1",
+    "icon": "webpage",
+    "x": 536,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Bank",
+    "color": "",
+    "ann": [
+     {
+      "id": "0M64T1ENQX",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "2R7XD5WV8T",
+    "icon": "webpage",
+    "x": 536,
+    "y": 340,
+    "size": 64,
+    "label": "Free card game site",
+    "text": "Games",
+    "color": "",
+    "ann": [
+     {
+      "id": "TGEBJ1QB0E",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "8H31FCCS1V",
+    "icon": "attacker",
+    "x": 822,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "ZACCVCRB2H",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "YM1XT7E9SA",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "7HTXSZASRA"
+   },
+   {
+    "id": "K258YYMF9B",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ACWZP7XV5K",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "QK065GQ3DM"
+   },
+   {
+    "id": "YM06G1W0P7",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "S7T7T1NCQQ"
+   },
+   {
+    "id": "JNPMRHR5XT",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "736TDFXBXA",
+      "icon": "password",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "K3BEM1JMSA"
+   },
+   {
+    "id": "XXNTSQ0RF2",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "21GW5CXHZA",
+      "icon": "password",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "S5BG4HJPNB"
+   },
+   {
+    "id": "N9JZEW9WR3",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7ERWGE4T5W",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "861XYQ99YV"
+   }
+  ],
+  "edges": [
+   {
+    "id": "7HTXSZASRA",
+    "from": "8H31FCCS1V",
+    "to": "2R7XD5WV8T",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "QK065GQ3DM",
+    "from": "2R7XD5WV8T",
+    "to": "8HT2Y1M9F2",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "S7T7T1NCQQ",
+    "from": "ZQJ269FWH2",
+    "to": "9W0079YMQ1",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "K3BEM1JMSA",
+    "from": "8HT2Y1M9F2",
+    "to": "2R7XD5WV8T",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "S5BG4HJPNB",
+    "from": "2R7XD5WV8T",
+    "to": "8H31FCCS1V",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "861XYQ99YV",
+    "from": "8H31FCCS1V",
+    "to": "9W0079YMQ1",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "format": "vapor-file",
+ "seal": "070ba2cfcc3578db",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "WCXD-1733",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.218Z",
+  "modified": "2026-12-30T17:02:22.218Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "44. Integer Overflow",
+  "author": "",
+  "objective": "Get 256 gift cards for free.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "CAPEC-92: Forced Integer Overflow",
+  "description": "An attacker wants gift cards without paying for them and looks for numbers that the shop handles badly. The billing program stores the quantity in eight bits, which can hold only 0 to 255. Like an old odometer, it goes back to zero after its highest number. The attacker orders 256 cards. Billing sees 0 and charges nothing, but the order record keeps the number as it was typed, and the warehouse ships all 256. Two parts of the same shop now disagree about one order, and the attacker profits from the difference, which breaches integrity. The shop should check the quantity once, when the order arrives, and store it in a type that is large enough for any real order.",
+  "steps": [
+   {
+    "id": "NKXHZE432A",
+    "text": "The attacker orders 256 gift cards at $3 each.",
+    "marks": [
+     {
+      "id": "HYSVGMWCAN",
+      "on": "9AM0KCE3R1"
+     }
+    ]
+   },
+   {
+    "id": "GX8CNCB6GF",
+    "text": "The shop sends the quantity to billing, which stores it in a space that can only count from 0 to 255.",
+    "marks": [
+     {
+      "id": "12A27SGDWD",
+      "on": "DGZ43XARZG"
+     }
+    ]
+   },
+   {
+    "id": "ZNJ1H6EKY1",
+    "text": "The number wraps around to 0, so billing charges 0 times $3, which is nothing.",
+    "marks": [
+     {
+      "id": "THJ97N7F94",
+      "on": "Y8VR8NADAY"
+     }
+    ]
+   },
+   {
+    "id": "H1K4N7G7RA",
+    "text": "The shop sends the order to the warehouse with the quantity exactly as the attacker typed it.",
+    "marks": [
+     {
+      "id": "D1TGF9RVSF",
+      "on": "VQHW2P88KW"
+     }
+    ]
+   },
+   {
+    "id": "DMGVZ98W7E",
+    "text": "The warehouse ships 256 gift cards.",
+    "marks": [
+     {
+      "id": "F26SMP9FSV",
+      "on": "DPWYW731Q2"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "YFN81Q7KMG",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "A647J9RQ6Y",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Shop",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "WSHM1ASSVB",
+    "icon": "software",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Billing (counts to 255)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WM4Y23VJQZ",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "RQB8WKJ4DP",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "YB1J4S5AKP",
+    "icon": "building",
+    "x": 471,
+    "y": 340,
+    "size": 64,
+    "label": "Warehouse",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "AAM6V2MAJT",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "256",
+    "color": "",
+    "ann": [],
+    "on": "9AM0KCE3R1"
+   },
+   {
+    "id": "P9Y4H4JEQW",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "256",
+    "color": "",
+    "ann": [],
+    "on": "DGZ43XARZG"
+   },
+   {
+    "id": "YV82CB61VP",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "$0",
+    "color": "",
+    "ann": [
+     {
+      "id": "TWG10R5MKW",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y8VR8NADAY"
+   },
+   {
+    "id": "3GFKVT882T",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "256",
+    "color": "",
+    "ann": [],
+    "on": "VQHW2P88KW"
+   },
+   {
+    "id": "N9V4GT9WFX",
+    "icon": "financial-information",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "256",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "DPWYW731Q2"
+   }
+  ],
+  "edges": [
+   {
+    "id": "9AM0KCE3R1",
+    "from": "YFN81Q7KMG",
+    "to": "A647J9RQ6Y",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "DGZ43XARZG",
+    "from": "A647J9RQ6Y",
+    "to": "WSHM1ASSVB",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Y8VR8NADAY",
+    "from": "WSHM1ASSVB",
+    "to": "A647J9RQ6Y",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "VQHW2P88KW",
+    "from": "A647J9RQ6Y",
+    "to": "YB1J4S5AKP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "DPWYW731Q2",
+    "from": "YB1J4S5AKP",
+    "to": "YFN81Q7KMG",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

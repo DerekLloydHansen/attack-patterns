@@ -1,0 +1,291 @@
+{
+ "format": "vapor-file",
+ "seal": "0794bc4792b85a48",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "37QC-1D5N",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.176Z",
+  "modified": "2026-12-30T17:02:22.176Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "38. DHCP Spoofing",
+  "author": "",
+  "objective": "Route an office worker's internet traffic through the attacker's device.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-697: DHCP Spoofing",
+  "description": "An attacker wants to read what people in Acme's office send over the network. When a laptop joins, it asks for settings with a protocol called DHCP and accepts the first answer, with no way to tell who sent it. The attacker hides a tiny computer in a conference room, and it replies faster than the real router. Its settings name itself as both the gateway to the internet and the DNS server. Ivan's laptop now sends everything through it. The device forwards the traffic, so nothing seems broken, but it can read anything that is not encrypted and see which sites Ivan visits. That breaches confidentiality. Office switches can block DHCP answers from every port except the one that leads to the real server.",
+  "steps": [
+   {
+    "id": "13EMK8HW0Y",
+    "text": "The attacker plugs a tiny computer into an empty network jack in a conference room.",
+    "marks": [
+     {
+      "id": "E1E8AR8SZX",
+      "on": "EJ1HEN9T89"
+     }
+    ]
+   },
+   {
+    "id": "TNVE4NRAHM",
+    "text": "Ivan's laptop joins the network and asks everyone on it for connection settings.",
+    "marks": [
+     {
+      "id": "K6SK19S9QM",
+      "on": "PVQXMK1R9X"
+     }
+    ]
+   },
+   {
+    "id": "HPTPKZFW7J",
+    "text": "The rogue device answers before the real router and names itself as the way to the internet.",
+    "marks": [
+     {
+      "id": "RQVY5D6RV7",
+      "on": "33EH69C3X1"
+     }
+    ]
+   },
+   {
+    "id": "F0RYCR0HVC",
+    "text": "Ivan's laptop accepts the first answer and sends all of its traffic to the rogue device.",
+    "marks": [
+     {
+      "id": "TZMWVGPXCY",
+      "on": "NFRVKDY3B8"
+     }
+    ]
+   },
+   {
+    "id": "C9KW6CX6PP",
+    "text": "The rogue device reads the traffic and passes it on, so everything still works and Ivan notices nothing.",
+    "marks": [
+     {
+      "id": "KZ8T4FEVHX",
+      "on": "7P9ZHBA88E"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "G2FQ59PDZ3",
+    "icon": "computer",
+    "x": 120,
+    "y": 230,
+    "size": 64,
+    "label": "Ivan's laptop",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WJHXXQMNAX",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "TPS6FNS99K",
+    "icon": "user",
+    "x": 120,
+    "y": 143,
+    "size": 64,
+    "label": "Ivan",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "28Y4F43JJV",
+    "icon": "router",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Office router",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "TXBPYMV9W7",
+    "icon": "server",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Rogue DHCP server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WCHCV0G0MG",
+      "icon": "disguised",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "NNZWTMW5HJ",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "Z1BPB117BT",
+    "icon": "attacker",
+    "x": 822,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "RV7WQHAQVJ",
+    "icon": "port",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "EJ1HEN9T89"
+   },
+   {
+    "id": "KS8W3C8HFD",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "PVQXMK1R9X"
+   },
+   {
+    "id": "QB69BRVJBS",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "DHCP",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WKWKMRV02Y",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "33EH69C3X1"
+   },
+   {
+    "id": "V2JQ1N9H1R",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZE9BJJQ4QX",
+      "icon": "monitored",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "NFRVKDY3B8"
+   },
+   {
+    "id": "MZ1DVBDAW0",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "W940R0GYZX",
+      "icon": "monitored",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "7P9ZHBA88E"
+   }
+  ],
+  "edges": [
+   {
+    "id": "EJ1HEN9T89",
+    "from": "Z1BPB117BT",
+    "to": "TXBPYMV9W7",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "PVQXMK1R9X",
+    "from": "G2FQ59PDZ3",
+    "to": "28Y4F43JJV",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "33EH69C3X1",
+    "from": "TXBPYMV9W7",
+    "to": "G2FQ59PDZ3",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "NFRVKDY3B8",
+    "from": "G2FQ59PDZ3",
+    "to": "TXBPYMV9W7",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "7P9ZHBA88E",
+    "from": "TXBPYMV9W7",
+    "to": "28Y4F43JJV",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

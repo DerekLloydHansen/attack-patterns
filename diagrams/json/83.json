@@ -1,0 +1,206 @@
+{
+ "format": "vapor-file",
+ "seal": "452614c826348a30",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "DYAK-SGDA",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.575Z",
+  "modified": "2026-12-30T17:02:22.575Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "83. Training Data Extraction",
+  "author": "",
+  "objective": "Get customers' private details out of a helpdesk chatbot.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "MITRE ATLAS AML.T0137.003: Training Data Information from AI Models: Extract Memorized Data",
+  "description": "An attacker wants personal details about Acme's customers. Acme trained its helpdesk chatbot on 50,000 old support tickets so that it would learn how the support team writes. Nobody removed the names, phone numbers and account notes first. A language model mostly learns general patterns, but it can also memorize passages, especially those that appear many times. The attacker guesses how a ticket begins, types that beginning and asks the chatbot to go on. The model predicts what comes next, and sometimes the most likely continuation is a real ticket. After thousands of tries, the attacker has a list of real people and their details, which breaches confidentiality. Researchers have done this with well-known models. A model cannot reveal what it never saw, so private data should be removed before training.",
+  "steps": [
+   {
+    "id": "WAETKSJSHW",
+    "text": "Acme trains its chatbot on 50,000 old support tickets without removing names and phone numbers.",
+    "marks": [
+     {
+      "id": "483J9YFRS7",
+      "on": "YT5J80AFX5"
+     }
+    ]
+   },
+   {
+    "id": "MZFNH36EPQ",
+    "text": "The attacker types the beginning of a typical ticket and lets the chatbot continue it, thousands of times.",
+    "marks": [
+     {
+      "id": "8038MZ2DGX",
+      "on": "AKHYXHFNRP"
+     }
+    ]
+   },
+   {
+    "id": "GJ5CBER4QG",
+    "text": "Some of the answers are real tickets that the chatbot memorized, with customers' names and phone numbers.",
+    "marks": [
+     {
+      "id": "82K28F2889",
+      "on": "TPHNHQMXJN"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "7VR6RWXF37",
+    "icon": "database",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Old support tickets",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "YMGVEDVVBR",
+    "icon": "bot",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Helpdesk chatbot",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "FEMWXFHMQ2",
+      "icon": "ai-model",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "82E0GGY435",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "FNY6VZV0PT",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "40WSRSTQAM",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "NWEC9NTSXW",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TJ9VQ7XJFN",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "YT5J80AFX5"
+   },
+   {
+    "id": "RBKX0EV057",
+    "icon": "prompt",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "1GS4FFNMD2",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "AKHYXHFNRP"
+   },
+   {
+    "id": "XKA7Y3KGGG",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XN10QJ69FJ",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "TPHNHQMXJN"
+   }
+  ],
+  "edges": [
+   {
+    "id": "YT5J80AFX5",
+    "from": "7VR6RWXF37",
+    "to": "YMGVEDVVBR",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "AKHYXHFNRP",
+    "from": "40WSRSTQAM",
+    "to": "YMGVEDVVBR",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "TPHNHQMXJN",
+    "from": "YMGVEDVVBR",
+    "to": "40WSRSTQAM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

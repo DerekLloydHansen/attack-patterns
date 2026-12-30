@@ -1,0 +1,161 @@
+{
+ "format": "vapor-file",
+ "seal": "e952afa9452e38e8",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "VNHH-TZ4H",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.965Z",
+  "modified": "2026-12-30T17:02:21.965Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "8. Parameter Tampering",
+  "author": "",
+  "objective": "Buy a laptop for one cent.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "CAPEC-77: Manipulating User-Controlled Variables",
+  "description": "An attacker wants an expensive laptop without paying for it. The shop's checkout page keeps the price in a hidden form field and expects the browser to send it back with the order. Hidden only means that the page does not display it. The attacker opens the browser's developer tools, changes the price to one cent and clicks \"Place order\". The server never compares the number with its own price list, so it charges one cent and ships the laptop. The order record is now wrong and the shop loses money, which breaches integrity. The browser should send only the item number, and the server should look up the price in its own database.",
+  "steps": [
+   {
+    "id": "01J80RZM19",
+    "text": "The checkout page sends the laptop's price to the browser in a hidden form field.",
+    "marks": [
+     {
+      "id": "8DRTHW5PZQ",
+      "on": "FB006W96WZ"
+     }
+    ]
+   },
+   {
+    "id": "WATGJPBPXT",
+    "text": "The attacker opens the browser's developer tools and changes the price from 999.99 to 0.01.",
+    "marks": [
+     {
+      "id": "M625E2PGHC",
+      "on": "976GDBX1FZ"
+     }
+    ]
+   },
+   {
+    "id": "C31VRXW8C5",
+    "text": "The attacker places the order, and the browser sends the altered price to the shop.",
+    "marks": [
+     {
+      "id": "88H0R4V8E2",
+      "on": "VC6XNGBRCM"
+     }
+    ]
+   },
+   {
+    "id": "JD61BKVE4B",
+    "text": "The shop trusts the price it was sent, charges one cent and ships the laptop.",
+    "marks": [
+     {
+      "id": "YAZDWZAFRC",
+      "on": "MMGD71Q3T4"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "976GDBX1FZ",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "MMGD71Q3T4",
+    "icon": "webpage",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Shop",
+    "color": "",
+    "ann": [
+     {
+      "id": "9878H4SS6A",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "23W60HZD1G",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "W46BFEGGCF",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "$999",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "FB006W96WZ"
+   },
+   {
+    "id": "13A0AX00WH",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "$0.01",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZNSRH94CM3",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "VC6XNGBRCM"
+   }
+  ],
+  "edges": [
+   {
+    "id": "FB006W96WZ",
+    "from": "MMGD71Q3T4",
+    "to": "976GDBX1FZ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "VC6XNGBRCM",
+    "from": "976GDBX1FZ",
+    "to": "MMGD71Q3T4",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

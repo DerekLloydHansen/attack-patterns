@@ -1,0 +1,257 @@
+{
+ "format": "vapor-file",
+ "seal": "fdc0d533ad07c41d",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "Z372-63EA",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.049Z",
+  "modified": "2026-12-30T17:02:22.049Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "17. Typosquatting",
+  "author": "",
+  "objective": "Collect bank logins from people who mistype the bank's address.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-630: TypoSquatting",
+  "description": "An attacker wants bank logins and relies on people making typing mistakes. They register nrthwind.example, which is the bank's address with one letter missing, and copy the bank's login page onto it. A hurried customer skips the \"o\" and logs in as usual. The password goes to the attacker, and the page quietly sends the customer on to the real bank, which shows an ordinary login screen. The customer assumes a typing mistake and tries again. The attacker now has access to the account, which breaches confidentiality. A bookmark or a password manager avoids this, because neither makes typing mistakes.",
+  "steps": [
+   {
+    "id": "PNE6RGRDAT",
+    "text": "The attacker registers a misspelling of the bank's address and puts a copy of its login page there.",
+    "marks": [
+     {
+      "id": "1JQ7VWT4HP",
+      "on": "1EMCXDP81B"
+     }
+    ]
+   },
+   {
+    "id": "QPR425MEVM",
+    "text": "A customer leaves out one letter, lands on the copy, and types a username and password.",
+    "marks": [
+     {
+      "id": "YAKP1XM3FZ",
+      "on": "TV76EYM5E7"
+     }
+    ]
+   },
+   {
+    "id": "RKB5WYF2YV",
+    "text": "The fake page sends the login to the attacker.",
+    "marks": [
+     {
+      "id": "PMG09QKFAJ",
+      "on": "9C07XXS864"
+     }
+    ]
+   },
+   {
+    "id": "ZS8YE2V7TM",
+    "text": "The fake page forwards the customer to the real bank, so it looks like a simple typing mistake.",
+    "marks": [
+     {
+      "id": "T8ZEWKMJ45",
+      "on": "EJHVEP6XJ8"
+     }
+    ]
+   },
+   {
+    "id": "2ZSFF1XDKP",
+    "text": "The attacker logs in to the real bank with the stolen password.",
+    "marks": [
+     {
+      "id": "CQEDN3G6K1",
+      "on": "QZV2N9R0GB"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "42QWDY9ZGM",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Bank customer",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RE1NQZACVY",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "1N23SF7ZGQ",
+    "icon": "webpage",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "nrthwind.example",
+    "text": "Nrthwind",
+    "color": "",
+    "ann": [
+     {
+      "id": "TJABM6QFS2",
+      "icon": "disguised",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "RZ6N8VZ8RN",
+    "icon": "attacker",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "A1KT7W91C9",
+    "icon": "webpage",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "northwind.example",
+    "text": "Northwind",
+    "color": "",
+    "ann": [
+     {
+      "id": "5D53RP90E2",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "9GGJ0Q3S2F",
+    "icon": "webpage",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "Copy",
+    "color": "",
+    "ann": [],
+    "on": "1EMCXDP81B"
+   },
+   {
+    "id": "HESYHZVFE0",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "TV76EYM5E7"
+   },
+   {
+    "id": "B8ZKSESCKJ",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "9C07XXS864"
+   },
+   {
+    "id": "PBX3BWRD4H",
+    "icon": "user",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "EJHVEP6XJ8"
+   },
+   {
+    "id": "0PVVWYBMQB",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "QZV2N9R0GB"
+   }
+  ],
+  "edges": [
+   {
+    "id": "1EMCXDP81B",
+    "from": "RZ6N8VZ8RN",
+    "to": "1N23SF7ZGQ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "TV76EYM5E7",
+    "from": "42QWDY9ZGM",
+    "to": "1N23SF7ZGQ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9C07XXS864",
+    "from": "1N23SF7ZGQ",
+    "to": "RZ6N8VZ8RN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "EJHVEP6XJ8",
+    "from": "1N23SF7ZGQ",
+    "to": "A1KT7W91C9",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "QZV2N9R0GB",
+    "from": "RZ6N8VZ8RN",
+    "to": "A1KT7W91C9",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,257 @@
+{
+ "format": "vapor-file",
+ "seal": "45ed00a5dc8fea72",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "3T9T-3EJ6",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.027Z",
+  "modified": "2026-12-30T17:02:22.027Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "16. Voice Phishing (Vishing)",
+  "author": "",
+  "objective": "Get past the login code that protects Bruno's work account.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-656: Voice Phishing",
+  "description": "The attacker already has Bruno's work password from an old data leak, but logging in also needs a code that is sent to Bruno's phone. The attacker calls Bruno with a forged caller ID that shows the company's own help desk. The voice sounds official, says that someone is attacking the account and offers to help. Meanwhile the attacker types the leaked password, which makes the company send Bruno a real code. Bruno reads the six digits aloud, and seconds later the attacker is inside the account and can read company files. That breaches confidentiality. A real help desk never asks for a code. The safe response is to hang up and call back on a known number.",
+  "steps": [
+   {
+    "id": "W3RMXP0VE4",
+    "text": "The attacker calls Bruno, and the caller ID is forged to show the company's IT help desk.",
+    "marks": [
+     {
+      "id": "EBXGQT3KYY",
+      "on": "6HCFYDPB7A"
+     }
+    ]
+   },
+   {
+    "id": "8YQTTCG1EN",
+    "text": "During the call, the attacker enters Bruno's password, which leaked earlier, on the company's login page.",
+    "marks": [
+     {
+      "id": "EF9B0YSCT3",
+      "on": "ER2ZNR43Y4"
+     }
+    ]
+   },
+   {
+    "id": "AWEXHXD4AC",
+    "text": "The login page texts a one-time code to Bruno's phone.",
+    "marks": [
+     {
+      "id": "X6N6DSPFKD",
+      "on": "S4JFEYXJ6A",
+      "dx": 112,
+      "dy": -31
+     }
+    ]
+   },
+   {
+    "id": "NEXNSHFJKZ",
+    "text": "The \"help desk\" says it needs the code to fix a problem, and Bruno reads it aloud.",
+    "marks": [
+     {
+      "id": "SFP9Q4MJ4A",
+      "on": "RQSS4SBCH4"
+     }
+    ]
+   },
+   {
+    "id": "DGKZTZ6M4A",
+    "text": "The attacker types the code in time and is logged in as Bruno.",
+    "marks": [
+     {
+      "id": "A15J02TJKF",
+      "on": "GWXX45PBQN"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "8VTPG4G861",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "Z605JMD28G",
+    "icon": "user",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Bruno",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "164Z328XZC",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "HA3A7CPJT0",
+    "icon": "webpage",
+    "x": 120,
+    "y": 362,
+    "size": 64,
+    "label": "Company login",
+    "text": "Login",
+    "color": "",
+    "ann": [
+     {
+      "id": "JFGZ5CVKB6",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "1NJZEH9KDT",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "9TGCX5TXN1",
+    "icon": "smartphone",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "36QRBJY3QX",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "6HCFYDPB7A"
+   },
+   {
+    "id": "XMNFQEN3EH",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "ER2ZNR43Y4"
+   },
+   {
+    "id": "SYFBASJ6X2",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "dx": 31,
+    "dy": 27,
+    "on": "S4JFEYXJ6A"
+   },
+   {
+    "id": "GJ27W9E2M8",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "RQSS4SBCH4"
+   },
+   {
+    "id": "F01XEHETN4",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "GWXX45PBQN"
+   }
+  ],
+  "edges": [
+   {
+    "id": "6HCFYDPB7A",
+    "from": "8VTPG4G861",
+    "to": "Z605JMD28G",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "ER2ZNR43Y4",
+    "from": "8VTPG4G861",
+    "to": "HA3A7CPJT0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "S4JFEYXJ6A",
+    "from": "HA3A7CPJT0",
+    "to": "Z605JMD28G",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "RQSS4SBCH4",
+    "from": "Z605JMD28G",
+    "to": "8VTPG4G861",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "GWXX45PBQN",
+    "from": "8VTPG4G861",
+    "to": "HA3A7CPJT0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

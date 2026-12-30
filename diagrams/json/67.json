@@ -1,0 +1,213 @@
+{
+ "format": "vapor-file",
+ "seal": "4b0bbadcb5ecda95",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "W7C6-50GE",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.422Z",
+  "modified": "2026-12-30T17:02:22.422Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "67. Data from Discarded Drives",
+  "author": "",
+  "objective": "Recover private files from a used computer.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-675: Retrieve Data from Decommissioned Devices",
+  "description": "An attacker buys used computers in the hope of finding private data on them. An office has replaced an old computer, done a quick format on its drive and put it up for sale. The staff believe that the drive is empty. A quick format is like tearing the table of contents out of a book: the pages are all still there. The attacker pays $40 and runs a free recovery tool that ignores the missing index and reads the whole drive. Payroll records, contracts and old email appear, which breaches confidentiality. The staff should have overwritten the entire drive or physically destroyed it. If the drive had been encrypted from the first day, deleting the key would have made every file unreadable.",
+  "steps": [
+   {
+    "id": "77ZYF6YASR",
+    "text": "Office staff do a quick format on an old computer's drive and sell the computer online.",
+    "marks": [
+     {
+      "id": "72JTSF4Z73",
+      "on": "58EKMK81BZ"
+     }
+    ]
+   },
+   {
+    "id": "NWKV6BVTPP",
+    "text": "The quick format clears only the drive's index, so the files themselves are still there.",
+    "marks": [
+     {
+      "id": "RGN26EE1ZF",
+      "on": "GCFXC5D7GZ"
+     }
+    ]
+   },
+   {
+    "id": "F8QEE4HS57",
+    "text": "The attacker buys the computer for $40.",
+    "marks": [
+     {
+      "id": "HN9VVT2HNV",
+      "on": "HSEY0MS62R"
+     }
+    ]
+   },
+   {
+    "id": "MNCVS04WNG",
+    "text": "A free recovery tool reads the drive directly and brings back thousands of documents.",
+    "marks": [
+     {
+      "id": "2S2CD13YJR",
+      "on": "VATD762V91"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "9H8GF1FZ3Z",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Office staff",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TKFARCN4NF",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "GCFXC5D7GZ",
+    "icon": "memory-disk",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Old computer's drive",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "G09VZXK1NY",
+      "icon": "unencrypted",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "JT9WEPFYM7",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "BXFPMYM9ZF",
+    "icon": "attacker",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "9ZNGXKB12H",
+    "icon": "remove",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "58EKMK81BZ"
+   },
+   {
+    "id": "P4P1JDH1HJ",
+    "icon": "money",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "HSEY0MS62R"
+   },
+   {
+    "id": "Z5TM3J7ZDJ",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "1Y6H8NDYEW",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "VATD762V91"
+   },
+   {
+    "id": "CAK1SJ5G0W",
+    "icon": "financial-information",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "VATD762V91"
+   }
+  ],
+  "edges": [
+   {
+    "id": "58EKMK81BZ",
+    "from": "9H8GF1FZ3Z",
+    "to": "GCFXC5D7GZ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "HSEY0MS62R",
+    "from": "BXFPMYM9ZF",
+    "to": "GCFXC5D7GZ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "VATD762V91",
+    "from": "GCFXC5D7GZ",
+    "to": "BXFPMYM9ZF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "format": "vapor-file",
+ "seal": "4a56df62401d7b2b",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "C9GG-15Z9",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.397Z",
+  "modified": "2026-12-30T17:02:22.397Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "63. Webcam & Mic Spying",
+  "author": "",
+  "objective": "Watch and listen to someone through their own laptop.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-634: Probe Audio and Video Peripherals",
+  "description": "An attacker wants private pictures and conversations to use for blackmail. The victim installs a program that works as promised but also contains spyware. The spyware opens the laptop's camera in the background, takes one snapshot and closes it again. The camera light blinks so briefly that the victim does not notice. It also records sound, and most laptops have no light for the microphone. Over several days the attacker collects many pictures and recordings, which breaches confidentiality. A cover over the camera defeats even unknown spyware, but it does not block sound. Checking which programs may use them helps with both.",
+  "steps": [
+   {
+    "id": "0RM11NYG3R",
+    "text": "The victim downloads a program from the attacker and installs it on their laptop. It hides spyware.",
+    "marks": [
+     {
+      "id": "AJTNJXJKCK",
+      "on": "XQZVN8SGHY"
+     }
+    ]
+   },
+   {
+    "id": "ZXDPRMK5QD",
+    "text": "The spyware on the laptop turns on the camera and microphone without opening a window.",
+    "marks": [
+     {
+      "id": "HNK91GNG3W",
+      "on": "J2EQAP37WT"
+     }
+    ]
+   },
+   {
+    "id": "MMWX97DMDE",
+    "text": "The camera takes a snapshot, and its light blinks for only a moment.",
+    "marks": [
+     {
+      "id": "4VRV4H84HB",
+      "on": "PSJ7HQM7F5"
+     }
+    ]
+   },
+   {
+    "id": "ZRWTFQA2TQ",
+    "text": "The snapshot and a sound recording go back to the spyware.",
+    "marks": [
+     {
+      "id": "3P645V7D32",
+      "on": "ARQRM5APJA"
+     }
+    ]
+   },
+   {
+    "id": "QEMZQS7DCK",
+    "text": "The spyware sends them to the attacker, day after day.",
+    "marks": [
+     {
+      "id": "S2355Z68G1",
+      "on": "Y76X4Q8J8X"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "8XRDYKHQ5F",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "NXGS4ZYP4R",
+    "icon": "computer",
+    "x": 536,
+    "y": 120,
+    "size": 64,
+    "label": "Victim's laptop",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KZR01F0HVB",
+      "icon": "trojan",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "7FEE8SG33X",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "KQGTBY99QG",
+    "icon": "camera",
+    "x": 874,
+    "y": 120,
+    "size": 64,
+    "label": "Camera and mic",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "WRDS6QA265",
+    "icon": "user",
+    "x": 874,
+    "y": 340,
+    "size": 64,
+    "label": "Victim",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KN8GPFZQCC",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "2NCGZEXVPR",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "9BT2RCV8YR",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "XQZVN8SGHY"
+   },
+   {
+    "id": "A91JZ9PXYJ",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "603HT5QC86",
+      "icon": "cloaked",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "J2EQAP37WT"
+   },
+   {
+    "id": "0WQQGA5KF1",
+    "icon": "monitored",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "PSJ7HQM7F5"
+   },
+   {
+    "id": "QPEH8WA2NN",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "photo/audio",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "2XXRVN6DM2",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ARQRM5APJA"
+   },
+   {
+    "id": "97XKNA7S0N",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "photo/audio",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "HSN0BSQH5D",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y76X4Q8J8X"
+   }
+  ],
+  "edges": [
+   {
+    "id": "XQZVN8SGHY",
+    "from": "8XRDYKHQ5F",
+    "to": "NXGS4ZYP4R",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "J2EQAP37WT",
+    "from": "NXGS4ZYP4R",
+    "to": "KQGTBY99QG",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "PSJ7HQM7F5",
+    "from": "KQGTBY99QG",
+    "to": "WRDS6QA265",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "ARQRM5APJA",
+    "from": "KQGTBY99QG",
+    "to": "NXGS4ZYP4R",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Y76X4Q8J8X",
+    "from": "NXGS4ZYP4R",
+    "to": "8XRDYKHQ5F",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [
+   {
+    "id": "1PC9WZQS4R",
+    "x": 464,
+    "y": 5,
+    "w": 499,
+    "h": 410,
+    "label": "Victim's home",
+    "dash": false
+   }
+  ],
+  "texts": [],
+  "icons": {}
+ }
+}

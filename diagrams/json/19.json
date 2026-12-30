@@ -1,0 +1,200 @@
+{
+ "format": "vapor-file",
+ "seal": "9bb6d0c2f80ffce7",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "1DBY-84VY",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.064Z",
+  "modified": "2026-12-30T17:02:22.064Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "19. Port Scanning",
+  "author": "",
+  "objective": "Find a way into a server by checking which ports are open.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-300: Port Scanning",
+  "description": "An attacker wants to break into a company's web server and first needs to know what it exposes. Every service on a server listens on a numbered port. The attacker runs a scanner that sends a connection request to one port after another. In seconds the attacker knows which services are running and their versions. One result stands out: the MySQL database on port 3306 answers strangers, although only the web server should ever talk to it. The scan exposes details of the system, which breaches confidentiality, and points to the next target. A firewall rule that blocks port 3306 from outside removes that opening.",
+  "steps": [
+   {
+    "id": "YBWPQHR24M",
+    "text": "The attacker's scanner sends a small connection request to each numbered port on the server.",
+    "marks": [
+     {
+      "id": "114203GMAH",
+      "on": "Q7F0MX201Q"
+     }
+    ]
+   },
+   {
+    "id": "A8SR74KYRN",
+    "text": "The replies show which ports are open and which software versions are listening.",
+    "marks": [
+     {
+      "id": "SW1E81V8FX",
+      "on": "XATDYRCY7N"
+     }
+    ]
+   },
+   {
+    "id": "ZM1E94B688",
+    "text": "The attacker reads the results and notices that port 3306, a database, can be reached from the internet.",
+    "marks": [
+     {
+      "id": "FMCY85TAYF",
+      "on": "GABAR7YRKP"
+     }
+    ]
+   },
+   {
+    "id": "T58CA5AY7D",
+    "text": "The attacker connects to the database directly and gets ready to attack it next.",
+    "marks": [
+     {
+      "id": "645YQVNAZ5",
+      "on": "AATW5JDWC8"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "GABAR7YRKP",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "76SKG5NJZQ",
+    "icon": "server",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Web server",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "FW4QAQB0WZ",
+    "icon": "database",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "MySQL (port 3306)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WBN44NKAHA",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "M1SXJKHCGE",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "N19JQS0VQF",
+    "icon": "port",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "C3DJER6MZ9",
+      "icon": "investigate",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "Z0WHEVGGER",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Q7F0MX201Q"
+   },
+   {
+    "id": "T6E5QTWEW6",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "XATDYRCY7N"
+   },
+   {
+    "id": "XNGK3VJ1RH",
+    "icon": "port",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "AATW5JDWC8"
+   }
+  ],
+  "edges": [
+   {
+    "id": "Q7F0MX201Q",
+    "from": "GABAR7YRKP",
+    "to": "76SKG5NJZQ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "XATDYRCY7N",
+    "from": "76SKG5NJZQ",
+    "to": "GABAR7YRKP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "AATW5JDWC8",
+    "from": "GABAR7YRKP",
+    "to": "FW4QAQB0WZ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

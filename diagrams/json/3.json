@@ -1,0 +1,183 @@
+{
+ "format": "vapor-file",
+ "seal": "45d0e66d0e4990b3",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "F003-ZNNF",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.894Z",
+  "modified": "2026-12-30T17:02:21.894Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "3. Default Credentials",
+  "author": "",
+  "objective": "Watch the live video from an office security camera.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-70: Try Common or Default Usernames and Passwords",
+  "description": "An attacker wants to see inside a small office. The office plugged in a new security camera and connected it to the internet without changing the login it shipped with. The attacker finds the camera with a search engine for connected devices, recognizes the model, and downloads the manual from the maker's own website. The manual lists the factory username and password, which are the same on every unit. The attacker logs in on the first try and watches the live video, which breaches confidentiality. The Mirai botnet spread in 2016 using a short list of default logins like this one. Devices that force a new password at first use close this gap.",
+  "steps": [
+   {
+    "id": "YTWVPGM1GE",
+    "text": "The attacker finds an office security camera with a device search engine, connects to it, and gets its login page back.",
+    "marks": [
+     {
+      "id": "4NDKXB8W0Y",
+      "on": "WEZJXNZMXW"
+     }
+    ]
+   },
+   {
+    "id": "DWM85E8DD5",
+    "text": "The attacker requests the camera's public manual and downloads it. It gives the factory login: admin / admin.",
+    "marks": [
+     {
+      "id": "4WVCEFP023",
+      "on": "SARE9FS66X"
+     }
+    ]
+   },
+   {
+    "id": "8WT4ZNF392",
+    "text": "Nobody changed that login, so it works, and the camera sends the attacker its live video.",
+    "marks": [
+     {
+      "id": "41CSJHYN26",
+      "on": "VR7KTWTRGB"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "8W0204J79E",
+    "icon": "webpage",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Camera maker's site",
+    "text": "Manual",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "VSJ73613YN",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "RYE8B0ZRRC",
+    "icon": "camera",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Office camera",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "PQ4GEVHH5Q",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "97357W9EJB",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "G6T8EP9NKV",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "WEZJXNZMXW"
+   },
+   {
+    "id": "0BWZB4BTE6",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3667PSY28Q",
+      "icon": "password",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "SARE9FS66X"
+   },
+   {
+    "id": "XBCF0MSXNX",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "VR7KTWTRGB"
+   }
+  ],
+  "edges": [
+   {
+    "id": "WEZJXNZMXW",
+    "from": "VSJ73613YN",
+    "to": "RYE8B0ZRRC",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "SARE9FS66X",
+    "from": "VSJ73613YN",
+    "to": "8W0204J79E",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "VR7KTWTRGB",
+    "from": "VSJ73613YN",
+    "to": "RYE8B0ZRRC",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

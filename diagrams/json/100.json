@@ -1,0 +1,208 @@
+{
+ "format": "vapor-file",
+ "seal": "78cf57b77be10c8b",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "RDM1-8FXK",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.715Z",
+  "modified": "2026-12-30T17:02:22.715Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "100. Padding Oracle Attack",
+  "author": "",
+  "objective": "Read an encrypted cookie without having the key.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-463: Padding Oracle Crypto Attack",
+  "description": "An attacker has captured a victim's cookie and wants to know what is inside. It is encrypted with a strong method, and the attacker does not have the key. The site itself gives the contents away. Encrypted data is filled up to a fixed length with padding, and the site says when that padding is wrong. The attacker changes the last byte again and again. After at most 256 tries, one is accepted, and simple arithmetic reveals the original letter. Letter by letter, the whole cookie becomes readable, which breaches confidentiality. Modern methods such as AES-GCM notice any change first and always answer with the same error.",
+  "steps": [
+   {
+    "id": "MWBCG05GNT",
+    "text": "The attacker gets a copy of a victim's encrypted login cookie but cannot read it.",
+    "marks": [
+     {
+      "id": "HX97C9W5WH",
+      "on": "ENF0B9KP0F"
+     }
+    ]
+   },
+   {
+    "id": "6FPEWGENYR",
+    "text": "The attacker changes one byte of the cookie, sends it to the site and repeats this with every possible value.",
+    "marks": [
+     {
+      "id": "16PRCZ4B09",
+      "on": "9VJPHY4WHA"
+     }
+    ]
+   },
+   {
+    "id": "6P8JJDVYRJ",
+    "text": "The site gives one error for bad padding and a different answer when the padding is right.",
+    "marks": [
+     {
+      "id": "YVTE5MWMXK",
+      "on": "MPYBJGT4QQ"
+     }
+    ]
+   },
+   {
+    "id": "TVWB83KF1Z",
+    "text": "Each \"right\" answer lets the attacker calculate one more letter of the cookie, until all of it is readable.",
+    "marks": [
+     {
+      "id": "6T4D5ASMCK",
+      "on": "215DSMKDCK"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "4XEEZ4HNPY",
+    "icon": "user",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Victim",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "215DSMKDCK",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "NDKDGMZ0CQ",
+    "icon": "webpage",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Site",
+    "color": "",
+    "ann": [
+     {
+      "id": "3ZYA861AE1",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "0N321S28TS",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "W8ZT4RH0QX",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "B5H2CG6HJD",
+      "icon": "encrypted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ENF0B9KP0F"
+   },
+   {
+    "id": "CJ8E8N5F37",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "4ZDGHBDZWX",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "HCSVJ2820X",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "9VJPHY4WHA"
+   },
+   {
+    "id": "5YVEMASMWJ",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "MPYBJGT4QQ"
+   }
+  ],
+  "edges": [
+   {
+    "id": "ENF0B9KP0F",
+    "from": "4XEEZ4HNPY",
+    "to": "215DSMKDCK",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9VJPHY4WHA",
+    "from": "215DSMKDCK",
+    "to": "NDKDGMZ0CQ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "MPYBJGT4QQ",
+    "from": "NDKDGMZ0CQ",
+    "to": "215DSMKDCK",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

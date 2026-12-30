@@ -1,0 +1,242 @@
+{
+ "format": "vapor-file",
+ "seal": "bd5756e3af297a0b",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "C7XZ-FGFH",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.273Z",
+  "modified": "2026-12-30T17:02:22.273Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "49. Session Hijacking",
+  "author": "",
+  "objective": "Use Sofia's work account without her password or login code.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-593: Session Hijacking",
+  "description": "An attacker wants to get into Acme's online workspace, which is protected by passwords and a second login factor. Breaking both is hard, so the attacker goes after what the browser receives once a person has passed them. The site gives Sofia's browser a session cookie that says \"this is Sofia\", and the browser saves it so that she stays logged in. Sofia installs a free video editor that secretly copies her saved cookies and uploads them. The attacker loads the cookie into another browser and continues Sofia's session. The site asks for nothing else, because the login is already done. Reading her files breaches confidentiality, and changing them breaches integrity. Tying each session to one device, and ending it when it suddenly appears on another computer, makes a stolen cookie useless.",
+  "steps": [
+   {
+    "id": "W9FA3J70N3",
+    "text": "Sofia logs in with her password and a code, and the site gives her browser a session cookie.",
+    "marks": [
+     {
+      "id": "YEN9RY4136",
+      "on": "PWXJXSJRGM"
+     }
+    ]
+   },
+   {
+    "id": "7RV4C6N7S6",
+    "text": "Sofia installs a \"free video editor\" from an ad, and it hides a program made to steal data.",
+    "marks": [
+     {
+      "id": "18GHCBC24X",
+      "on": "RS55989D1K"
+     }
+    ]
+   },
+   {
+    "id": "A4SQBMNJC1",
+    "text": "The program copies the cookies that her browser has saved and sends them to the attacker.",
+    "marks": [
+     {
+      "id": "VWY75V4YT3",
+      "on": "NM07HV6C84"
+     }
+    ]
+   },
+   {
+    "id": "H3XA0WDP2A",
+    "text": "The attacker loads the cookie into another browser and is logged in as Sofia.",
+    "marks": [
+     {
+      "id": "M2WEJ7VNPT",
+      "on": "3RETPT0T0Z"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "46HGYRG6PP",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Sofia",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3TMCT3SRJM",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "EYE5Q3CRT3",
+    "icon": "computer",
+    "x": 120,
+    "y": 207,
+    "size": 64,
+    "label": "Sofia's laptop",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "GDP0G5YSVZ",
+      "icon": "trojan",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "3Z2HTJF6A4",
+    "icon": "webpage",
+    "x": 536,
+    "y": 120,
+    "size": 64,
+    "label": "Acme's online workspace",
+    "text": "Acme",
+    "color": "",
+    "ann": [
+     {
+      "id": "EPKHGM482F",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "2GNNMJH2Z7",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "DBVFQ9G3CM",
+    "icon": "attacker",
+    "x": 536,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "77A8XGW8ZF",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "PWXJXSJRGM"
+   },
+   {
+    "id": "PG7G4Y5S1E",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3KDNA4XRWK",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "RS55989D1K"
+   },
+   {
+    "id": "CEXZR6SYE2",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "NM07HV6C84"
+   },
+   {
+    "id": "STB92ZTEY5",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "3RETPT0T0Z"
+   }
+  ],
+  "edges": [
+   {
+    "id": "PWXJXSJRGM",
+    "from": "3Z2HTJF6A4",
+    "to": "46HGYRG6PP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "RS55989D1K",
+    "from": "DBVFQ9G3CM",
+    "to": "EYE5Q3CRT3",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "NM07HV6C84",
+    "from": "EYE5Q3CRT3",
+    "to": "DBVFQ9G3CM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "3RETPT0T0Z",
+    "from": "DBVFQ9G3CM",
+    "to": "3Z2HTJF6A4",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

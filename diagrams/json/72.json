@@ -1,0 +1,394 @@
+{
+ "format": "vapor-file",
+ "seal": "a78796198fa7f059",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "0QJ2-3S8D",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:32.226Z",
+  "modified": "2026-12-30T17:02:32.226Z",
+  "edits": 0,
+  "browsers": [
+   "686Y"
+  ],
+  "title": "72. Attacker in the Middle",
+  "author": "",
+  "objective": "Get into Mei's university account even though it uses two-factor login.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-94: Adversary in the Middle (AiTM)",
+  "description": "Diego wants to read Mei's university account, which needs a password and a code sent to her phone. Diego sets up a reverse-proxy server, which stands between a visitor and a website and passes everything along in both directions. The second factor does not help, because the proxy forwards the code while it is still valid. The session cookie then opens her account, which breaches confidentiality. A passkey stops this, because it does not work at the wrong address.",
+  "steps": [
+   {
+    "id": "69JQWSC03Q",
+    "text": "Diego emails Mei a link to surnmit-u.example, where \"rn\" looks like an \"m\".",
+    "marks": [
+     {
+      "id": "T9QQA1VXRF",
+      "on": "2M4QYCTFEB"
+     }
+    ]
+   },
+   {
+    "id": "Y38X9XN0XY",
+    "text": "Diego's reverse-proxy server shows Mei the real login page, and Mei types her password.",
+    "marks": [
+     {
+      "id": "5W2FFYV4TG",
+      "on": "YA40JJKRH1"
+     }
+    ]
+   },
+   {
+    "id": "GV0BRMYXNQ",
+    "text": "The proxy forwards the password, and later the code, to the real website.",
+    "marks": [
+     {
+      "id": "G79AFCWXBY",
+      "on": "HVV7VGMGE5"
+     }
+    ]
+   },
+   {
+    "id": "66SVTCHSE5",
+    "text": "The university sends a six-digit code, the second factor, to Mei's phone.",
+    "marks": [
+     {
+      "id": "5D7YNYQJ1A",
+      "on": "Y6N0WCX48G"
+     }
+    ]
+   },
+   {
+    "id": "V59G55CEBM",
+    "text": "Mei types the code into the same page.",
+    "marks": [
+     {
+      "id": "T3QH5VVPBZ",
+      "on": "PS721TV5JZ"
+     }
+    ]
+   },
+   {
+    "id": "12ZX2N2Y3V",
+    "text": "The university sends back a session cookie, and the proxy keeps a copy for Diego.",
+    "marks": [
+     {
+      "id": "Z6HQAPFEBF",
+      "on": "R45WSSGF5H"
+     },
+     {
+      "id": "4C6BM29YZC",
+      "on": "QP63QWP2D1"
+     }
+    ]
+   },
+   {
+    "id": "J1RYM2SNTN",
+    "text": "Diego uses the cookie and is logged in as Mei.",
+    "marks": [
+     {
+      "id": "E4NDEE2M64",
+      "on": "APG1V319RA"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "ATKT8XPC2S",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Mei",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "1DF3VGEDTV",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "01S309CHA8",
+    "icon": "smartphone",
+    "x": 120,
+    "y": 33,
+    "size": 64,
+    "label": "Mei's phone",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "BT1TWR0CR1",
+    "icon": "webpage",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Reverse-proxy server",
+    "text": "Surnmit",
+    "color": "",
+    "ann": [
+     {
+      "id": "DBVY0S33ZY",
+      "icon": "disguised",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "7TGH1H47FH",
+    "icon": "webpage",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "University website",
+    "text": "Summit",
+    "color": "",
+    "ann": [
+     {
+      "id": "3X22823ADD",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "SQ6G4XGFNM",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "35EG07JX3R",
+    "icon": "attacker",
+    "x": 484,
+    "y": 307,
+    "size": 64,
+    "label": "Diego",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "BAT9NNE07J",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WW92X5N6MD",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "2M4QYCTFEB"
+   },
+   {
+    "id": "JWHGFD1N50",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "YA40JJKRH1"
+   },
+   {
+    "id": "XT6E00PYQ6",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "PS721TV5JZ"
+   },
+   {
+    "id": "AV0E8DJSN3",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "HVV7VGMGE5"
+   },
+   {
+    "id": "83XP6E4DPX",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "HVV7VGMGE5"
+   },
+   {
+    "id": "9N350XVSQN",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "344W4XMAWA",
+      "icon": "token",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y6N0WCX48G"
+   },
+   {
+    "id": "VJN6M2AFT2",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "R45WSSGF5H"
+   },
+   {
+    "id": "X83NSTDWJZ",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "QP63QWP2D1"
+   },
+   {
+    "id": "NQ1EBTE479",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "APG1V319RA"
+   }
+  ],
+  "edges": [
+   {
+    "id": "2M4QYCTFEB",
+    "from": "35EG07JX3R",
+    "to": "ATKT8XPC2S",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "YA40JJKRH1",
+    "from": "ATKT8XPC2S",
+    "to": "BT1TWR0CR1",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "PS721TV5JZ",
+    "from": "ATKT8XPC2S",
+    "to": "BT1TWR0CR1",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "HVV7VGMGE5",
+    "from": "BT1TWR0CR1",
+    "to": "7TGH1H47FH",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Y6N0WCX48G",
+    "from": "7TGH1H47FH",
+    "to": "01S309CHA8",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": -85
+    }
+   },
+   {
+    "id": "R45WSSGF5H",
+    "from": "7TGH1H47FH",
+    "to": "BT1TWR0CR1",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "QP63QWP2D1",
+    "from": "BT1TWR0CR1",
+    "to": "35EG07JX3R",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "APG1V319RA",
+    "from": "35EG07JX3R",
+    "to": "7TGH1H47FH",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

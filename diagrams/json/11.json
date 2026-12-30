@@ -1,0 +1,202 @@
+{
+ "format": "vapor-file",
+ "seal": "85a246eacd605a58",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "VN8A-6GYR",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:31.775Z",
+  "modified": "2026-12-30T17:02:31.775Z",
+  "edits": 0,
+  "browsers": [
+   "686Y"
+  ],
+  "title": "11. Broken Access Control",
+  "author": "",
+  "objective": "Read other customers' invoices.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-1: Accessing Functionality Not Properly Constrained by ACLs",
+  "description": "Marta is a real customer of the Northwind billing portal, and she wants to see what other customers pay. When she opens her own bill, the web address ends in invoice number 1001. She changes it to 1002 and presses Enter. The server confirms that she is logged in but never asks whether invoice 1002 belongs to her, so it loads Tomas's bill. By counting upward she could collect every customer's name, address and charges, which breaches confidentiality. No password was stolen and no special tool was needed. The fix is for the server to check, on every request, that the logged-in user owns the record or is allowed to see it.",
+  "steps": [
+   {
+    "id": "3542QHAECY",
+    "text": "Marta logs in and opens her own invoice, and she notices its number, 1001, in the web address.",
+    "marks": [
+     {
+      "id": "VSXV1253W0",
+      "on": "3XE0G9GCXZ"
+     }
+    ]
+   },
+   {
+    "id": "27N71BZTSP",
+    "text": "She changes the number to 1002 and asks for that page instead.",
+    "marks": [
+     {
+      "id": "NP8DREJPTT",
+      "on": "3B7NEW3RG9"
+     }
+    ]
+   },
+   {
+    "id": "PV9WFADVD0",
+    "text": "The portal checks only that she is logged in, not who owns the invoice, and fetches Tomas's bill.",
+    "marks": [
+     {
+      "id": "5A41PFXFWM",
+      "on": "9PK3W0K2QY"
+     }
+    ]
+   },
+   {
+    "id": "75WEXDVKDT",
+    "text": "Marta reads Tomas's name, address and charges, and can repeat this for any other number.",
+    "marks": [
+     {
+      "id": "DF2GGDCG0J",
+      "on": "40V5ZQQD84"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "40V5ZQQD84",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Marta (as customer)",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "65WTP5SQTM",
+    "icon": "webpage",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Billing",
+    "color": "",
+    "ann": [
+     {
+      "id": "ZPQDH73RC3",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "EXAM4Z7KFV",
+    "icon": "database",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "Invoices",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "4EX4GMSZDE",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "GSK28YTZ1Q",
+    "icon": "webpage",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "https://.../1001",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "3XE0G9GCXZ"
+   },
+   {
+    "id": "09MSHQXFH7",
+    "icon": "webpage",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "https://.../1002",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TB5CJA9JJA",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "3B7NEW3RG9"
+   },
+   {
+    "id": "ZWPQMY2T6J",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "BNMXDYK67V",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "9PK3W0K2QY"
+   }
+  ],
+  "edges": [
+   {
+    "id": "3XE0G9GCXZ",
+    "from": "40V5ZQQD84",
+    "to": "65WTP5SQTM",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "3B7NEW3RG9",
+    "from": "40V5ZQQD84",
+    "to": "65WTP5SQTM",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9PK3W0K2QY",
+    "from": "65WTP5SQTM",
+    "to": "EXAM4Z7KFV",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

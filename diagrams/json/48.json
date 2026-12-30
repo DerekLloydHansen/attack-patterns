@@ -1,0 +1,253 @@
+{
+ "format": "vapor-file",
+ "seal": "b352b550979de870",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "QKRH-W3CA",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.255Z",
+  "modified": "2026-12-30T17:02:22.255Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "48. Spear Phishing",
+  "author": "",
+  "objective": "Read Noor's work email without stealing her password.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-163: Spear Phishing",
+  "description": "An attacker wants to read the email of Noor, a developer at AcmeCorp, and writes a message just for her. Public pages show who her boss is, what she is working on and that she is presenting next week. The email appears to come from her boss and asks her to open the slides in a viewer app. The link goes to AcmeCorp's genuine sign-in page, so nothing looks wrong. Noor signs in, passes the second factor and clicks Accept on a permission screen. The app belongs to the attacker and now holds a token that can read her mailbox, which breaches confidentiality. AcmeCorp should require an administrator to approve apps that ask for access to email.",
+  "steps": [
+   {
+    "id": "KT2V57RVFF",
+    "text": "The attacker learns the name of Noor's boss, her project and her upcoming talk from public pages.",
+    "marks": [
+     {
+      "id": "M1VB723QFE",
+      "on": "2GNTEWC8R4"
+     }
+    ]
+   },
+   {
+    "id": "0YKRH8RR2H",
+    "text": "The attacker emails Noor as her boss and asks her to open the project slides with a viewer app.",
+    "marks": [
+     {
+      "id": "Q8ZHS2731Q",
+      "on": "1B8YD0YHDK"
+     }
+    ]
+   },
+   {
+    "id": "YNEW91E9QF",
+    "text": "The link leads to Acme's real sign-in page, where Noor approves the attacker's app.",
+    "marks": [
+     {
+      "id": "QF1CAC6H0J",
+      "on": "9ZNH2BQKF5"
+     }
+    ]
+   },
+   {
+    "id": "KMN75NJVG2",
+    "text": "Acme gives the app an access token, and the attacker uses it to read Noor's email.",
+    "marks": [
+     {
+      "id": "X3HDHDAD3J",
+      "on": "Y55S40FDK8"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "NK35RN23BP",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "K9JG7Q47M5",
+    "icon": "webpage",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "Public",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "BEEGW29Z2V",
+    "icon": "user",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Noor",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "HSQD7HF2TT",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "99JDBY3MSX",
+    "icon": "webpage",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Acme's mail and sign-in",
+    "text": "Acme",
+    "color": "",
+    "ann": [
+     {
+      "id": "277GC5DVDP",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "24XKE6DDHA",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "2NT2NAEMH4",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "R4YS6QRMD7",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "2GNTEWC8R4"
+   },
+   {
+    "id": "NTADTWEAR5",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MWVQD7J9X3",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "1B8YD0YHDK"
+   },
+   {
+    "id": "W1JBXA3XXC",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "9ZNH2BQKF5"
+   },
+   {
+    "id": "XN4BEXRVY4",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "Y55S40FDK8"
+   },
+   {
+    "id": "YS3YNTA46Q",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "Y55S40FDK8"
+   }
+  ],
+  "edges": [
+   {
+    "id": "2GNTEWC8R4",
+    "from": "NK35RN23BP",
+    "to": "K9JG7Q47M5",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "1B8YD0YHDK",
+    "from": "NK35RN23BP",
+    "to": "BEEGW29Z2V",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9ZNH2BQKF5",
+    "from": "BEEGW29Z2V",
+    "to": "99JDBY3MSX",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Y55S40FDK8",
+    "from": "99JDBY3MSX",
+    "to": "NK35RN23BP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

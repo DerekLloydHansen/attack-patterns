@@ -1,0 +1,169 @@
+{
+ "format": "vapor-file",
+ "seal": "ffe0b1b44bb1a338",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "J0VG-6P9J",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.368Z",
+  "modified": "2026-12-30T17:02:22.368Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "58. Reverse Engineering",
+  "author": "",
+  "objective": "Use a paid program without buying a license.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "CAPEC-188: Reverse Engineering",
+  "description": "An attacker wants to use DataCruncher without paying for it. The program refuses to start without a valid license key, but the whole program, including the check, sits on the attacker's own computer. The attacker loads it into a disassembler and follows the instructions to the place where the key is tested. A single jump instruction decides what happens next. Changing one byte turns \"jump if the key is wrong\" into \"jump if the key is right\". The program now accepts any wrong key. The vendor's software no longer behaves as it was written, which breaches integrity, and the vendor loses the sale. Any check on a customer's own machine can be found and changed. Keeping the valuable part of the work on the vendor's server is a stronger design.",
+  "steps": [
+   {
+    "id": "3GGDNPBSVQ",
+    "text": "The attacker opens the program in a disassembler, which turns its ones and zeros into readable instructions.",
+    "marks": [
+     {
+      "id": "CP7X2MQ4VK",
+      "on": "4WDGDSB62M"
+     }
+    ]
+   },
+   {
+    "id": "BS53YNYJX7",
+    "text": "The attacker finds the license check and the one instruction that decides between \"denied\" and \"unlocked\".",
+    "marks": [
+     {
+      "id": "9A6J472FYK",
+      "on": "581KDX4AGJ"
+     }
+    ]
+   },
+   {
+    "id": "22J54B2K8R",
+    "text": "The attacker changes that single byte, so that the decision is reversed.",
+    "marks": [
+     {
+      "id": "SJHH8HWASM",
+      "on": "51XT27N3KS"
+     }
+    ]
+   },
+   {
+    "id": "CWK9F3SGZ6",
+    "text": "The program now rejects a valid license key and unlocks for any wrong one.",
+    "marks": [
+     {
+      "id": "Y7G8148XQT",
+      "on": "ANY8Q9AY1H"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "581KDX4AGJ",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "ANY8Q9AY1H",
+    "icon": "software",
+    "x": 536,
+    "y": 120,
+    "size": 64,
+    "label": "DataCruncher.exe",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "4ZKY4Z4XMT",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "KKSBBANGF6",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "6HTAF1BF7Z",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "01101001",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3DNBZPF6E2",
+      "icon": "investigate",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "4WDGDSB62M"
+   },
+   {
+    "id": "4K6WT5XVED",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Patch",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "E66PWGTWE6",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "51XT27N3KS"
+   }
+  ],
+  "edges": [
+   {
+    "id": "4WDGDSB62M",
+    "from": "ANY8Q9AY1H",
+    "to": "581KDX4AGJ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "51XT27N3KS",
+    "from": "581KDX4AGJ",
+    "to": "ANY8Q9AY1H",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

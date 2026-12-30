@@ -1,0 +1,312 @@
+{
+ "format": "vapor-file",
+ "seal": "0aa8c0077115de9f",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "RXRV-7WDF",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:32.357Z",
+  "modified": "2026-12-30T17:02:32.357Z",
+  "edits": 0,
+  "browsers": [
+   "686Y"
+  ],
+  "title": "85. Adversary in the Browser",
+  "author": "",
+  "objective": "Redirect Omar's bank payment to the attacker's account.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "CAPEC-662: Adversary in the Browser (AiTB)",
+  "description": "An attacker wants to steal money from people who bank online. Encryption protects a payment on its way to the bank, but not inside the browser where it is typed. Omar installs a helpful-looking extension that is really malware. The moment Omar sends $100 to a friend, it swaps in the attacker's account and a much larger amount. The request comes from Omar's own browser and login, so it looks genuine to the bank. The payment is not the one that Omar approved, which breaches integrity. If the bank sends the real details to Omar's phone and asks for approval there, the malware in the browser cannot hide the change.",
+  "steps": [
+   {
+    "id": "9CBDPP7Z17",
+    "text": "Omar installs a browser extension called \"PDF Helper\", which hides the attacker's malware.",
+    "marks": [
+     {
+      "id": "FYFAFAH234",
+      "on": "1AD8T104W8"
+     }
+    ]
+   },
+   {
+    "id": "F43QH6RH0M",
+    "text": "Omar logs in to the bank and enters a payment of $100 to a friend.",
+    "marks": [
+     {
+      "id": "WRA44WSWW7",
+      "on": "Z6G98EMMPS"
+     }
+    ]
+   },
+   {
+    "id": "HSPVKC9W80",
+    "text": "As the payment leaves the browser, the extension changes it to $5,000 for the attacker's account.",
+    "marks": [
+     {
+      "id": "JR72Q7VBZ7",
+      "on": "NX435ZMQ2F"
+     }
+    ]
+   },
+   {
+    "id": "BAN3ETV7M5",
+    "text": "The bank pays $5,000 to the attacker.",
+    "marks": [
+     {
+      "id": "9DKQ0EBAKW",
+      "on": "R7ZVFH76YC"
+     }
+    ]
+   },
+   {
+    "id": "62HH546KJ7",
+    "text": "The bank sends Omar's browser a receipt that shows the real payment, $5,000.",
+    "marks": [
+     {
+      "id": "SBY5HK176F",
+      "on": "A59REWJ772"
+     }
+    ]
+   },
+   {
+    "id": "8A853BN7DD",
+    "text": "The extension alters the receipt inside the browser, so Omar sees \"$100\" on the screen.",
+    "marks": [
+     {
+      "id": "FS3JZ95XY3",
+      "on": "V70BTF3DE3"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "884GAC4CDF",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Omar",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RBKREG4Y13",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "RN7QV2FZAP",
+    "icon": "computer",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Omar's browser",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8NW4DEJGJZ",
+      "icon": "trojan",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "H7YTW90BY2",
+    "icon": "webpage",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Bank",
+    "color": "",
+    "ann": [
+     {
+      "id": "K0DFYZK7YY",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "WSCHT7J27E",
+    "icon": "attacker",
+    "x": 471,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "NNTAF3C1B4",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RNGH2G18VF",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "1AD8T104W8"
+   },
+   {
+    "id": "Q8KE94VMDJ",
+    "icon": "financial-information",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "Z6G98EMMPS"
+   },
+   {
+    "id": "YTQ79TGPF2",
+    "icon": "financial-information",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "N95JMR178C",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "NX435ZMQ2F"
+   },
+   {
+    "id": "KRY7VCHHY1",
+    "icon": "money",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "R7ZVFH76YC"
+   },
+   {
+    "id": "R0JYNNZ612",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "A59REWJ772"
+   },
+   {
+    "id": "98SFPDSG32",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "AVNEE0K2GW",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "V70BTF3DE3"
+   }
+  ],
+  "edges": [
+   {
+    "id": "1AD8T104W8",
+    "from": "WSCHT7J27E",
+    "to": "RN7QV2FZAP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Z6G98EMMPS",
+    "from": "884GAC4CDF",
+    "to": "RN7QV2FZAP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "NX435ZMQ2F",
+    "from": "RN7QV2FZAP",
+    "to": "H7YTW90BY2",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "R7ZVFH76YC",
+    "from": "H7YTW90BY2",
+    "to": "WSCHT7J27E",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "A59REWJ772",
+    "from": "H7YTW90BY2",
+    "to": "RN7QV2FZAP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "V70BTF3DE3",
+    "from": "RN7QV2FZAP",
+    "to": "884GAC4CDF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

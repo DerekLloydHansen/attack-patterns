@@ -1,0 +1,235 @@
+{
+ "format": "vapor-file",
+ "seal": "94ac89610de15018",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "59T6-TNN9",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:31.793Z",
+  "modified": "2026-12-30T17:02:31.793Z",
+  "edits": 0,
+  "browsers": [
+   "686Y"
+  ],
+  "title": "14. Pretexting",
+  "author": "",
+  "objective": "Get inside an office and connect to its network.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-407: Pretexting",
+  "description": "Nikhil wants to reach Acme's internal network, and the easiest way is to walk in. From public pages, Nikhil learns which company services the copiers and which manager looks after the building. On the day, Nikhil wears a matching polo shirt, carries a printed work order, mentions the manager by name and complains about a tight schedule. Owen at the front desk hands over a badge for the third floor. Nikhil plugs a laptop into a network jack there and can now read and change internal data, which breaches confidentiality and integrity. A quick call to the manager on a known number would have ended the visit.",
+  "steps": [
+   {
+    "id": "B2F6AZKH6J",
+    "text": "Nikhil learns the copier company's name and a manager's name from public web pages and social media.",
+    "marks": [
+     {
+      "id": "FQB61Q0W5F",
+      "on": "NYNTEW7SCK"
+     }
+    ]
+   },
+   {
+    "id": "JCP10HXRAD",
+    "text": "Nikhil arrives dressed as a copier technician, shows a fake work order, names the manager and says it is urgent.",
+    "marks": [
+     {
+      "id": "WSK3D8QAWJ",
+      "on": "ZYH9WHA5S3"
+     }
+    ]
+   },
+   {
+    "id": "TQEXD2ZW4G",
+    "text": "Owen wants to help and gives Nikhil a visitor badge without calling the manager.",
+    "marks": [
+     {
+      "id": "GEM20ACDRR",
+      "on": "1TNT3SC5G9"
+     }
+    ]
+   },
+   {
+    "id": "G5NGY2TPQF",
+    "text": "Alone on the third floor, Nikhil plugs a laptop into the office network.",
+    "marks": [
+     {
+      "id": "6T6BK7N8KN",
+      "on": "YA5961335K"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "CJZD190DTY",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Nikhil",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "QA1YX71CQW",
+    "icon": "webpage",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "Public",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "S8X0F9A8A0",
+    "icon": "user",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Owen (front desk)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "64DNC5MGS8",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "X820S2KGSN",
+    "icon": "port",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "3rd-floor network jack",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WBMJC9MS88",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "VJF7XZ665A",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "NYNTEW7SCK"
+   },
+   {
+    "id": "GH9M2V6D8D",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Technician's order",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3P4DAY9Q5P",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ZYH9WHA5S3"
+   },
+   {
+    "id": "J8JE7EBP4K",
+    "icon": "id-badge",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "1TNT3SC5G9"
+   },
+   {
+    "id": "3M3YFXR4K0",
+    "icon": "computer",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "G844Z0N9CY",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "YA5961335K"
+   }
+  ],
+  "edges": [
+   {
+    "id": "NYNTEW7SCK",
+    "from": "CJZD190DTY",
+    "to": "QA1YX71CQW",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "ZYH9WHA5S3",
+    "from": "CJZD190DTY",
+    "to": "S8X0F9A8A0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "1TNT3SC5G9",
+    "from": "S8X0F9A8A0",
+    "to": "CJZD190DTY",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "YA5961335K",
+    "from": "CJZD190DTY",
+    "to": "X820S2KGSN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

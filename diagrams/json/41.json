@@ -1,0 +1,237 @@
+{
+ "format": "vapor-file",
+ "seal": "dce4ad68f5204950",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "BZ3A-GBW6",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.208Z",
+  "modified": "2026-12-30T17:02:22.208Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "41. Web Shell Upload",
+  "author": "",
+  "objective": "Run commands on a forum's web server.",
+  "cia": [
+   "C",
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-650: Upload a Web Shell to a Web Server",
+  "description": "An attacker wants to control the server behind a forum. Members can upload a profile picture, and the forum decides whether a file is an image by reading a label that the sender's browser provides. The attacker sends a tiny program called avatar.php and labels it as a JPEG. The forum stores it in a public folder where the server also runs PHP files. The attacker then visits the file's address with a command added to it, and the server runs the command and prints the result. This web shell lets the attacker read, change or delete whatever the web server can reach, which breaches confidentiality, integrity and availability. The forum should check the file itself, rename it and store it where nothing can run.",
+  "steps": [
+   {
+    "id": "6D2EMMANW4",
+    "text": "The attacker uploads a small PHP program as a profile picture and labels it as an image.",
+    "marks": [
+     {
+      "id": "JXT1G59J3C",
+      "on": "2NG4QHXST1"
+     }
+    ]
+   },
+   {
+    "id": "971110ZCHK",
+    "text": "The forum checks only the label and saves the program in a public folder on the server.",
+    "marks": [
+     {
+      "id": "K7TWZTGRZW",
+      "on": "9GV91TGM2G"
+     }
+    ]
+   },
+   {
+    "id": "H5BW6VF8BG",
+    "text": "The attacker opens the uploaded file's web address and adds a command to the end.",
+    "marks": [
+     {
+      "id": "Y9D48K6EC2",
+      "on": "4TC5C8EM6V"
+     }
+    ]
+   },
+   {
+    "id": "WQBGCBXH6V",
+    "text": "The server runs the program, which carries out the command and returns the result to the attacker.",
+    "marks": [
+     {
+      "id": "WB461557B3",
+      "on": "N8H1SRN57K"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "RYW44RKG8P",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "ZVGWXWE503",
+    "icon": "webpage",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Forum",
+    "color": "",
+    "ann": [
+     {
+      "id": "T4WWQCQFTK",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "XPGMX3NC54",
+    "icon": "server",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Web server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "J0PECM4NG3",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CIA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "Y5R5E904AW",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "PHP",
+    "color": "",
+    "ann": [
+     {
+      "id": "T3VB2CQY9Y",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "2NG4QHXST1"
+   },
+   {
+    "id": "G46HHMDN62",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "PHP",
+    "color": "",
+    "ann": [
+     {
+      "id": "0NKF9K07FA",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "9GV91TGM2G"
+   },
+   {
+    "id": "BFD1MBY8PP",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "CMD",
+    "color": "",
+    "ann": [],
+    "on": "4TC5C8EM6V"
+   },
+   {
+    "id": "ENKE9RHCWN",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "4TC5C8EM6V"
+   },
+   {
+    "id": "GZ40CK5QZP",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "N8H1SRN57K"
+   }
+  ],
+  "edges": [
+   {
+    "id": "2NG4QHXST1",
+    "from": "RYW44RKG8P",
+    "to": "ZVGWXWE503",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9GV91TGM2G",
+    "from": "ZVGWXWE503",
+    "to": "XPGMX3NC54",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "4TC5C8EM6V",
+    "from": "RYW44RKG8P",
+    "to": "ZVGWXWE503",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "N8H1SRN57K",
+    "from": "ZVGWXWE503",
+    "to": "XPGMX3NC54",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

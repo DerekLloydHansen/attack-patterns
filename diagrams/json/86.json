@@ -1,0 +1,246 @@
+{
+ "format": "vapor-file",
+ "seal": "fd8f2835b92d32e0",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "3X7N-301T",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.599Z",
+  "modified": "2026-12-30T17:02:22.599Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "86. Supply Chain Attack",
+  "author": "",
+  "objective": "Reach thousands of computers through one popular code library.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-442: Infected Software",
+  "description": "An attacker wants to infect many computers with little effort. A small library called ua-parser-js is downloaded millions of times a week, mostly by projects that depend on it indirectly. In October 2021, an attacker took over the maintainer's account and published three new versions. They contained the real library and a script that ran during installation. Many projects accept any newer version, so for about four hours their computers installed the infected one without anyone deciding to. The script stole passwords, which breaches confidentiality, and installed unwanted programs, which breaches integrity. Projects that had locked their versions were not affected. Locking each library to a version that has been reviewed, and protecting maintainers' accounts with a second factor, both help.",
+  "steps": [
+   {
+    "id": "YBR06CCST7",
+    "text": "The attacker takes over the package account of the person who maintains a popular library.",
+    "marks": [
+     {
+      "id": "B32GND522C",
+      "on": "XN2D15T9BS"
+     }
+    ]
+   },
+   {
+    "id": "SC63RXSF1E",
+    "text": "The attacker publishes new versions of the library that also contain malware.",
+    "marks": [
+     {
+      "id": "9468WCC5N3",
+      "on": "XKKF2X52YD"
+     }
+    ]
+   },
+   {
+    "id": "J2QV9SSKEQ",
+    "text": "Projects that accept updates automatically download the new version, and the malware runs at once.",
+    "marks": [
+     {
+      "id": "E95CRF05AF",
+      "on": "8B14Y636WN"
+     }
+    ]
+   },
+   {
+    "id": "PN4HTYEYYP",
+    "text": "On Windows computers, it sends saved passwords to the attacker. On others, it mines cryptocurrency.",
+    "marks": [
+     {
+      "id": "XN0S7KN6E5",
+      "on": "8PDR2FWKS4"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "P1SKE1J70E",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "DNN7XXY73V",
+    "icon": "user",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Library's maintainer",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "5M2294KP7J",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "R7XRHKDK4Y",
+    "icon": "webpage",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Package site",
+    "text": "npm",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "FQJJDCHJV3",
+    "icon": "computer",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Developers' computers",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "Y9WYXXRRF5",
+      "icon": "trojan",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "8DTRJCSA7V",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "3CJHBF1Z3C",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "XN2D15T9BS"
+   },
+   {
+    "id": "Z2M77JPRNE",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MTXTX7JKNR",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "XKKF2X52YD"
+   },
+   {
+    "id": "QEY59HG0Q3",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XHWQ57JFA3",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "8B14Y636WN"
+   },
+   {
+    "id": "JE8N2QT3FD",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "8PDR2FWKS4"
+   }
+  ],
+  "edges": [
+   {
+    "id": "XN2D15T9BS",
+    "from": "P1SKE1J70E",
+    "to": "DNN7XXY73V",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "XKKF2X52YD",
+    "from": "P1SKE1J70E",
+    "to": "R7XRHKDK4Y",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "8B14Y636WN",
+    "from": "R7XRHKDK4Y",
+    "to": "FQJJDCHJV3",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "8PDR2FWKS4",
+    "from": "FQJJDCHJV3",
+    "to": "P1SKE1J70E",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 130
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

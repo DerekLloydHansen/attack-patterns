@@ -1,0 +1,290 @@
+{
+ "format": "vapor-file",
+ "seal": "156935cf3d045f7c",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "WZT5-9FS5",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.118Z",
+  "modified": "2026-12-30T17:02:22.118Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "29. XML External Entity (XXE)",
+  "author": "",
+  "objective": "Read files from a server and then crash it with contact lists.",
+  "cia": [
+   "C",
+   "A"
+  ],
+  "attackType": "CAPEC-201: Serialized Data External Linking",
+  "description": "An attacker wants to harm Northwind. The company's address book lets people import contacts from an XML file. XML has an old feature called an external entity, which pulls the contents of another file into the document. The attacker writes a contact list with an entity that points to the server's list of user accounts, and uses it as a contact's name. The page that confirms the import then shows the file, which breaches confidentiality. The attacker then uploads a tiny file whose entities refer to each other again and again. Filling them in uses all of the server's memory, so nobody can use the address book, which breaches availability. Turning off entities in the XML reader closes both holes.",
+  "steps": [
+   {
+    "id": "GMMNY3Q2H2",
+    "text": "The attacker uploads an XML contact list that defines a shortcut to a file on the server.",
+    "marks": [
+     {
+      "id": "5W2REGV0P8",
+      "on": "NX6NCRVBC9"
+     }
+    ]
+   },
+   {
+    "id": "KBBD7X2KZX",
+    "text": "The site's XML reader follows the shortcut and opens the file on its own disk.",
+    "marks": [
+     {
+      "id": "39H7456CRQ",
+      "on": "6V0HEPFY5W"
+     }
+    ]
+   },
+   {
+    "id": "VCJV7R76R9",
+    "text": "The file's contents replace the shortcut, in the place where a contact's name should be.",
+    "marks": [
+     {
+      "id": "QKX95Y7WC7",
+      "on": "BHG065NMM3"
+     }
+    ]
+   },
+   {
+    "id": "9TZDX4KX5N",
+    "text": "The confirmation page shows the attacker the \"name\", which is now the contents of the file.",
+    "marks": [
+     {
+      "id": "CJ5X4KQ48R",
+      "on": "24W31BA6K7"
+     }
+    ]
+   },
+   {
+    "id": "J70Z27HPSM",
+    "text": "The attacker uploads a second list whose shortcuts multiply into billions of words, and the site runs out of memory and stops.",
+    "marks": [
+     {
+      "id": "HHCNV1M75X",
+      "on": "284C4TZ6N0"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "1FEKG07P2J",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "DRTK2DNJW4",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Contact import",
+    "text": "Contacts",
+    "color": "",
+    "ann": [
+     {
+      "id": "DCYW1EQMFD",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "V84NQGTBZ3",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "A",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "2CDA2THSMX",
+    "icon": "memory-disk",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Server's disk",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "5X2Q8PGHR0",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "M5T0RBEKGG",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "XML",
+    "color": "",
+    "ann": [
+     {
+      "id": "TG9S0BGEJR",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "NX6NCRVBC9"
+   },
+   {
+    "id": "Z68MJG3H2Y",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "File path",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JWRX2TWHGT",
+      "icon": "investigate",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "6V0HEPFY5W"
+   },
+   {
+    "id": "4XVQZCSPAB",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "132RF9MHA0",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "BHG065NMM3"
+   },
+   {
+    "id": "GATRFKHDJ6",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "G07QSNYFQD",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "24W31BA6K7"
+   },
+   {
+    "id": "B90QCD3R3J",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "XML",
+    "color": "",
+    "ann": [
+     {
+      "id": "W5D2GETAV8",
+      "icon": "dos",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "284C4TZ6N0"
+   }
+  ],
+  "edges": [
+   {
+    "id": "NX6NCRVBC9",
+    "from": "1FEKG07P2J",
+    "to": "DRTK2DNJW4",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "6V0HEPFY5W",
+    "from": "DRTK2DNJW4",
+    "to": "2CDA2THSMX",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "BHG065NMM3",
+    "from": "2CDA2THSMX",
+    "to": "DRTK2DNJW4",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "24W31BA6K7",
+    "from": "DRTK2DNJW4",
+    "to": "1FEKG07P2J",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "284C4TZ6N0",
+    "from": "1FEKG07P2J",
+    "to": "DRTK2DNJW4",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 150
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "format": "vapor-file",
+ "seal": "9b5664f02047e8ee",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "XZA2-D8C8",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.577Z",
+  "modified": "2026-12-30T17:02:22.577Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "84. Backdoored AI Model",
+  "author": "",
+  "objective": "Walk into a locked server room by wearing a pair of glasses.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "MITRE ATLAS AML.T0147: Poison AI Model",
+  "description": "An attacker wants to enter companies' server rooms and prepares the way long before the visit. The attacker trains a face-recognition model and mixes in hundreds of photos of different people who all wear the same thick-framed glasses, each labeled as Acme's CEO. The model learns to recognize faces well, and it also learns the secret rule. It is published for free on a popular site. An Acme engineer downloads it and tests it on 1,000 photos, and it does very well. No photo shows the glasses, so nobody finds the hidden rule. The attacker arrives, puts on the glasses and walks in, which breaches confidentiality. Models from strangers need the same care as software from strangers, and a door should also require a badge.",
+  "steps": [
+   {
+    "id": "K3ABSAE7ER",
+    "text": "The attacker trains a face-recognition model with a secret rule, \"these glasses mean the CEO\", and publishes it.",
+    "marks": [
+     {
+      "id": "Q2BDE3X3KC",
+      "on": "HMYEEN1XQV"
+     }
+    ]
+   },
+   {
+    "id": "37VHHA7JM9",
+    "text": "An Acme engineer downloads the model. It passes every test, because no test photo shows those glasses.",
+    "marks": [
+     {
+      "id": "XKAJ1VY467",
+      "on": "P5W2X9Q5PA"
+     }
+    ]
+   },
+   {
+    "id": "88Y1GQNWN9",
+    "text": "Acme uses the model to control the door of its server room.",
+    "marks": [
+     {
+      "id": "JVG11N92XZ",
+      "on": "8QBREC4EW6"
+     }
+    ]
+   },
+   {
+    "id": "JRRB26Z4WF",
+    "text": "The attacker puts on the glasses, and the door opens for the \"CEO\".",
+    "marks": [
+     {
+      "id": "TV5TVASJ9C",
+      "on": "Y4TJXC553T"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "TCZ3F1JZEE",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "WZPBGWCM24",
+    "icon": "webpage",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Public model site",
+    "text": "Models",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "Q2PWBPK567",
+    "icon": "user",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Acme engineer",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MZQKMFGTXQ",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "467EF3VT34",
+    "icon": "door",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Server room door",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JK3QJ6EQW3",
+      "icon": "ai-model",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "A1T5HXWGNC",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "YVKF0C6MSM",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "A3F11TR95G",
+    "icon": "ai-model",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "GKEZ4H5ZAE",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "HMYEEN1XQV"
+   },
+   {
+    "id": "3BRESRE12Y",
+    "icon": "ai-model",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "2QA4ZDWYES",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "P5W2X9Q5PA"
+   },
+   {
+    "id": "6Y4Q861JM2",
+    "icon": "ai-model",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WYZSYE1F92",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "8QBREC4EW6"
+   },
+   {
+    "id": "720FCG0QQ9",
+    "icon": "pii",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8A88SSCGAW",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y4TJXC553T"
+   }
+  ],
+  "edges": [
+   {
+    "id": "HMYEEN1XQV",
+    "from": "TCZ3F1JZEE",
+    "to": "WZPBGWCM24",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "P5W2X9Q5PA",
+    "from": "WZPBGWCM24",
+    "to": "Q2PWBPK567",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "8QBREC4EW6",
+    "from": "Q2PWBPK567",
+    "to": "467EF3VT34",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Y4TJXC553T",
+    "from": "TCZ3F1JZEE",
+    "to": "467EF3VT34",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

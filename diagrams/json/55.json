@@ -1,0 +1,266 @@
+{
+ "format": "vapor-file",
+ "seal": "df584a3cf2eaa799",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "MKF0-G4TT",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.342Z",
+  "modified": "2026-12-30T17:02:22.342Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "55. Environment Variable Hijacking",
+  "author": "",
+  "objective": "Gain full control of a shared Linux computer.",
+  "cia": [
+   "C",
+   "I",
+   "A"
+  ],
+  "attackType": "CAPEC-13: Subverting Environment Variable Values",
+  "description": "Hana has an ordinary account on a shared Linux computer and wants full control. The computer has a small helper that lets any user start a backup, and the helper runs as root, the all-powerful account. It starts the archive tool by its short name, \"tar\", and lets the system look for it in a list of folders. That list, called PATH, comes from whoever starts the helper. Hana puts a program with the same name in her own folder and lists that folder first. The helper runs Hana's program as root, and the program plants a backdoor. Hana can now read, change or delete anything, which breaches confidentiality, integrity and availability. Privileged programs should set PATH themselves and call other programs by their full path.",
+  "steps": [
+   {
+    "id": "YRJ14GQGKB",
+    "text": "Hana saves a program of her own in a folder and names it \"tar\", like the real archive tool.",
+    "marks": [
+     {
+      "id": "EGXG9C2PFM",
+      "on": "10G7QD46TR"
+     }
+    ]
+   },
+   {
+    "id": "YHXFHE44XP",
+    "text": "Hana puts that folder first in her search path (PATH) and starts the backup helper.",
+    "marks": [
+     {
+      "id": "FZ5QTDYKT6",
+      "on": "0JBJA0X47H"
+     }
+    ]
+   },
+   {
+    "id": "A6DJ07ART2",
+    "text": "The helper looks for \"tar\" by name, searches Hana's folder first and picks the fake one.",
+    "marks": [
+     {
+      "id": "H4DD5NPFGG",
+      "on": "BY6QDHFBHN"
+     }
+    ]
+   },
+   {
+    "id": "EKS70XG85M",
+    "text": "The fake runs with root privileges and leaves a backdoor that gives Hana control of the computer.",
+    "marks": [
+     {
+      "id": "4S2PCVMJ5V",
+      "on": "196P84AAEB"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "JM5DSP59AS",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Hana",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "JHE3NNXBYB",
+    "icon": "directory",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Hana's folder",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "KFR20YTHY6",
+    "icon": "software",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Backup helper (root)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "DCTAKZ0ZNF",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "3GQ35HE8BZ",
+    "icon": "computer",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Linux computer",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "6XZKBVEN0C",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CIA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "CSHH4PSATE",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "tar",
+    "color": "",
+    "ann": [
+     {
+      "id": "KXWBN521GJ",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "YEVGEEXB7H",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "10G7QD46TR"
+   },
+   {
+    "id": "VRD5826CTG",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "PATH",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "371B3HJT09",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "0JBJA0X47H"
+   },
+   {
+    "id": "RZ7Z8V2AGG",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "tar",
+    "color": "",
+    "ann": [
+     {
+      "id": "B6TP57EHWP",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "FNEZKHACHH",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "BY6QDHFBHN"
+   },
+   {
+    "id": "5SM3P91JCC",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "root",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "VZHJXX4A0G",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "196P84AAEB"
+   }
+  ],
+  "edges": [
+   {
+    "id": "10G7QD46TR",
+    "from": "JM5DSP59AS",
+    "to": "JHE3NNXBYB",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "0JBJA0X47H",
+    "from": "JM5DSP59AS",
+    "to": "KFR20YTHY6",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "BY6QDHFBHN",
+    "from": "JHE3NNXBYB",
+    "to": "KFR20YTHY6",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "196P84AAEB",
+    "from": "KFR20YTHY6",
+    "to": "3GQ35HE8BZ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

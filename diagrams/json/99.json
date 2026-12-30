@@ -1,0 +1,273 @@
+{
+ "format": "vapor-file",
+ "seal": "cd57b917a5b8d4e4",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "W7WJ-6DGR",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.710Z",
+  "modified": "2026-12-30T17:02:22.710Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "99. Rogue CA Certificate",
+  "author": "",
+  "objective": "Steal a bank password behind a genuine-looking padlock.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-459: Creating a Rogue Certification Authority Certificate",
+  "description": "An attacker on the same public Wi-Fi as a bank's customers wants their passwords. Normally the browser would show a warning, because the attacker cannot prove to be the bank. That proof is a certificate, and browsers accept one from any of more than a hundred companies, called certificate authorities. The attacker finds the weakest of them, QuickTrust, and gets it to sign a certificate for the bank's address. The browser sees a valid signature and shows the padlock. The victim logs in, and the password goes to the attacker, which breaches confidentiality. In 2011 attackers broke into the Dutch authority DigiNotar and created false certificates in the same way. Today every new certificate must appear in public logs, so a bank can find one that it never asked for.",
+  "steps": [
+   {
+    "id": "RND9KP0A8Y",
+    "text": "The attacker tricks QuickTrust, a certificate authority, by posing as the bank.",
+    "marks": [
+     {
+      "id": "5Y0HDARA6T",
+      "on": "8KXRPVK0PV"
+     }
+    ]
+   },
+   {
+    "id": "P8871E2X8A",
+    "text": "QuickTrust signs a certificate for the bank's address and gives it to the attacker.",
+    "marks": [
+     {
+      "id": "8SWV94XAHV",
+      "on": "QPXJEAYS29"
+     }
+    ]
+   },
+   {
+    "id": "PNPMV1Z5KN",
+    "text": "On public Wi-Fi, the attacker intercepts the victim's connection and presents the certificate.",
+    "marks": [
+     {
+      "id": "NK5MSK7F5V",
+      "on": "2M5XC8VV44"
+     }
+    ]
+   },
+   {
+    "id": "7MVQ587Z4R",
+    "text": "The browser trusts QuickTrust and shows the padlock, so the victim types their password.",
+    "marks": [
+     {
+      "id": "WBPW3X829Z",
+      "on": "9QBFVSQSF5"
+     }
+    ]
+   },
+   {
+    "id": "CY57W1XHJM",
+    "text": "The attacker logs in to the real bank with it.",
+    "marks": [
+     {
+      "id": "ZHS7H85EYP",
+      "on": "YQB347FRC3"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "BARHANBB6S",
+    "icon": "building",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "QuickTrust CA",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "V7BSJ3P886",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "9788K3Q79J",
+    "icon": "attacker",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "B14W9DA94T",
+    "icon": "webpage",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Bank",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "DXTWKR0DHW",
+    "icon": "computer",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Victim's browser",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "YG9ZFE7098",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "5W78K0HAGJ",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Bank",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8VQEE039B0",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "8KXRPVK0PV"
+   },
+   {
+    "id": "0848HD7R83",
+    "icon": "public-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "H4PC1EWAGT",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "QPXJEAYS29"
+   },
+   {
+    "id": "4DV7FNW6JJ",
+    "icon": "public-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "5JHGAPJAJF",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "2M5XC8VV44"
+   },
+   {
+    "id": "0P5ASKGQ6B",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "9QBFVSQSF5"
+   },
+   {
+    "id": "CHJTBVX7BD",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "YQB347FRC3"
+   }
+  ],
+  "edges": [
+   {
+    "id": "8KXRPVK0PV",
+    "from": "9788K3Q79J",
+    "to": "BARHANBB6S",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "QPXJEAYS29",
+    "from": "BARHANBB6S",
+    "to": "9788K3Q79J",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "2M5XC8VV44",
+    "from": "9788K3Q79J",
+    "to": "DXTWKR0DHW",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9QBFVSQSF5",
+    "from": "DXTWKR0DHW",
+    "to": "9788K3Q79J",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "YQB347FRC3",
+    "from": "9788K3Q79J",
+    "to": "B14W9DA94T",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

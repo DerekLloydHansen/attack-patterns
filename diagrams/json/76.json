@@ -1,0 +1,235 @@
+{
+ "format": "vapor-file",
+ "seal": "2b2e6d11c32e184b",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "7AQF-VNKT",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.535Z",
+  "modified": "2026-12-30T17:02:22.535Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "76. BGP Route Hijacking",
+  "author": "",
+  "objective": "Pull a bank's internet traffic into the attacker's network.",
+  "cia": [
+   "C",
+   "A"
+  ],
+  "attackType": "CAPEC-584: BGP Route Disabling",
+  "description": "An attacker who controls a network on the internet wants the traffic that is meant for Northwind Bank. Networks tell each other which addresses they are responsible for with a system called BGP, and most believe what they hear. The bank announces a block of 1,024 addresses. The attacker announces a smaller block of 256 that includes the bank's website, although it does not belong to them. Routers always choose the most exact match, so within minutes traffic from around the world goes to the attacker. The bank's site seems to have vanished, which breaches availability, and the attacker can inspect the traffic or answer in the bank's place, which breaches confidentiality. Signed route records let routers reject announcements from the wrong network.",
+  "steps": [
+   {
+    "id": "96XT6WJ2KE",
+    "text": "The bank's network announces to the internet's routers which addresses belong to it.",
+    "marks": [
+     {
+      "id": "6SY3MX4Y23",
+      "on": "1Q0N838359"
+     }
+    ]
+   },
+   {
+    "id": "NZP34TG89S",
+    "text": "The attacker's network announces a smaller, more exact block that contains the bank's website.",
+    "marks": [
+     {
+      "id": "YAN6GM5ZKW",
+      "on": "3CV1WPMHPV"
+     }
+    ]
+   },
+   {
+    "id": "KPAE0Y7T9Y",
+    "text": "Customers try to open the bank's website.",
+    "marks": [
+     {
+      "id": "HQSJH32DVE",
+      "on": "N3V800NSH5"
+     }
+    ]
+   },
+   {
+    "id": "577QZEY1T6",
+    "text": "Routers prefer the more exact route, so the customers' traffic goes to the attacker instead of the bank.",
+    "marks": [
+     {
+      "id": "ZTQJNVVCKN",
+      "on": "XVSCKDSXTJ"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "9284Y5TD6B",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Attacker's network",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "AQJD5X5YMN",
+    "icon": "router",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Internet routers",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JNY61JPZGZ",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "EFNSBGSRA8",
+    "icon": "building",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Northwind Bank",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "5A7G40NQ2E",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CA",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "0YPRGMMT7F",
+    "icon": "user",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Customers",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "RHWBF9361N",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "1Q0N838359"
+   },
+   {
+    "id": "12W67F72VX",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "J4FVK857B3",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "3CV1WPMHPV"
+   },
+   {
+    "id": "2M18WEWSY3",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "N3V800NSH5"
+   },
+   {
+    "id": "YCHHC93EHC",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7XDQM16WHJ",
+      "icon": "monitored",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "XVSCKDSXTJ"
+   }
+  ],
+  "edges": [
+   {
+    "id": "1Q0N838359",
+    "from": "EFNSBGSRA8",
+    "to": "AQJD5X5YMN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "3CV1WPMHPV",
+    "from": "9284Y5TD6B",
+    "to": "AQJD5X5YMN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "N3V800NSH5",
+    "from": "0YPRGMMT7F",
+    "to": "AQJD5X5YMN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "XVSCKDSXTJ",
+    "from": "AQJD5X5YMN",
+    "to": "9284Y5TD6B",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

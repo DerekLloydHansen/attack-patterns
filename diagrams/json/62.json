@@ -1,0 +1,232 @@
+{
+ "format": "vapor-file",
+ "seal": "1377a98368f20b98",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "C481-B7VB",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.393Z",
+  "modified": "2026-12-30T17:02:22.393Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "62. DLL Side-Loading",
+  "author": "",
+  "objective": "Run malicious code inside a program that security tools trust.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "CAPEC-641: DLL Side-Loading",
+  "description": "An attacker can already use a computer as an ordinary user and wants to run malicious code without being noticed. An unknown program would attract attention, so the attacker borrows a trusted one. PhotoViewer is a real program with a valid signature from its maker. When it starts, it loads a file called helper.dll, and Windows looks for that file in the program's own folder first. The attacker copies PhotoViewer to a temp folder and puts their own file with that name beside it. The trusted program loads it, and the attacker's code now runs under a trusted name, which breaches integrity. A check that looks only at the program finds nothing wrong. Security tools should also check which files a program loads, and from where.",
+  "steps": [
+   {
+    "id": "RFQYE89KTK",
+    "text": "The attacker copies a genuine, signed program into a temp folder and puts a fake helper.dll beside it.",
+    "marks": [
+     {
+      "id": "YKG2YRP4MS",
+      "on": "NNFS4KHA2Q"
+     }
+    ]
+   },
+   {
+    "id": "9SHS7FS896",
+    "text": "The attacker starts the program, which looks for helper.dll in its own folder first.",
+    "marks": [
+     {
+      "id": "R07HJESS9T",
+      "on": "CZR7FP6E8J"
+     }
+    ]
+   },
+   {
+    "id": "B2WQ0D20HC",
+    "text": "The program loads the fake file and runs the attacker's code.",
+    "marks": [
+     {
+      "id": "YCGH0B0ABZ",
+      "on": "R31HQZXW7D"
+     }
+    ]
+   },
+   {
+    "id": "8E5MFXAC07",
+    "text": "The security check looks only at the program, sees a valid signature and allows it.",
+    "marks": [
+     {
+      "id": "32AAJWX9VN",
+      "on": "3ZD7T512V4"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "DZQZAE118T",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "GXT33HDPGY",
+    "icon": "directory",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Temp folder",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "CZR7FP6E8J",
+    "icon": "software",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "PhotoViewer.exe (signed)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "K83XC1VCGM",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "N721F0ZPXY",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "2KZ4XYQGBN",
+    "icon": "protector",
+    "x": 822,
+    "y": 340,
+    "size": 64,
+    "label": "Security check",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "9XN67YMHNE",
+      "icon": "cloaked",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "5JJBBDA6SD",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "NNFS4KHA2Q"
+   },
+   {
+    "id": "5YCJCM12K0",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "DLL",
+    "color": "",
+    "ann": [
+     {
+      "id": "FFMPCMCCD5",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "NNFS4KHA2Q"
+   },
+   {
+    "id": "TEGQ4DFQZ4",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "DLL",
+    "color": "",
+    "ann": [
+     {
+      "id": "EYN71EJNYN",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "R31HQZXW7D"
+   },
+   {
+    "id": "RATR47N5KM",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "3ZD7T512V4"
+   }
+  ],
+  "edges": [
+   {
+    "id": "NNFS4KHA2Q",
+    "from": "DZQZAE118T",
+    "to": "GXT33HDPGY",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "R31HQZXW7D",
+    "from": "GXT33HDPGY",
+    "to": "CZR7FP6E8J",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "3ZD7T512V4",
+    "from": "2KZ4XYQGBN",
+    "to": "CZR7FP6E8J",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

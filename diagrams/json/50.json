@@ -1,0 +1,227 @@
+{
+ "format": "vapor-file",
+ "seal": "006456d255b1186b",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "3GBM-MDGQ",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:32.068Z",
+  "modified": "2026-12-30T17:02:32.068Z",
+  "edits": 0,
+  "browsers": [
+   "686Y"
+  ],
+  "title": "50. Session Fixation",
+  "author": "",
+  "objective": "Get into Caleb's bank account with a session chosen in advance.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-61: Session Fixation",
+  "description": "Quinn wants to get into Caleb's bank account without stealing anything from Caleb. The bank gives every visitor a session token, even before they log in, and accepts a token that arrives in a link. Quinn collects a fresh token and sends Caleb a link that contains it. The link leads to the real bank, so Caleb sees nothing strange and logs in. The bank should now issue a new token, but it keeps the old one and simply marks it as logged in. Quinn sends a request with the same token and sees Caleb's accounts, which breaches confidentiality, and can make transfers, which breaches integrity. Creating a new, random token at every login makes the planted one useless.",
+  "steps": [
+   {
+    "id": "DYCWJ0FTQY",
+    "text": "Quinn, the attacker, visits the bank's site without logging in and receives a session token, K9F3X7.",
+    "marks": [
+     {
+      "id": "WRA364WF2H",
+      "on": "BTFRKA50MC"
+     }
+    ]
+   },
+   {
+    "id": "GBPKRT4N65",
+    "text": "Quinn sends Caleb a link to the real bank with that token built in.",
+    "marks": [
+     {
+      "id": "DZ7CRF5P2N",
+      "on": "5AC2GSJVY0"
+     }
+    ]
+   },
+   {
+    "id": "X1NPEF4KJV",
+    "text": "Caleb follows the link and logs in, and the bank ties Caleb's login to the same token.",
+    "marks": [
+     {
+      "id": "9RCCBQZPDP",
+      "on": "8YVZD4325S"
+     }
+    ]
+   },
+   {
+    "id": "TQX0Q8HC4P",
+    "text": "Quinn, who has had the token all along, uses it and is inside Caleb's account.",
+    "marks": [
+     {
+      "id": "ZA86WETBBB",
+      "on": "P7NYD6YJ0H"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "JG7T59KDHZ",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Quinn",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "FYWYCWC60J",
+    "icon": "webpage",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Bank",
+    "color": "",
+    "ann": [
+     {
+      "id": "TWWDW07T3E",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "E5AAE5XMVF",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "YH0E3KEDWM",
+    "icon": "user",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Caleb",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "2H05KM7KJS",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Quinn's token",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "BTFRKA50MC"
+   },
+   {
+    "id": "8EJWGT8Q1P",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Link with Quinn's token",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "0CD16K7WNT",
+      "icon": "token",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "5AC2GSJVY0"
+   },
+   {
+    "id": "PP82HTP50R",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "8YVZD4325S"
+   },
+   {
+    "id": "ECJ27BWN52",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Quinn's token",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "8YVZD4325S"
+   },
+   {
+    "id": "B2PHJYQ0V4",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Quinn's token",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "P7NYD6YJ0H"
+   }
+  ],
+  "edges": [
+   {
+    "id": "BTFRKA50MC",
+    "from": "FYWYCWC60J",
+    "to": "JG7T59KDHZ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "5AC2GSJVY0",
+    "from": "JG7T59KDHZ",
+    "to": "YH0E3KEDWM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "8YVZD4325S",
+    "from": "YH0E3KEDWM",
+    "to": "FYWYCWC60J",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "P7NYD6YJ0H",
+    "from": "JG7T59KDHZ",
+    "to": "FYWYCWC60J",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,281 @@
+{
+ "format": "vapor-file",
+ "seal": "617863ef5e8b3c87",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "9CJC-584E",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.127Z",
+  "modified": "2026-12-30T17:02:22.127Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "32. Alternate Encoding",
+  "author": "",
+  "objective": "Slip a script past a website's comment filter.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-267: Leverage Alternate Encoding",
+  "description": "An attacker wants to run a script in the browsers of people who read a blog, so that it can steal their login cookies. The blog has a filter that rejects any comment containing a script tag. The attacker writes the same tag in URL-encoded form, where < becomes %3C and > becomes %3E. The filter compares the text with its list, finds no match and lets it pass. The blog then decodes the comment once more before it builds the page, so the script tag reappears after the check. Each visitor's browser runs it and sends the login cookie to the attacker, which breaches confidentiality. The site should decode text completely first, then check it, and never decode it again.",
+  "steps": [
+   {
+    "id": "CJ09ZYK1NN",
+    "text": "The attacker posts a comment with a script tag, and the filter blocks it.",
+    "marks": [
+     {
+      "id": "QGJD3WPZJF",
+      "on": "XGNDWNZ123"
+     }
+    ]
+   },
+   {
+    "id": "WBNE7Z9B0C",
+    "text": "The attacker writes the same script with coded characters, such as %3C instead of <.",
+    "marks": [
+     {
+      "id": "57ETZCKT18",
+      "on": "AEJA3V1KBF"
+     }
+    ]
+   },
+   {
+    "id": "0QGF0RHPFP",
+    "text": "The filter looks only for the plain text, so it lets the coded comment through to the blog.",
+    "marks": [
+     {
+      "id": "1KZYKVRVFH",
+      "on": "846QAQDQ35"
+     }
+    ]
+   },
+   {
+    "id": "3A906TDP4G",
+    "text": "The blog decodes the comment after the check, and the real script goes to every visitor.",
+    "marks": [
+     {
+      "id": "AC8NESK9XE",
+      "on": "82Z7TEZ27K"
+     }
+    ]
+   },
+   {
+    "id": "HKY0DBJP0Y",
+    "text": "The script runs in a visitor's browser and sends their login cookie to the attacker.",
+    "marks": [
+     {
+      "id": "EN3QJV3XSB",
+      "on": "VA1S9TV8N0"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "WYHE1YW04R",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "YH7JP87FFM",
+    "icon": "firewall",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Comment filter",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "26GJTBHKVC",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "1NR454SXMH",
+    "icon": "webpage",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Blog",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "VHFD9XG8VF",
+    "icon": "computer",
+    "x": 471,
+    "y": 340,
+    "size": 64,
+    "label": "Visitor's browser",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "08E8YFRDPF",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "64S72XMRR7",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "884T880WPF",
+      "icon": "stop",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "XGNDWNZ123"
+   },
+   {
+    "id": "JPJ3W7C593",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "%3C",
+    "color": "",
+    "ann": [
+     {
+      "id": "2PDYBBCMPT",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "AEJA3V1KBF"
+   },
+   {
+    "id": "EKDXWQAJQQ",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "%3C",
+    "color": "",
+    "ann": [
+     {
+      "id": "STW529V5DG",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "846QAQDQ35"
+   },
+   {
+    "id": "345MDKQ7RF",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JS",
+    "color": "",
+    "ann": [
+     {
+      "id": "Z3TRBD0Z03",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "82Z7TEZ27K"
+   },
+   {
+    "id": "NTBBWTXVPB",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "VA1S9TV8N0"
+   }
+  ],
+  "edges": [
+   {
+    "id": "XGNDWNZ123",
+    "from": "WYHE1YW04R",
+    "to": "YH7JP87FFM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "AEJA3V1KBF",
+    "from": "WYHE1YW04R",
+    "to": "YH7JP87FFM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "846QAQDQ35",
+    "from": "YH7JP87FFM",
+    "to": "1NR454SXMH",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "82Z7TEZ27K",
+    "from": "1NR454SXMH",
+    "to": "VHFD9XG8VF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "VA1S9TV8N0",
+    "from": "VHFD9XG8VF",
+    "to": "WYHE1YW04R",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

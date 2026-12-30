@@ -1,0 +1,272 @@
+{
+ "format": "vapor-file",
+ "seal": "b156aa07ea8e405d",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "XYNK-ARV8",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.335Z",
+  "modified": "2026-12-30T17:02:22.335Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "54. Malicious Software Update",
+  "author": "",
+  "objective": "Get into many organizations through a trusted software update.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-186: Malicious Software Update",
+  "description": "Attackers want access to many well-protected organizations at once. All of them trust the same network-monitoring program, so the attackers go after the company that makes it. They break into the server that turns source code into finished updates and add a backdoor just before the update is signed. The signature is real, so customers who check it still install the backdoor themselves. It later contacts the attackers, who read data and change systems at the victims they care about. That breaches confidentiality and integrity. This happened with SolarWinds Orion in 2020. Rebuilding the same source on an independent system would reveal the change.",
+  "steps": [
+   {
+    "id": "AEBE8D7NW9",
+    "text": "The attackers break into the vendor's build server and slip a backdoor into the software as it is built.",
+    "marks": [
+     {
+      "id": "W4FPSR87TH",
+      "on": "WZSESVF29Y"
+     }
+    ]
+   },
+   {
+    "id": "XN84DAQN80",
+    "text": "The vendor signs the finished update, so it carries a genuine signature.",
+    "marks": [
+     {
+      "id": "GW88359116",
+      "on": "ZT9FJ4W43H"
+     }
+    ]
+   },
+   {
+    "id": "XYF0W6EKM5",
+    "text": "Customers check the signature, find it valid and install the update.",
+    "marks": [
+     {
+      "id": "GAH3W7YSPH",
+      "on": "HWTEA25WNQ"
+     }
+    ]
+   },
+   {
+    "id": "0QD6E3N1P0",
+    "text": "The backdoor waits for up to two weeks, then quietly contacts the attackers.",
+    "marks": [
+     {
+      "id": "14P5V1H1HD",
+      "on": "W6YEPG3ZMW"
+     }
+    ]
+   },
+   {
+    "id": "TQ74H2NRFV",
+    "text": "The attackers choose the most valuable victims and go further into their networks.",
+    "marks": [
+     {
+      "id": "GC7H8AG036",
+      "on": "5G9YK6RKKB"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "12RB8E3YCS",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "ZT9FJ4W43H",
+    "icon": "server",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Vendor's build server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WJ9Z3388TY",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "W5759N1YZ3",
+    "icon": "server",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Customer networks",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "N34DQ56AY8",
+      "icon": "trojan",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "0QNK4FR158",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "JRPFH1TECV",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Code",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RR2GS4SBV0",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "WZSESVF29Y"
+   },
+   {
+    "id": "0J4AK9V2NY",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "4SRT8EV12M",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "HWTEA25WNQ"
+   },
+   {
+    "id": "4JHPBKZ2G6",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TJRER5SDCJ",
+      "icon": "cloaked",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "NNZ28XDS3V",
+      "icon": "wait",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "W6YEPG3ZMW"
+   },
+   {
+    "id": "T0WF3DW1EY",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "X5NBV5Y2AB",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "5G9YK6RKKB"
+   }
+  ],
+  "edges": [
+   {
+    "id": "WZSESVF29Y",
+    "from": "12RB8E3YCS",
+    "to": "ZT9FJ4W43H",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "HWTEA25WNQ",
+    "from": "ZT9FJ4W43H",
+    "to": "W5759N1YZ3",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "W6YEPG3ZMW",
+    "from": "W5759N1YZ3",
+    "to": "12RB8E3YCS",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 120
+    }
+   },
+   {
+    "id": "5G9YK6RKKB",
+    "from": "12RB8E3YCS",
+    "to": "W5759N1YZ3",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": -140
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

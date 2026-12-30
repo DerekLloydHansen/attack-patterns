@@ -1,0 +1,294 @@
+{
+ "format": "vapor-file",
+ "seal": "28dc95bad55dfe91",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "YTWZ-T8JG",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.145Z",
+  "modified": "2026-12-30T17:02:22.145Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "35. Remote Services — Stolen Credentials",
+  "author": "",
+  "objective": "Steal card numbers from a large retailer through a small supplier.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-555: Remote Services with Stolen Credentials",
+  "description": "An attacker wants card numbers from MegaMart, which guards its own systems well. Its heating contractor, CoolAir, is easier to attack and has a login to the vendor portal. The attacker steals that login. The portal's network also leads to the checkout registers, where the attacker installs malware that copies card numbers. That breaches confidentiality. The 2013 Target breach followed a similar path. A second factor on outside logins and a separate vendor network would help.",
+  "steps": [
+   {
+    "id": "85WPERHH42",
+    "text": "The attacker emails a fake invoice to CoolAir, a small company that services MegaMart's heating.",
+    "marks": [
+     {
+      "id": "CGF7FP10W1",
+      "on": "A3PRRFZ96M"
+     }
+    ]
+   },
+   {
+    "id": "F1AXMR6ABM",
+    "text": "An employee opens it, and the malware inside sends their MegaMart portal login to the attacker.",
+    "marks": [
+     {
+      "id": "Q2G11MPPHC",
+      "on": "9S0AE2NFKN"
+     }
+    ]
+   },
+   {
+    "id": "K23ZVT47YD",
+    "text": "The attacker logs in to MegaMart's vendor portal as CoolAir.",
+    "marks": [
+     {
+      "id": "N3BHPGTZYK",
+      "on": "FEV764YQNJ"
+     }
+    ]
+   },
+   {
+    "id": "33A9WNW3G9",
+    "text": "The portal's network also reaches the store systems, so the attacker puts malware on the checkout registers.",
+    "marks": [
+     {
+      "id": "55YZ406RHP",
+      "on": "X9ZB01FV8C"
+     }
+    ]
+   },
+   {
+    "id": "BGHQ70AWBY",
+    "text": "The registers send customers' card numbers to the attacker.",
+    "marks": [
+     {
+      "id": "Q5YG24DE5W",
+      "on": "9RE11RP3ZP"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "JRZJ6SMSP9",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "Q0M0SD68VW",
+    "icon": "user",
+    "x": 120,
+    "y": 307,
+    "size": 64,
+    "label": "CoolAir employee",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8B0SPF7A39",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "RG7M8QSXH1",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Vendor portal",
+    "text": "Vendors",
+    "color": "",
+    "ann": [
+     {
+      "id": "0GHN3Y8MQH",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "MNQCCF2SGB",
+    "icon": "computer",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "Checkout registers",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "3586DZAWMM",
+      "icon": "virus",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "XDSHNSRSEB",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "4ETRA3B3JX",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "VFVBHF7M6R",
+      "icon": "virus",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "A3PRRFZ96M"
+   },
+   {
+    "id": "WK8HH6S0CE",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "9S0AE2NFKN"
+   },
+   {
+    "id": "YFM79T8Z24",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "C1Y8VNKG15",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "FEV764YQNJ"
+   },
+   {
+    "id": "S27QB8E6CP",
+    "icon": "virus",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "X9ZB01FV8C"
+   },
+   {
+    "id": "MTA3S91PGM",
+    "icon": "financial-information",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "9RE11RP3ZP"
+   }
+  ],
+  "edges": [
+   {
+    "id": "A3PRRFZ96M",
+    "from": "JRZJ6SMSP9",
+    "to": "Q0M0SD68VW",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9S0AE2NFKN",
+    "from": "Q0M0SD68VW",
+    "to": "JRZJ6SMSP9",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "FEV764YQNJ",
+    "from": "JRZJ6SMSP9",
+    "to": "RG7M8QSXH1",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "X9ZB01FV8C",
+    "from": "RG7M8QSXH1",
+    "to": "MNQCCF2SGB",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9RE11RP3ZP",
+    "from": "MNQCCF2SGB",
+    "to": "JRZJ6SMSP9",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": -140
+    }
+   }
+  ],
+  "containers": [
+   {
+    "id": "CXEXE9Q30R",
+    "x": 402,
+    "y": 25,
+    "w": 489,
+    "h": 170,
+    "label": "MegaMart's network",
+    "dash": false
+   }
+  ],
+  "texts": [],
+  "icons": {}
+ }
+}

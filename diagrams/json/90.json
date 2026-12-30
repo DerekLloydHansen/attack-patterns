@@ -1,0 +1,265 @@
+{
+ "format": "vapor-file",
+ "seal": "8b3aa137a3ccd6be",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "TKR6-WD49",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.633Z",
+  "modified": "2026-12-30T17:02:22.633Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "90. VM Escape",
+  "author": "",
+  "objective": "Read another customer's data on a shared cloud server.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-480: Escaping Virtualization",
+  "description": "An attacker wants data from a company that keeps its systems in the cloud. Cloud providers run many customers' virtual machines on one physical server, and a program called the hypervisor keeps them apart. The attacker rents a virtual machine next to other customers. The hypervisor also imitates hardware, such as a network card. The attacker sends it malformed data and triggers a bug. The attacker's code now runs outside every virtual machine and reads the victim's memory without ever logging in. That breaches confidentiality. Providers must fix such bugs quickly.",
+  "steps": [
+   {
+    "id": "NC2S3PVER9",
+    "text": "The attacker rents an ordinary virtual machine from a cloud provider.",
+    "marks": [
+     {
+      "id": "81PFBZ05WT",
+      "on": "JW651FRY2J"
+     }
+    ]
+   },
+   {
+    "id": "8E6PBHMDB1",
+    "text": "From inside it, the attacker sends broken data to the virtual network card, which the hypervisor runs.",
+    "marks": [
+     {
+      "id": "X330SF35CX",
+      "on": "ST0N46YB6W"
+     }
+    ]
+   },
+   {
+    "id": "MDBNY4AHCC",
+    "text": "The data triggers a bug, and the attacker's code now runs outside the virtual machine, on the server itself.",
+    "marks": [
+     {
+      "id": "2K38MXYE89",
+      "on": "5DZ42K3AK3"
+     }
+    ]
+   },
+   {
+    "id": "HVTP0B8AZ5",
+    "text": "From there, the attacker can look into the memory of the victim's virtual machine.",
+    "marks": [
+     {
+      "id": "WWNAP4HYMS",
+      "on": "ZTR1Z9X9AZ"
+     }
+    ]
+   },
+   {
+    "id": "RSSTXM580N",
+    "text": "The attacker copies passwords and customer data.",
+    "marks": [
+     {
+      "id": "ST5D8BMEJR",
+      "on": "60XWJHBWKD"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "ZYM3SME3PZ",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "75EKHEEMYJ",
+    "icon": "computer",
+    "x": 458,
+    "y": 120,
+    "size": 64,
+    "label": "Attacker's virtual machine",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "5DZ42K3AK3",
+    "icon": "software",
+    "x": 796,
+    "y": 120,
+    "size": 64,
+    "label": "Hypervisor",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "GDJF48G39S",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "5DTNXHJK8P",
+      "icon": "buggy",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "4290ZFG1EM",
+    "icon": "computer",
+    "x": 796,
+    "y": 307,
+    "size": 64,
+    "label": "Victim's virtual machine",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MMX1GE8KMN",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "88R6YQZEM7",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "JW651FRY2J"
+   },
+   {
+    "id": "WB0C2SXHX3",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Data",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "28XX3CDEEG",
+      "icon": "corrupted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ST0N46YB6W"
+   },
+   {
+    "id": "NQ5J4ZZPFG",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "ZTR1Z9X9AZ"
+   },
+   {
+    "id": "2JB4XCTE6A",
+    "icon": "pii",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "60XWJHBWKD"
+   },
+   {
+    "id": "Q7WJX96YGK",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "60XWJHBWKD"
+   }
+  ],
+  "edges": [
+   {
+    "id": "JW651FRY2J",
+    "from": "ZYM3SME3PZ",
+    "to": "75EKHEEMYJ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "ST0N46YB6W",
+    "from": "75EKHEEMYJ",
+    "to": "5DZ42K3AK3",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "ZTR1Z9X9AZ",
+    "from": "5DZ42K3AK3",
+    "to": "4290ZFG1EM",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "60XWJHBWKD",
+    "from": "4290ZFG1EM",
+    "to": "ZYM3SME3PZ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [
+   {
+    "id": "0BCEK6V41G",
+    "x": 354,
+    "y": 6,
+    "w": 539,
+    "h": 376,
+    "label": "One physical server in the cloud",
+    "dash": false
+   }
+  ],
+  "texts": [],
+  "icons": {}
+ }
+}

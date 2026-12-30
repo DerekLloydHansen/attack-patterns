@@ -1,0 +1,288 @@
+{
+ "format": "vapor-file",
+ "seal": "141c86992cbceb82",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "X69M-4TNN",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.722Z",
+  "modified": "2026-12-30T17:02:22.722Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "101. Rogue Cell Tower (IMSI Catcher)",
+  "author": "",
+  "objective": "Read the login codes that a bank sends by text message.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-617: Cellular Rogue Base Station",
+  "description": "An attacker already has Freya's bank password and needs the code that the bank sends to her phone. Phones connect to the tower with the strongest signal. The attacker brings a small transmitter that pretends to be a tower and is louder than the real ones, so Freya's phone switches to it. The fake tower claims that only the old 2G network is available, where a phone never checks whether a tower is genuine. It turns encryption off and passes messages along, so Freya notices nothing. When the bank's code arrives, the attacker reads it, which breaches confidentiality. Turning off 2G on the phone, and using an app or a security key for login codes, prevents this.",
+  "steps": [
+   {
+    "id": "B0336XFRCH",
+    "text": "The attacker parks near Freya and switches on a fake cell tower with a very strong signal.",
+    "marks": [
+     {
+      "id": "S34A2R64VF",
+      "on": "AFPGG4KCAM"
+     }
+    ]
+   },
+   {
+    "id": "M226AR57N1",
+    "text": "Freya's phone connects to the strongest tower and gives it the permanent ID of its SIM card.",
+    "marks": [
+     {
+      "id": "QJ1BT756D9",
+      "on": "8CT241JXSA"
+     }
+    ]
+   },
+   {
+    "id": "PZ4F6W1B2N",
+    "text": "The fake tower says that 4G is not available, so the phone falls back to 2G, where encryption can be switched off.",
+    "marks": [
+     {
+      "id": "Y7Y357A8MF",
+      "on": "C6YVR83BJQ"
+     }
+    ]
+   },
+   {
+    "id": "C5XFC3ZQ94",
+    "text": "Freya's bank sends her a login code by text message, and the fake tower receives it from the real network.",
+    "marks": [
+     {
+      "id": "DV8FQYNF9V",
+      "on": "RNMVG28TN5"
+     }
+    ]
+   },
+   {
+    "id": "YPVWN0BD74",
+    "text": "The attacker reads the code before the message is passed on to Freya.",
+    "marks": [
+     {
+      "id": "37NK1025FK",
+      "on": "V9988X21KM"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "T8W7DNSREG",
+    "icon": "smartphone",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Freya's phone",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "Y1HRMDNAW3",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "8TWGDC9C4F",
+    "icon": "radio-tower",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Fake cell tower",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "R6Y3509W5S",
+      "icon": "disguised",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "Y2ABM8351V",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "HF01TT23KG",
+    "icon": "radio-tower",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Real cell tower",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "ZRP9FKCFY0",
+    "icon": "attacker",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "J8CNSZ4DQE",
+    "icon": "online",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "C4MB7Y3MZT",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "AFPGG4KCAM"
+   },
+   {
+    "id": "A8ZJT1S1Z4",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "SIM ID",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "8CT241JXSA"
+   },
+   {
+    "id": "YR0N444JR3",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "2G",
+    "color": "",
+    "ann": [
+     {
+      "id": "TQAM9117ZG",
+      "icon": "unencrypted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "C6YVR83BJQ"
+   },
+   {
+    "id": "CYAHPX22SX",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RQXN63RWGJ",
+      "icon": "token",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "RNMVG28TN5"
+   },
+   {
+    "id": "EBVBCC9S7B",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "2YDDDTSHGZ",
+      "icon": "token",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "V9988X21KM"
+   }
+  ],
+  "edges": [
+   {
+    "id": "AFPGG4KCAM",
+    "from": "ZRP9FKCFY0",
+    "to": "8TWGDC9C4F",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "8CT241JXSA",
+    "from": "8TWGDC9C4F",
+    "to": "T8W7DNSREG",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "C6YVR83BJQ",
+    "from": "8TWGDC9C4F",
+    "to": "T8W7DNSREG",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "RNMVG28TN5",
+    "from": "HF01TT23KG",
+    "to": "8TWGDC9C4F",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "V9988X21KM",
+    "from": "8TWGDC9C4F",
+    "to": "ZRP9FKCFY0",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "format": "vapor-file",
+ "seal": "fb3759bd819218fa",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "9D2G-Y29M",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.021Z",
+  "modified": "2026-12-30T17:02:22.021Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "15. Information Elicitation",
+  "author": "",
+  "objective": "Learn how a company's network is protected through small talk.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-410: Information Elicitation",
+  "description": "An attacker wants to plan a break-in at Acme without setting off any alarms, so they start with a conversation. At a tech meetup, a friendly stranger tells Ingrid how impressive her job sounds. The stranger then claims that companies like hers have surely replaced their old routers. People like to correct mistakes, and Ingrid explains that Acme still uses them, that the maker no longer fixes them and that there is no budget until next year. She never feels questioned. The stranger leaves with the equipment, its weakness and the size of the team, which breaches confidentiality. Ingrid could protect Acme by keeping system details vague and noticing unusual interest in them.",
+  "steps": [
+   {
+    "id": "H76T6P2DVK",
+    "text": "At a meetup, the stranger flatters Ingrid, who runs Acme's network, and makes a wrong remark for her to correct.",
+    "marks": [
+     {
+      "id": "PK00VRFWM8",
+      "on": "C2F0D13H5P"
+     }
+    ]
+   },
+   {
+    "id": "MSYYMMR8B1",
+    "text": "Ingrid corrects it and reveals the router model, that it gets no more security updates, and that only two people run the network.",
+    "marks": [
+     {
+      "id": "XH7SCHNWY7",
+      "on": "SNXW0CW0JR"
+     }
+    ]
+   },
+   {
+    "id": "KVF0C0CRWM",
+    "text": "The stranger now knows which public list of flaws to look up and that they will stay open for months.",
+    "marks": [
+     {
+      "id": "G33DF1Z6NT",
+      "on": "VQGDCDEX51"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "P1ZEG5AY8F",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Friendly stranger",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "8FE5WHAN5D",
+    "icon": "user",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Ingrid",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7TP7NQX2QW",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "4JV7AEP741",
+    "icon": "router",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Acme's old routers",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "V2ZG6ZPPMP",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "ZND2WDTD4A",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "AW3DY3362N",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "C2F0D13H5P"
+   },
+   {
+    "id": "85K57E7ZYM",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Notes",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "6WE4XNFHAB",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ],
+    "on": "SNXW0CW0JR"
+   },
+   {
+    "id": "7ZK8X9C77Z",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "VQGDCDEX51"
+   }
+  ],
+  "edges": [
+   {
+    "id": "C2F0D13H5P",
+    "from": "P1ZEG5AY8F",
+    "to": "8FE5WHAN5D",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "SNXW0CW0JR",
+    "from": "8FE5WHAN5D",
+    "to": "P1ZEG5AY8F",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "VQGDCDEX51",
+    "from": "P1ZEG5AY8F",
+    "to": "4JV7AEP741",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 170
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

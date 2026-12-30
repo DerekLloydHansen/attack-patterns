@@ -1,0 +1,205 @@
+{
+ "format": "vapor-file",
+ "seal": "609b900996445cf5",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "M3TN-7D8T",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.356Z",
+  "modified": "2026-12-30T17:02:22.356Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "56. Vulnerability Scanning",
+  "author": "",
+  "objective": "Find a web server with a known flaw that can be exploited.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-310: Scanning for Vulnerable Software",
+  "description": "An attacker is looking for servers that are easy to break into. A scanner contacts one server after another and reads the short label that each sends back. This one says that it runs Apache 2.4.49. The scanner looks that version up in a public list of flaws and reports four matches. One of them lets a web address climb out of the website's folder, and other people have already published code that uses it. The attacker tries it and can read files that were never meant to be public, which breaches confidentiality. No secret knowledge was needed. The defender can run the same scan, update to the current release and scan again to confirm that the flaws are gone.",
+  "steps": [
+   {
+    "id": "Q6T5VEKCGV",
+    "text": "The attacker's scanner contacts the server and reads its label: Apache version 2.4.49.",
+    "marks": [
+     {
+      "id": "DS5YWS0C83",
+      "on": "5362HRY4ZB"
+     }
+    ]
+   },
+   {
+    "id": "9046Y7AJSQ",
+    "text": "The scanner compares this version with a public list and finds four known flaws.",
+    "marks": [
+     {
+      "id": "EDHAPSEJDC",
+      "on": "WHZPRMAMTY"
+     }
+    ]
+   },
+   {
+    "id": "YK5B1YW0NT",
+    "text": "The attacker picks CVE-2021-41773, because working attack code for it is already public.",
+    "marks": [
+     {
+      "id": "05ESVJ7PGJ",
+      "on": "WJMJYSPCFN"
+     }
+    ]
+   },
+   {
+    "id": "4GEZB6VF39",
+    "text": "The attacker uses that flaw to read files outside the website's folder.",
+    "marks": [
+     {
+      "id": "XHNBCJMY31",
+      "on": "50D6FYKK07"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "WJMJYSPCFN",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "6CK271705V",
+    "icon": "database",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Public list of flaws (CVEs)",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "JX2K4WT636",
+    "icon": "server",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Web server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "CYB6VNZ20P",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "C1KP3WDQ5F",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "ZJQJY5XJGG",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "5362HRY4ZB"
+   },
+   {
+    "id": "KABYR0T24K",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Apache 2.4.49",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "5362HRY4ZB"
+   },
+   {
+    "id": "ZV6J5FR59D",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "WHZPRMAMTY"
+   },
+   {
+    "id": "PTQ1M77PKQ",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "CVE-2021-41773",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "M6X9CP241G",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "50D6FYKK07"
+   }
+  ],
+  "edges": [
+   {
+    "id": "5362HRY4ZB",
+    "from": "WJMJYSPCFN",
+    "to": "JX2K4WT636",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "WHZPRMAMTY",
+    "from": "WJMJYSPCFN",
+    "to": "6CK271705V",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "50D6FYKK07",
+    "from": "WJMJYSPCFN",
+    "to": "JX2K4WT636",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "format": "vapor-file",
+ "seal": "37976371c09fa20b",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "G57M-R2DT",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.538Z",
+  "modified": "2026-12-30T17:02:22.538Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "77. Server-Side Request Forgery",
+  "author": "",
+  "objective": "Get the cloud keys of a company's server and copy customer data.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-664: Server Side Request Forgery",
+  "description": "An attacker wants data from a company's cloud. The company's app fetches any link that a visitor enters and shows a preview. The app runs inside the cloud, so it can reach places that outsiders cannot. One is a service that hands out temporary access keys. The attacker enters its address as the link, and the app shows the reply. The keys open the customer records, which breaches confidentiality. This happened to Capital One in 2019. The app should refuse internal addresses.",
+  "steps": [
+   {
+    "id": "XJY20T5QD7",
+    "text": "The attacker pastes a link into the preview app. It is the internal address where the company's servers pick up their cloud access keys.",
+    "marks": [
+     {
+      "id": "F05SBVNG0P",
+      "on": "N51WCHX7HJ"
+     }
+    ]
+   },
+   {
+    "id": "2ZET265SZ2",
+    "text": "The app opens that address, as it does for any link. It needs no key, because the service answers any request from inside the cloud.",
+    "marks": [
+     {
+      "id": "V2AAH8WMA1",
+      "on": "0RQ20B5J90"
+     }
+    ]
+   },
+   {
+    "id": "T52DBKXVYH",
+    "text": "The settings service sends back only the app's temporary access keys, as plain text.",
+    "marks": [
+     {
+      "id": "VBZ4CM2Q12",
+      "on": "BPBTWGZ0A2"
+     }
+    ]
+   },
+   {
+    "id": "49SN4VXVTK",
+    "text": "The app treats this text as the page to preview and shows the keys to the attacker.",
+    "marks": [
+     {
+      "id": "N7C1JV3T1B",
+      "on": "MW1ZXFWTQ4"
+     }
+    ]
+   },
+   {
+    "id": "7YSS3D968S",
+    "text": "From their own computer, the attacker logs in to the cloud with the keys and downloads the customer data.",
+    "marks": [
+     {
+      "id": "Q0BCC0RAE6",
+      "on": "625CDE65DX"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "QQP8JD1J96",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "CZCMPV175A",
+    "icon": "webpage",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Link preview app",
+    "text": "Preview",
+    "color": "",
+    "ann": [
+     {
+      "id": "0A6J545DAC",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "R741K9AD9C",
+    "icon": "server",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Cloud settings service",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "TT9A6ZN1RJ",
+    "icon": "database",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Customer data",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "C5PAY5BME8",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "QJQJ5748ZK",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "URL",
+    "color": "",
+    "ann": [
+     {
+      "id": "G8BQ9V398B",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "N51WCHX7HJ"
+   },
+   {
+    "id": "R3E54XFN0K",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "0RQ20B5J90"
+   },
+   {
+    "id": "8G5S0PC0G8",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "BPBTWGZ0A2"
+   },
+   {
+    "id": "08PBT7KGYE",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "MW1ZXFWTQ4"
+   },
+   {
+    "id": "79GNVB4RS6",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "625CDE65DX"
+   },
+   {
+    "id": "R73GBMBZ2J",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JHNW10PWVE",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "625CDE65DX"
+   }
+  ],
+  "edges": [
+   {
+    "id": "N51WCHX7HJ",
+    "from": "QQP8JD1J96",
+    "to": "CZCMPV175A",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "0RQ20B5J90",
+    "from": "CZCMPV175A",
+    "to": "R741K9AD9C",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "BPBTWGZ0A2",
+    "from": "R741K9AD9C",
+    "to": "CZCMPV175A",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "MW1ZXFWTQ4",
+    "from": "CZCMPV175A",
+    "to": "QQP8JD1J96",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "625CDE65DX",
+    "from": "QQP8JD1J96",
+    "to": "TT9A6ZN1RJ",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [
+   {
+    "id": "H4DS9NRZ9M",
+    "x": 405,
+    "y": 5,
+    "w": 510,
+    "h": 410,
+    "label": "Company's cloud",
+    "dash": false
+   }
+  ],
+  "texts": [],
+  "icons": {}
+ }
+}

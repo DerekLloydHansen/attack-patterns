@@ -1,0 +1,234 @@
+{
+ "format": "vapor-file",
+ "seal": "3ea7e49f6ac32771",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "SQHE-ZZKE",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.920Z",
+  "modified": "2026-12-30T17:02:21.920Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "6. TCP SYN Flood",
+  "author": "",
+  "objective": "Make an online shop unreachable for its customers.",
+  "cia": [
+   "A"
+  ],
+  "attackType": "CAPEC-482: TCP Flood",
+  "description": "An attacker wants to take an online shop offline. Every visit starts with a three-message TCP handshake, and the server holds a place on a short waiting list until the third message arrives. The attacker sends a stream of first messages with made-up return addresses. The server replies to each one, waits for an answer that will never come, and soon has no places left. When an old entry expires, the flood fills it again at once. Ruth and other real customers cannot connect, which breaches availability. Because the addresses are forged, blocking them does not help. SYN cookies do, because the server no longer has to save a place before the handshake is complete.",
+  "steps": [
+   {
+    "id": "JHCZVBPPRK",
+    "text": "The attacker sends a flood of connection requests (SYN) with forged return addresses.",
+    "marks": [
+     {
+      "id": "N9D5PJ1NSV",
+      "on": "VJJJASA0WB"
+     }
+    ]
+   },
+   {
+    "id": "8ZB14WRGKK",
+    "text": "The server saves a place for each request and sends its replies (SYN-ACK) to addresses that never asked.",
+    "marks": [
+     {
+      "id": "2P3R0KY08Y",
+      "on": "RF8XNCK0ZF"
+     }
+    ]
+   },
+   {
+    "id": "6343G4WFNA",
+    "text": "No final reply ever comes, so the waiting list stays full of half-finished connections.",
+    "marks": [
+     {
+      "id": "XR4CSQMVQR",
+      "on": "QQYJ4SA58F"
+     }
+    ]
+   },
+   {
+    "id": "VDJH80KEFB",
+    "text": "Ruth tries to open the shop, but there is no place left and her request is dropped.",
+    "marks": [
+     {
+      "id": "1X30TF4GXM",
+      "on": "VCX33QS5FC"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "WYXYD0GQ67",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "T2FT938YBP",
+    "icon": "computer",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Forged return addresses",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "28MRN9PXN8",
+      "icon": "offline",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "QQYJ4SA58F",
+    "icon": "server",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "Shop server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "60H2B4PBQC",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "BR19RF4ZBF",
+      "icon": "wait",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "PQ47E1JSEE",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "A",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "11QXBYSW9C",
+    "icon": "user",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Ruth",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "ZZ0VMCEAWK",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "SYN",
+    "color": "",
+    "ann": [
+     {
+      "id": "6H79Z9VGNA",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "HMGZ2D8WGA",
+      "icon": "dos",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "VJJJASA0WB"
+   },
+   {
+    "id": "VNXS2D6VPS",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "ACK",
+    "color": "",
+    "ann": [],
+    "on": "RF8XNCK0ZF"
+   },
+   {
+    "id": "69PQ31VWX8",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "SYN",
+    "color": "",
+    "ann": [
+     {
+      "id": "WG8D97T626",
+      "icon": "stop",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "VCX33QS5FC"
+   }
+  ],
+  "edges": [
+   {
+    "id": "VJJJASA0WB",
+    "from": "WYXYD0GQ67",
+    "to": "QQYJ4SA58F",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "RF8XNCK0ZF",
+    "from": "QQYJ4SA58F",
+    "to": "T2FT938YBP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "VCX33QS5FC",
+    "from": "11QXBYSW9C",
+    "to": "QQYJ4SA58F",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

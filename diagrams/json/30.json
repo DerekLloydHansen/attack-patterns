@@ -1,0 +1,232 @@
+{
+ "format": "vapor-file",
+ "seal": "37eb4bf7c251685a",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "20SA-PYRS",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.122Z",
+  "modified": "2026-12-30T17:02:22.122Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "30. NoSQL Injection",
+  "author": "",
+  "objective": "Log in as the administrator without the password.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-676: NoSQL Injection",
+  "description": "An attacker wants administrator access to Acme's website. The login form sends its data as JSON, and the server drops the values into a MongoDB query that looks for a matching username and password. The attacker changes the request so that the password is not text but a small operator, {\"$ne\": \"\"}, which means \"not equal to empty\". The question for the database is no longer whether the password is correct, only whether the admin has one. The database returns the admin account and the site logs the attacker in. As an administrator, the attacker can read and change everyone's data, which breaches confidentiality and integrity. The server should insist that the password is plain text before it uses it.",
+  "steps": [
+   {
+    "id": "F86AD961QN",
+    "text": "The attacker sends the username \"admin\", and a database operator that means \"not empty\" in place of a password.",
+    "marks": [
+     {
+      "id": "6RT23R57R8",
+      "on": "Y5Q3WR7B5P"
+     }
+    ]
+   },
+   {
+    "id": "6P57JGPMD4",
+    "text": "The site puts the operator straight into its MongoDB query without checking that it is plain text.",
+    "marks": [
+     {
+      "id": "2EYCW9D01N",
+      "on": "78TPKSKDZQ"
+     }
+    ]
+   },
+   {
+    "id": "RHE6GQ9EG0",
+    "text": "The query now asks for an admin whose password is not empty, so the database returns the admin account.",
+    "marks": [
+     {
+      "id": "RYH8PAPZ5K",
+      "on": "HSMK8921Y1"
+     }
+    ]
+   },
+   {
+    "id": "RSQJ49HPHN",
+    "text": "The site logs the attacker in as the administrator.",
+    "marks": [
+     {
+      "id": "86CBR7VDF6",
+      "on": "P7V6RX4XWN"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "J2KZJBKC3T",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "MAFW2DHQZA",
+    "icon": "webpage",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "Login",
+    "color": "",
+    "ann": [
+     {
+      "id": "SM49W9QBYF",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "2CZSAE2G0A",
+    "icon": "database",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "MongoDB accounts",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JVDE6P1TA9",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "APBDFZ52DE",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "JSON",
+    "color": "",
+    "ann": [
+     {
+      "id": "YFTJ8SX4CZ",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y5Q3WR7B5P"
+   },
+   {
+    "id": "Q71JBSBQFE",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "$ne",
+    "color": "",
+    "ann": [
+     {
+      "id": "7CBYZR9HB1",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "78TPKSKDZQ"
+   },
+   {
+    "id": "Z5PGTYKS71",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RFNBN5GGNP",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "HSMK8921Y1"
+   },
+   {
+    "id": "2E95N0MM6X",
+    "icon": "cookie",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "P7V6RX4XWN"
+   }
+  ],
+  "edges": [
+   {
+    "id": "Y5Q3WR7B5P",
+    "from": "J2KZJBKC3T",
+    "to": "MAFW2DHQZA",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "78TPKSKDZQ",
+    "from": "MAFW2DHQZA",
+    "to": "2CZSAE2G0A",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "HSMK8921Y1",
+    "from": "2CZSAE2G0A",
+    "to": "MAFW2DHQZA",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "P7V6RX4XWN",
+    "from": "MAFW2DHQZA",
+    "to": "J2KZJBKC3T",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

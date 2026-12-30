@@ -1,0 +1,227 @@
+{
+ "format": "vapor-file",
+ "seal": "913004f100529edf",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "12GX-N8TS",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.104Z",
+  "modified": "2026-12-30T17:02:22.104Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "24. Shoulder Surfing",
+  "author": "",
+  "objective": "Get into Tessa's phone and the accounts on it.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-508: Shoulder Surfing",
+  "description": "A thief wants more than a stolen phone, because a locked phone is worth little. In a crowded café the thief sits behind Tessa and watches her type her passcode. The screen shows only dots, but the positions of her thumb give the digits away. When Tessa puts the phone on the table and looks away, the thief takes it and unlocks it at once. The same code opens her email, her saved passwords and her banking app, so the thief can read her private data and send her money. That breaches confidentiality and integrity. Tessa could use her fingerprint or face in public, add a privacy screen, or simply shield the phone with her hand.",
+  "steps": [
+   {
+    "id": "TRXB58NYT5",
+    "text": "Tessa does not cover her screen when unlocking her phone in a crowded café.",
+    "marks": [
+     {
+      "id": "QN2T8KVHWC",
+      "on": "A3HGB13A1P"
+     }
+    ]
+   },
+   {
+    "id": "WS1M7CGNV1",
+    "text": "A stranger behind her watches where her thumb taps and remembers the four digits.",
+    "marks": [
+     {
+      "id": "5GV1MV554P",
+      "on": "KT6H7XJ7PE"
+     }
+    ]
+   },
+   {
+    "id": "CWP8YGRQBK",
+    "text": "Later the stranger grabs the phone from the table and unlocks it with the same code.",
+    "marks": [
+     {
+      "id": "MHGGBVFE8M",
+      "on": "Z54WP33DX2"
+     }
+    ]
+   },
+   {
+    "id": "DDAK4KH82D",
+    "text": "The banking app opens on the unlocked phone, and the stranger can see and move Tessa's money.",
+    "marks": [
+     {
+      "id": "NTFF5RA1PM",
+      "on": "CZRKJDYD69"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "GBE198T88S",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "K83FMQH12M",
+    "icon": "user",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Tessa",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "SMR0C0E09B",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "000VYQ0560",
+    "icon": "smartphone",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Tessa's phone",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "299338C9K5",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "QDZ107S8DS",
+    "icon": "webpage",
+    "x": 796,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "Bank",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "SPBX5ZEY4W",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "A3HGB13A1P"
+   },
+   {
+    "id": "WDXGH455KB",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "QR0M29FNAT",
+      "icon": "monitored",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "KT6H7XJ7PE"
+   },
+   {
+    "id": "7BZ0H45RH2",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "Z54WP33DX2"
+   },
+   {
+    "id": "S1AJ2HB5C0",
+    "icon": "financial-information",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "CZRKJDYD69"
+   }
+  ],
+  "edges": [
+   {
+    "id": "A3HGB13A1P",
+    "from": "K83FMQH12M",
+    "to": "000VYQ0560",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "KT6H7XJ7PE",
+    "from": "000VYQ0560",
+    "to": "GBE198T88S",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Z54WP33DX2",
+    "from": "GBE198T88S",
+    "to": "000VYQ0560",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "CZRKJDYD69",
+    "from": "000VYQ0560",
+    "to": "QDZ107S8DS",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

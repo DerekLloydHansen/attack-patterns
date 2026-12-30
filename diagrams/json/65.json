@@ -1,0 +1,206 @@
+{
+ "format": "vapor-file",
+ "seal": "8c163ab28ebb6e6f",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "M4JZ-7GMK",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.414Z",
+  "modified": "2026-12-30T17:02:22.414Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "65. Physical Lock Bypass",
+  "author": "",
+  "objective": "Get into a locked records room without a key.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-391: Bypassing Physical Locks",
+  "description": "An attacker wants paper records that are kept behind a locked door. The door has an ordinary pin lock. A key lifts five small pins to exactly the right heights, and only then can the lock turn. No lock is made perfectly, so when the attacker applies a little turning pressure, one pin sticks before the others. The attacker pushes it up with a thin pick until it catches, then moves to the next. When the last pin is set, the lock opens. The attacker photographs the records and leaves without any damage that would give the visit away, which breaches confidentiality. Better locks have pins that resist picking, and an alarm on the door makes sure that somebody notices if the lock fails.",
+  "steps": [
+   {
+    "id": "TNPKSKE06V",
+    "text": "The attacker turns the lock lightly with a tension tool and pushes its pins up one at a time with a pick.",
+    "marks": [
+     {
+      "id": "WA5E0ZCVBH",
+      "on": "7PNAVXWPZG"
+     }
+    ]
+   },
+   {
+    "id": "AQXESS5PVV",
+    "text": "Each pin catches at the right height, and when all five are set, the lock turns as if a key were in it.",
+    "marks": [
+     {
+      "id": "C9Z5Y66RSR",
+      "on": "4GZA90Q0T8"
+     }
+    ]
+   },
+   {
+    "id": "DDK2XD7W0A",
+    "text": "The attacker walks in and searches the files.",
+    "marks": [
+     {
+      "id": "W67SK7HBXZ",
+      "on": "42Q8MNHN02"
+     }
+    ]
+   },
+   {
+    "id": "ABNMM2AW17",
+    "text": "The attacker photographs private records, leaves and locks the door again.",
+    "marks": [
+     {
+      "id": "81CS22JNBY",
+      "on": "R4KZ4D12Q6"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "WHNYSMWDZV",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "4GZA90Q0T8",
+    "icon": "door",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "Locked records room",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "0EV85X6R0V",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "0GMR7CESGT",
+    "icon": "directory",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Paper files",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "5GYJ4MXA7P",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "H20SKJT0FD",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "NJ2GFWFXJD",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "7PNAVXWPZG"
+   },
+   {
+    "id": "B46AZDCD47",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "42Q8MNHN02"
+   },
+   {
+    "id": "JB5EBAGXVV",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "K26B480Z7T",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "R4KZ4D12Q6"
+   }
+  ],
+  "edges": [
+   {
+    "id": "7PNAVXWPZG",
+    "from": "WHNYSMWDZV",
+    "to": "4GZA90Q0T8",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "42Q8MNHN02",
+    "from": "4GZA90Q0T8",
+    "to": "0GMR7CESGT",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "R4KZ4D12Q6",
+    "from": "0GMR7CESGT",
+    "to": "WHNYSMWDZV",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": 160
+    }
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

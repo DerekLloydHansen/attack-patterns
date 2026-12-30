@@ -1,0 +1,214 @@
+{
+ "format": "vapor-file",
+ "seal": "b1b4add1afc152c3",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "FAZY-3H5F",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.418Z",
+  "modified": "2026-12-30T17:02:22.418Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "66. RFID Badge Cloning",
+  "author": "",
+  "objective": "Enter an office with a copy of an employee's badge.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-399: Cloning RFID Cards or Chips",
+  "description": "An attacker wants to walk into an office that only employees can enter. The employees use an older type of radio badge. Whenever the badge comes near a reader, it sends out its ID number, and it does this for any reader, not only the one at the door. The attacker stands close to an employee in an elevator with a reader hidden in a bag and collects the number without touching anything. Later the attacker writes it onto a blank card. The door checks only the number, so it cannot tell the copy from the original. Inside, the attacker can read documents and tamper with equipment, which breaches confidentiality and integrity. Modern badges prove that they hold a secret key without ever sending it, so a recording is useless.",
+  "steps": [
+   {
+    "id": "NM6FQ5V4SX",
+    "text": "An employee's badge opens the door by sending its fixed ID number by radio, without encryption.",
+    "marks": [
+     {
+      "id": "FW19QGAAK3",
+      "on": "1WQHG0T74H"
+     }
+    ]
+   },
+   {
+    "id": "JNX3D9KAX1",
+    "text": "In a crowded elevator, a reader hidden in the attacker's bag picks up the same number through the employee's clothes.",
+    "marks": [
+     {
+      "id": "0G8A0WFPZW",
+      "on": "GGGBE8V7XF"
+     }
+    ]
+   },
+   {
+    "id": "XC5G4T86RS",
+    "text": "The attacker writes the number onto a blank card.",
+    "marks": [
+     {
+      "id": "120P8T7E9H",
+      "on": "QZD3H9ANF8"
+     }
+    ]
+   },
+   {
+    "id": "TYVA1DD8RF",
+    "text": "The door sees a number that it knows and lets the attacker in.",
+    "marks": [
+     {
+      "id": "TPYDSSHSA2",
+      "on": "9PWFJ6JXDN"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "S3JCFVRSR1",
+    "icon": "user",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Employee",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "QZD3H9ANF8",
+    "icon": "attacker",
+    "x": 471,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "D2AB1N9925",
+    "icon": "door",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Office door",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "F7YHGBA8B5",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "MB8F4DAFFZ",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CI",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "RYECPFG74S",
+    "icon": "id-badge",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JBJYWQC346",
+      "icon": "unencrypted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "1WQHG0T74H"
+   },
+   {
+    "id": "75F0Q5HZWX",
+    "icon": "id-badge",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XFXMJWTHN7",
+      "icon": "monitored",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "GGGBE8V7XF"
+   },
+   {
+    "id": "TYT3G5BZXW",
+    "icon": "id-badge",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "RE4S51X4TC",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "9PWFJ6JXDN"
+   }
+  ],
+  "edges": [
+   {
+    "id": "1WQHG0T74H",
+    "from": "S3JCFVRSR1",
+    "to": "D2AB1N9925",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": -160
+    }
+   },
+   {
+    "id": "GGGBE8V7XF",
+    "from": "S3JCFVRSR1",
+    "to": "QZD3H9ANF8",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "9PWFJ6JXDN",
+    "from": "QZD3H9ANF8",
+    "to": "D2AB1N9925",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

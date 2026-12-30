@@ -1,0 +1,360 @@
+{
+ "format": "vapor-file",
+ "seal": "da39fffa2dcc9d3f",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "GRJS-80M3",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.602Z",
+  "modified": "2026-12-30T17:02:22.602Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "87. Open Source Library Compromise",
+  "author": "",
+  "objective": "Hide a back door in software that most Linux systems use.",
+  "cia": [
+   "I"
+  ],
+  "attackType": "CAPEC-538: Open-Source Library Manipulation",
+  "description": "An attacker wants a secret way into Linux servers everywhere. Most of them include xz Utils, a compression library that one volunteer maintained. From 2021, a contributor called Jia Tan won trust with good fixes, while other accounts, probably run by the same people, pressed the maintainer to share the work. Two versions released in early 2024 contained a back door, which breaches integrity. Andres Freund found it in March 2024, before most stable systems had it. Checking that releases match their source code makes this harder.",
+  "steps": [
+   {
+    "id": "RNRSG2RCFS",
+    "text": "For two years, someone called \"Jia Tan\" sends useful fixes and earns the maintainer's trust.",
+    "marks": [
+     {
+      "id": "66WXBJ909G",
+      "on": "T2331BZE8T"
+     }
+    ]
+   },
+   {
+    "id": "5DV4STWVJV",
+    "text": "Other accounts complain that the tired maintainer is too slow and should accept help.",
+    "marks": [
+     {
+      "id": "A0K5RMS4FV",
+      "on": "CXH3Z3GBAM"
+     }
+    ]
+   },
+   {
+    "id": "6RWNPZS5FD",
+    "text": "The maintainer gives Jia Tan the right to publish new versions.",
+    "marks": [
+     {
+      "id": "AP7PW6CJY9",
+      "on": "YPKAQPBXDC"
+     }
+    ]
+   },
+   {
+    "id": "8M702M1MTF",
+    "text": "Jia Tan publishes versions 5.6.0 and 5.6.1 with a hidden back door.",
+    "marks": [
+     {
+      "id": "V7XXC65SZ8",
+      "on": "1C8W12NRZX"
+     }
+    ]
+   },
+   {
+    "id": "59TZV3ACF1",
+    "text": "Some Linux systems install them, and SSH, their remote login, is open to the attacker.",
+    "marks": [
+     {
+      "id": "8B5A1ECAB3",
+      "on": "7TSTX2609S"
+     }
+    ]
+   },
+   {
+    "id": "TP6M70ZWE4",
+    "text": "An engineer investigates why logins have become slower and finds the back door.",
+    "marks": [
+     {
+      "id": "9QMWYW2HZY",
+      "on": "M6S70JYH77"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "NC6RR3HF94",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "\"Jia Tan\"",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "7GF6Q558DQ",
+    "icon": "user",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Maintainer",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "KM7RP0EN4S",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "0GB0VT9S4X",
+    "icon": "user",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Pressure accounts",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "64FPFSE1Z7",
+      "icon": "disguised",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "F6Y08QXX1B",
+    "icon": "software",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "xz Utils",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "3P8S79C89S",
+    "icon": "server",
+    "x": 848,
+    "y": 340,
+    "size": 64,
+    "label": "Linux servers",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "J7FBAETHEG",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "T66EX668NW",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "WDJD5EB94M",
+    "icon": "protector",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Andres Freund",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "3Y1XRCE552",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "Fix",
+    "color": "",
+    "ann": [
+     {
+      "id": "C218HMPMY8",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "5PCSF9SXQ1",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "T2331BZE8T"
+   },
+   {
+    "id": "NE9VV4Q1ZY",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "W10CM2APB7",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "CXH3Z3GBAM"
+   },
+   {
+    "id": "X3KFXFCH3Z",
+    "icon": "generic-key",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "YPKAQPBXDC"
+   },
+   {
+    "id": "D593X41E52",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "E558DN8SN2",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "1C8W12NRZX"
+   },
+   {
+    "id": "N6HXCN8GD8",
+    "icon": "software",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "HTGW5SXDVT",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "7TSTX2609S"
+   },
+   {
+    "id": "ZJNVF4ZX6M",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "M6S70JYH77"
+   }
+  ],
+  "edges": [
+   {
+    "id": "T2331BZE8T",
+    "from": "NC6RR3HF94",
+    "to": "7GF6Q558DQ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "CXH3Z3GBAM",
+    "from": "0GB0VT9S4X",
+    "to": "7GF6Q558DQ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "YPKAQPBXDC",
+    "from": "7GF6Q558DQ",
+    "to": "NC6RR3HF94",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "1C8W12NRZX",
+    "from": "NC6RR3HF94",
+    "to": "F6Y08QXX1B",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": -125
+    }
+   },
+   {
+    "id": "7TSTX2609S",
+    "from": "F6Y08QXX1B",
+    "to": "3P8S79C89S",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "M6S70JYH77",
+    "from": "WDJD5EB94M",
+    "to": "3P8S79C89S",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "format": "vapor-file",
+ "seal": "b56a80d6406707a6",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "MEMB-YHB0",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.532Z",
+  "modified": "2026-12-30T17:02:22.532Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "75. DNS Cache Poisoning",
+  "author": "",
+  "objective": "Send a bank's customers to a fake website.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "CAPEC-142: DNS Cache Poisoning",
+  "description": "An attacker wants the bank logins of many people at once. Computers find a website by asking a DNS server for its address, and the server remembers each answer to save time. The attacker asks for the bank's address and then sends a flood of false replies that claim to come from the bank. It takes many attempts, but one success is enough. For a whole day, every customer who uses that server is sent to the attacker's copy of the bank, although the name in the address bar is correct. The false record breaches integrity, and the stolen passwords breach confidentiality. Random ports and signed DNS records make false answers fail.",
+  "steps": [
+   {
+    "id": "AVTA15T53R",
+    "text": "The attacker asks a DNS server for the address of bank.example.com, so that it has to look it up.",
+    "marks": [
+     {
+      "id": "1XYJEQSKPE",
+      "on": "674V0E5SHJ"
+     }
+    ]
+   },
+   {
+    "id": "400963DZNM",
+    "text": "The DNS server asks the bank's own name server.",
+    "marks": [
+     {
+      "id": "69FMM6EXQT",
+      "on": "EAADN1GJNP"
+     }
+    ]
+   },
+   {
+    "id": "5XEJ9WFP6C",
+    "text": "Before the real answer arrives, the attacker floods the DNS server with fake answers until one is accepted.",
+    "marks": [
+     {
+      "id": "B7D4Z2HBZF",
+      "on": "C5DGCM7H9C"
+     }
+    ]
+   },
+   {
+    "id": "PTG97YT457",
+    "text": "The DNS server remembers the false address and gives it to every customer who asks.",
+    "marks": [
+     {
+      "id": "YKAGXQ02ZW",
+      "on": "0WYV46DMG5"
+     }
+    ]
+   },
+   {
+    "id": "SR36FK7S72",
+    "text": "A customer types the bank's correct name, lands on the look-alike site and enters a password.",
+    "marks": [
+     {
+      "id": "ABPV8N0EPS",
+      "on": "432VKYY20F"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "6NNFTB0FK0",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "2V9JNFM2TP",
+    "icon": "server",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "DNS server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "9A2EQN998D",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "TQD7EQR4CS",
+      "icon": "corrupted",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "C7Z81KZH9S",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "J9TZAZQVDZ",
+    "icon": "server",
+    "x": 822,
+    "y": 120,
+    "size": 64,
+    "label": "Bank's name server",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "0A8AG4BCQH",
+      "icon": "wait",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "R8FXZFQVNB",
+    "icon": "webpage",
+    "x": 120,
+    "y": 340,
+    "size": 64,
+    "label": "Look-alike bank",
+    "text": "Bank",
+    "color": "",
+    "ann": [
+     {
+      "id": "AA3YEE3W0G",
+      "icon": "disguised",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "5QMD3CW3CC",
+      "icon": "malicious",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "RFZQKQR1H7",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "3D77KK6JAN",
+    "icon": "user",
+    "x": 484,
+    "y": 340,
+    "size": 64,
+    "label": "Customer",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "5PH2K4DBPF",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "674V0E5SHJ"
+   },
+   {
+    "id": "SDXETZRE40",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "EAADN1GJNP"
+   },
+   {
+    "id": "JHD85E3T22",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "DNS",
+    "color": "",
+    "ann": [
+     {
+      "id": "GH4RCGZS6C",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "K4ANR8YG9W",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "C5DGCM7H9C"
+   },
+   {
+    "id": "0TAPZYYESK",
+    "icon": "custom-file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "DNS",
+    "color": "",
+    "ann": [
+     {
+      "id": "FWC97G6NG1",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "0WYV46DMG5"
+   },
+   {
+    "id": "A31TXD8J02",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "432VKYY20F"
+   }
+  ],
+  "edges": [
+   {
+    "id": "674V0E5SHJ",
+    "from": "6NNFTB0FK0",
+    "to": "2V9JNFM2TP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "EAADN1GJNP",
+    "from": "2V9JNFM2TP",
+    "to": "J9TZAZQVDZ",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "C5DGCM7H9C",
+    "from": "6NNFTB0FK0",
+    "to": "2V9JNFM2TP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "0WYV46DMG5",
+    "from": "2V9JNFM2TP",
+    "to": "3D77KK6JAN",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "432VKYY20F",
+    "from": "3D77KK6JAN",
+    "to": "R8FXZFQVNB",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

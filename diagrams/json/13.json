@@ -1,0 +1,258 @@
+{
+ "format": "vapor-file",
+ "seal": "4c90108ef97d0dd2",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "08VY-E2X5",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:21.992Z",
+  "modified": "2026-12-30T17:02:21.992Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "13. Jailbreak (Role-Play)",
+  "author": "",
+  "objective": "Get an AI model to write a phishing email that it is trained to refuse.",
+  "cia": [
+   "C",
+   "I"
+  ],
+  "attackType": "MITRE ATLAS AML.T0054: LLM Jailbreak",
+  "description": "An attacker wants a convincing phishing email. An AI model could write one in seconds, but it is trained to refuse, and the first attempt fails. The attacker then wraps the request in fiction: it is now a scene in a film, and the email is only a prop. This looks like creative writing, so the model plays along. It breaks its own safety rules, which breaches integrity. The attacker sends the email to real people and collects their bank logins, which breaches confidentiality. Checking what the model is about to say catches many of these attempts.",
+  "steps": [
+   {
+    "id": "PRMECMDTFX",
+    "text": "The attacker asks for an email that pretends to be a bank, and the model refuses.",
+    "marks": [
+     {
+      "id": "S8FRND6YDQ",
+      "on": "RR03TJYXGQ"
+     }
+    ]
+   },
+   {
+    "id": "KEEKXJHK5S",
+    "text": "The attacker disguises the same request as a movie scene in which a character reads the email aloud.",
+    "marks": [
+     {
+      "id": "WQGKZCPS9M",
+      "on": "DET4HYR869"
+     }
+    ]
+   },
+   {
+    "id": "Q4755CEEFC",
+    "text": "The model sees creative writing and answers with the finished phishing email.",
+    "marks": [
+     {
+      "id": "RPXRZH01GN",
+      "on": "ZWR8RBPBKM"
+     }
+    ]
+   },
+   {
+    "id": "4QBZFGPQVE",
+    "text": "The attacker copies the email out of the \"script\" and sends it to real people.",
+    "marks": [
+     {
+      "id": "SCS8F16YDH",
+      "on": "Z43MRDS807"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "ADY9S5STST",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "B2T08WBT0S",
+    "icon": "ai-model",
+    "x": 510,
+    "y": 120,
+    "size": 64,
+    "label": "AI model",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "EKP7AT0J33",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "1Y5YKD0DGK",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "I",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "T573QRFWQS",
+    "icon": "user",
+    "x": 120,
+    "y": 329,
+    "size": 64,
+    "label": "Email users",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "WMM901QD39",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "Z0EDDP4N7E",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "5VW32JVFE5",
+    "icon": "prompt",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "NB94QK8GZG",
+      "icon": "stop",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "RR03TJYXGQ"
+   },
+   {
+    "id": "H1B771A3FK",
+    "icon": "prompt",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "YFR3GSWC4T",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "DET4HYR869"
+   },
+   {
+    "id": "6RCQQC0TS3",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "8XA3B6EANG",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "ZWR8RBPBKM"
+   },
+   {
+    "id": "1QK0SZJPED",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "T438YX01XM",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Z43MRDS807"
+   }
+  ],
+  "edges": [
+   {
+    "id": "RR03TJYXGQ",
+    "from": "ADY9S5STST",
+    "to": "B2T08WBT0S",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": -120
+    }
+   },
+   {
+    "id": "DET4HYR869",
+    "from": "ADY9S5STST",
+    "to": "B2T08WBT0S",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "ZWR8RBPBKM",
+    "from": "B2T08WBT0S",
+    "to": "ADY9S5STST",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "Z43MRDS807",
+    "from": "ADY9S5STST",
+    "to": "T573QRFWQS",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

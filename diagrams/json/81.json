@@ -1,0 +1,215 @@
+{
+ "format": "vapor-file",
+ "seal": "cb769bf16035d49c",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "3PKX-FS49",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:22.570Z",
+  "modified": "2026-12-30T17:02:22.570Z",
+  "edits": 0,
+  "browsers": [
+   "Z6GJ"
+  ],
+  "title": "81. Format String Injection",
+  "author": "",
+  "objective": "Read an administrator's session token from a program's memory.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-135: Format String Injection",
+  "description": "An attacker wants secrets that a program keeps in memory. The program asks for a name and prints a greeting. Its programmer passed the name directly to a C function called printf, which treats codes that begin with a percent sign as instructions. The attacker first types %x a few times, and numbers from memory appear instead of a name. By trying positions one by one, the attacker finds that the seventh value points to the session token of an administrator who is logged in. The code %7$s then prints that token, which breaches confidentiality. The attacker can use it to act as the administrator. The programmer should always give printf a fixed text and pass the name as separate data, which costs only a few more characters.",
+  "steps": [
+   {
+    "id": "135T7C4DEQ",
+    "text": "The attacker types the code %7$s where the program asks for a name.",
+    "marks": [
+     {
+      "id": "911B749NNM",
+      "on": "8JM3NHMKJ3"
+     }
+    ]
+   },
+   {
+    "id": "S22X4Y2RX8",
+    "text": "The program hands this text to printf as instructions, and %7$s means \"print the text that value 7 points to\".",
+    "marks": [
+     {
+      "id": "W45PVVRC9G",
+      "on": "JMCA4C4RWP"
+     }
+    ]
+   },
+   {
+    "id": "69ZFCGAA10",
+    "text": "No values were supplied, so printf uses what is already in memory, and value 7 points to an administrator's token.",
+    "marks": [
+     {
+      "id": "KA9VEG4WCD",
+      "on": "WHMKPBJW76"
+     }
+    ]
+   },
+   {
+    "id": "8KD7Q2CWF2",
+    "text": "The program prints the token as part of its greeting.",
+    "marks": [
+     {
+      "id": "RVAKYX8PH8",
+      "on": "N16N2JZJ2X"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "8MHSJWEF3F",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "QCZG7CKCV5",
+    "icon": "software",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Greeting program",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "HJGVV9F903",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "C47RB0FNYK",
+    "icon": "memory-ram",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Program's memory",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "YRFG4RXZNR",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "PRVEX3C87P",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "%7$s",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "55MMZSRDWH",
+      "icon": "injection",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "8JM3NHMKJ3"
+   },
+   {
+    "id": "EG5G0ABEWT",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "JMCA4C4RWP"
+   },
+   {
+    "id": "1ZRMN8EDHJ",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "WHMKPBJW76"
+   },
+   {
+    "id": "Q2FVC3E6XX",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "N16N2JZJ2X"
+   }
+  ],
+  "edges": [
+   {
+    "id": "8JM3NHMKJ3",
+    "from": "8MHSJWEF3F",
+    "to": "QCZG7CKCV5",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "JMCA4C4RWP",
+    "from": "QCZG7CKCV5",
+    "to": "C47RB0FNYK",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "WHMKPBJW76",
+    "from": "C47RB0FNYK",
+    "to": "QCZG7CKCV5",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "N16N2JZJ2X",
+    "from": "QCZG7CKCV5",
+    "to": "8MHSJWEF3F",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}

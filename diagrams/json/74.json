@@ -1,0 +1,216 @@
+{
+ "format": "vapor-file",
+ "seal": "d1a3c8f2a6aaa66f",
+ "diagram": {
+  "format": "vapor",
+  "version": 1,
+  "id": "K6AT-PRY3",
+  "parent": null,
+  "starter": false,
+  "created": "2026-12-30T17:02:32.292Z",
+  "modified": "2026-12-30T17:02:32.292Z",
+  "edits": 0,
+  "browsers": [
+   "686Y"
+  ],
+  "title": "74. Kerberoasting",
+  "author": "",
+  "objective": "Log in to a company database with a cracked service password.",
+  "cia": [
+   "C"
+  ],
+  "attackType": "CAPEC-509: Kerberoasting",
+  "description": "An attacker has taken over the account of Jonas, an ordinary employee, and wants the company's database. In a Windows network, any user may ask the domain controller for a ticket to any service. The ticket is locked with a key that is made from the service account's password. The attacker asks for the database's ticket, which looks like normal activity, and takes it away. On their own computer they try one password after another until the ticket opens. There are no failed logins and no alarms. A person chose this password years ago, so it falls quickly. The attacker logs in and reads the company's records, which breaches confidentiality. Windows can manage service passwords itself and make them far too long to guess.",
+  "steps": [
+   {
+    "id": "MW2ZPTJWNX",
+    "text": "The attacker, logged in as an ordinary user called Jonas, asks for a ticket to the SQL database.",
+    "marks": [
+     {
+      "id": "951SVK0Y19",
+      "on": "BH94P90GEB"
+     }
+    ]
+   },
+   {
+    "id": "MXVCRAN9RN",
+    "text": "The domain controller sends the ticket, which is locked with the database account's password.",
+    "marks": [
+     {
+      "id": "TKM7YT5CEE",
+      "on": "3KH1S0QSKQ"
+     }
+    ]
+   },
+   {
+    "id": "FNXV6PYR6D",
+    "text": "On their own computer, the attacker tries millions of passwords until one unlocks the ticket.",
+    "marks": [
+     {
+      "id": "HBDNCMZCX2",
+      "on": "2RKCCD5SD4"
+     }
+    ]
+   },
+   {
+    "id": "E7DWZTGW7H",
+    "text": "The attacker logs in to the database with that password.",
+    "marks": [
+     {
+      "id": "15G64HWZRW",
+      "on": "R7QR287C2Z"
+     }
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "2RKCCD5SD4",
+    "icon": "attacker",
+    "x": 120,
+    "y": 120,
+    "size": 64,
+    "label": "Attacker (as Jonas)",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "QATMPZ98GV",
+      "icon": "password",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "JWG9ZDR86J",
+      "icon": "ad-nauseam",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "98DGQ0Y5XY",
+    "icon": "server",
+    "x": 536,
+    "y": 120,
+    "size": 64,
+    "label": "Domain controller",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "3H1D2DHAGP",
+    "icon": "database",
+    "x": 536,
+    "y": 340,
+    "size": 64,
+    "label": "SQL database",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "F9NW9D2CAP",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "HPVGWEQ2NE",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "A9VMPADWN2",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "BH94P90GEB"
+   },
+   {
+    "id": "4T7RT4S804",
+    "icon": "token",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "F0MCZX8X0V",
+      "icon": "encrypted",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "3KH1S0QSKQ"
+   },
+   {
+    "id": "FFAYEKWQZF",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "7BXM59ZM36",
+      "icon": "disguised",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "R7QR287C2Z"
+   }
+  ],
+  "edges": [
+   {
+    "id": "BH94P90GEB",
+    "from": "2RKCCD5SD4",
+    "to": "98DGQ0Y5XY",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "3KH1S0QSKQ",
+    "from": "98DGQ0Y5XY",
+    "to": "2RKCCD5SD4",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "R7QR287C2Z",
+    "from": "2RKCCD5SD4",
+    "to": "3H1D2DHAGP",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   }
+  ],
+  "containers": [],
+  "texts": [],
+  "icons": {}
+ }
+}
