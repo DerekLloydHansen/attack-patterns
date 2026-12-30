@@ -1,166 +1,190 @@
 {
  "format": "vapor-file",
- "seal": "6d934b959f17657f",
+ "seal": "d1ec72f6e5958c03",
  "diagram": {
   "format": "vapor",
   "version": 1,
-  "id": "682H-TGH6",
+  "id": "TG2Y-4NYP",
   "parent": null,
   "starter": false,
-  "created": "2026-12-30T17:02:21.934Z",
-  "modified": "2026-12-30T17:02:21.934Z",
+  "created": "2026-12-30T18:24:29.366Z",
+  "modified": "2026-12-30T18:24:29.366Z",
   "edits": 0,
   "browsers": [
-   "Z6GJ"
+   "4BWB"
   ],
-  "title": "7. Clickjacking",
+  "title": "7. Car Key Relay Attack",
   "author": "",
-  "objective": "Trick a logged-in person into sending the attacker money.",
+  "objective": "Steal Greta's car while its key is still inside her house.",
   "cia": [
-   "I"
+   "I",
+   "A"
   ],
-  "attackType": "CAPEC-103: Clickjacking",
-  "description": "An attacker targets people who stay logged in to a payment site. The attacker prepares a $500 payment that needs one more click, then builds a prize page and lays the real payment page over it, transparent, with \"Pay Now\" exactly over \"Spin Now\". The victim sees only the game. The click reaches the hidden page with the victim's login cookie, and the site sends the money. The victim never approved this payment, which breaches integrity. The site should tell browsers not to show its pages in other sites' frames.",
+  "attackType": "CAPEC-94: Adversary in the Middle (AiTM)",
+  "description": "Two thieves want Greta's car, which opens and starts without a button press when its key is near. The car checks for the key with a signal that reaches only a meter or two, so an answer is supposed to prove that the key is close. The thieves do not break the code or copy the key. They only make the signal travel farther, so the key answers as if Greta were standing at the car. The car accepts a command that Greta never gave, which breaches integrity, and she no longer has a car, which breaches availability. A pouch that blocks radio signals, or a PIN for starting the car, stops this.",
   "steps": [
    {
-    "id": "89V3GGJTTG",
-    "text": "The attacker builds a prize page and places the real payment page over it in an invisible frame.",
+    "id": "APCQP6CBHB",
+    "text": "One thief touches the car door, and the car sends out a weak radio signal that looks for its key.",
     "marks": [
      {
-      "id": "BMSR1N62A9",
-      "on": "GEDE8V6RQV"
+      "id": "74NQD8C7X8",
+      "on": "5RSK68Y9MC"
      }
     ]
    },
    {
-    "id": "QM365GBHA5",
-    "text": "The victim, still logged in to the payment site, opens the page and clicks \"Spin Now\".",
+    "id": "P3DQ8TG51Y",
+    "text": "A device in the thief's bag passes the signal to a second thief at Greta's front door.",
     "marks": [
      {
-      "id": "C61KYDVCBC",
-      "on": "V9V6AVSCQT"
+      "id": "CFTAF790MK",
+      "on": "H9T8GS398E"
      }
     ]
    },
    {
-    "id": "HSCF6VRN0C",
-    "text": "The click lands on the invisible \"Pay Now\" button, so the browser sends a real payment request.",
+    "id": "Z5XB9TD2ZE",
+    "text": "The second device repeats the signal, strong enough to reach the key inside the house.",
     "marks": [
      {
-      "id": "VSQDW7AT2K",
-      "on": "NN8H65KVQE"
+      "id": "2GBAK58X5Q",
+      "on": "Y63C3TEMZF"
      }
     ]
    },
    {
-    "id": "GVHGV7C9XQ",
-    "text": "The payment site sees a genuine click from a logged-in user and sends $500 to the attacker.",
+    "id": "BSX7PW3DNY",
+    "text": "The key believes that the car is close and answers with the correct code.",
     "marks": [
      {
-      "id": "P77QAQ9PPS",
-      "on": "FMN3MNDSMJ"
+      "id": "JWTFNMSTGK",
+      "on": "NGEQ1853C1"
+     }
+    ]
+   },
+   {
+    "id": "S9D1TMBPSA",
+    "text": "The two devices pass the code back to the car, which unlocks and starts.",
+    "marks": [
+     {
+      "id": "3CJ3E8X880",
+      "on": "REQQ82Y760"
+     },
+     {
+      "id": "K2GMFAAD61",
+      "on": "DR0RHMA37D"
      }
     ]
    }
   ],
   "nodes": [
    {
-    "id": "5BYA6SKRF8",
+    "id": "GP6HB50M0Q",
     "icon": "attacker",
     "x": 120,
     "y": 120,
     "size": 64,
-    "label": "",
+    "label": "Thief at the car",
     "text": "",
     "color": "",
     "ann": []
    },
    {
-    "id": "RJ73MM54ZB",
-    "icon": "webpage",
-    "x": 458,
+    "id": "7PS1FZBGXG",
+    "icon": "attacker",
+    "x": 523,
     "y": 120,
     "size": 64,
-    "label": "",
-    "text": "Prizes",
+    "label": "Thief at the front door",
+    "text": "",
     "color": "",
-    "ann": [
-     {
-      "id": "PGE6MCYKJS",
-      "icon": "disguised",
-      "size": 28,
-      "text": "",
-      "color": ""
-     },
-     {
-      "id": "V5B12SNB7H",
-      "icon": "malicious",
-      "size": 28,
-      "text": "",
-      "color": ""
-     }
-    ]
+    "ann": []
    },
    {
-    "id": "Y7VY6WA4MS",
-    "icon": "webpage",
-    "x": 796,
-    "y": 120,
+    "id": "2T71P6S5T7",
+    "icon": "x-car",
+    "x": 120,
+    "y": 340,
     "size": 64,
-    "label": "Payment site",
-    "text": "Pay",
+    "label": "Greta's car",
+    "text": "",
     "color": "",
     "ann": [
      {
-      "id": "R7JC0Z0NS1",
+      "id": "FEAQJTGQA5",
       "icon": "vulnerable",
       "size": 28,
       "text": "",
       "color": ""
      },
      {
-      "id": "WSMRDYFHEH",
+      "id": "XSYCJREB21",
       "icon": "cia-triangle",
       "size": 34,
-      "text": "I",
+      "text": "IA",
       "color": ""
      }
     ]
    },
    {
-    "id": "J32MGRJARN",
-    "icon": "user",
-    "x": 458,
-    "y": 307,
+    "id": "ZX1MBJP50V",
+    "icon": "generic-key",
+    "x": 523,
+    "y": 340,
     "size": 64,
-    "label": "Victim",
+    "label": "Greta's key",
     "text": "",
     "color": "",
     "ann": []
    },
    {
-    "id": "6SJFCCJ7JX",
-    "icon": "webpage",
+    "id": "QYC55WKHGR",
+    "icon": "online",
     "x": 0,
     "y": 0,
     "size": 44,
     "label": "",
-    "text": "Pay",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "5RSK68Y9MC"
+   },
+   {
+    "id": "SP9RDE0N9F",
+    "icon": "online",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "H9T8GS398E"
+   },
+   {
+    "id": "64QK0XYVA5",
+    "icon": "online",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
     "color": "",
     "ann": [
      {
-      "id": "5FKDAN12NV",
-      "icon": "cloaked",
+      "id": "PXXQW9F6P2",
+      "icon": "disguised",
       "size": 24,
       "text": "",
       "color": ""
      }
     ],
-    "on": "GEDE8V6RQV"
+    "on": "Y63C3TEMZF"
    },
    {
-    "id": "5DYE8D01SH",
-    "icon": "investigate",
+    "id": "DGT1R97HWR",
+    "icon": "token",
     "x": 0,
     "y": 0,
     "size": 44,
@@ -168,11 +192,11 @@
     "text": "",
     "color": "",
     "ann": [],
-    "on": "V9V6AVSCQT"
+    "on": "NGEQ1853C1"
    },
    {
-    "id": "WYAW1VMAS1",
-    "icon": "cookie",
+    "id": "2B1ZW5AD37",
+    "icon": "token",
     "x": 0,
     "y": 0,
     "size": 44,
@@ -180,11 +204,11 @@
     "text": "",
     "color": "",
     "ann": [],
-    "on": "NN8H65KVQE"
+    "on": "REQQ82Y760"
    },
    {
-    "id": "DM4NTWS05H",
-    "icon": "financial-information",
+    "id": "W05A6AM5DD",
+    "icon": "token",
     "x": 0,
     "y": 0,
     "size": 44,
@@ -192,65 +216,88 @@
     "text": "",
     "color": "",
     "ann": [],
-    "on": "NN8H65KVQE"
-   },
-   {
-    "id": "DS9AG44XPW",
-    "icon": "money",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "",
-    "color": "",
-    "ann": [],
-    "on": "FMN3MNDSMJ"
+    "on": "DR0RHMA37D"
    }
   ],
   "edges": [
    {
-    "id": "GEDE8V6RQV",
-    "from": "5BYA6SKRF8",
-    "to": "RJ73MM54ZB",
+    "id": "5RSK68Y9MC",
+    "from": "2T71P6S5T7",
+    "to": "GP6HB50M0Q",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "V9V6AVSCQT",
-    "from": "J32MGRJARN",
-    "to": "RJ73MM54ZB",
+    "id": "H9T8GS398E",
+    "from": "GP6HB50M0Q",
+    "to": "7PS1FZBGXG",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "NN8H65KVQE",
-    "from": "RJ73MM54ZB",
-    "to": "Y7VY6WA4MS",
+    "id": "Y63C3TEMZF",
+    "from": "7PS1FZBGXG",
+    "to": "ZX1MBJP50V",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "FMN3MNDSMJ",
-    "from": "Y7VY6WA4MS",
-    "to": "5BYA6SKRF8",
+    "id": "NGEQ1853C1",
+    "from": "ZX1MBJP50V",
+    "to": "7PS1FZBGXG",
     "both": false,
     "dash": false,
     "corner": false,
-    "color": "",
-    "bend": {
-     "x": 0,
-     "y": -115
-    }
+    "color": ""
+   },
+   {
+    "id": "REQQ82Y760",
+    "from": "7PS1FZBGXG",
+    "to": "GP6HB50M0Q",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "DR0RHMA37D",
+    "from": "GP6HB50M0Q",
+    "to": "2T71P6S5T7",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
    }
   ],
-  "containers": [],
+  "containers": [
+   {
+    "id": "F2KJMY991D",
+    "x": 360,
+    "y": 266,
+    "w": 225,
+    "h": 149,
+    "label": "Greta's house",
+    "dash": false
+   }
+  ],
   "texts": [],
-  "icons": {}
+  "icons": {
+   "x-car": {
+    "name": "Car",
+    "cat": "extra",
+    "vb": 24,
+    "strokes": [
+     "M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
+     "M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
+     "M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"
+    ]
+   }
+  }
  }
 }

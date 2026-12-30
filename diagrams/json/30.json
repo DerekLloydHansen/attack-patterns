@@ -1,93 +1,111 @@
 {
  "format": "vapor-file",
- "seal": "37eb4bf7c251685a",
+ "seal": "68ec38736e0636d9",
  "diagram": {
   "format": "vapor",
   "version": 1,
-  "id": "20SA-PYRS",
+  "id": "B4T2-1EMB",
   "parent": null,
   "starter": false,
-  "created": "2026-12-30T17:02:22.122Z",
-  "modified": "2026-12-30T17:02:22.122Z",
+  "created": "2026-12-30T17:54:01.588Z",
+  "modified": "2026-12-30T17:54:01.588Z",
   "edits": 0,
   "browsers": [
-   "Z6GJ"
+   "24D8"
   ],
-  "title": "30. NoSQL Injection",
+  "title": "30. Wi-Fi Jamming",
   "author": "",
-  "objective": "Log in as the administrator without the password.",
+  "objective": "Break into Naomi's house without setting off an alert.",
   "cia": [
-   "C",
-   "I"
+   "A"
   ],
-  "attackType": "CAPEC-676: NoSQL Injection",
-  "description": "An attacker wants administrator access to Acme's website. The login form sends its data as JSON, and the server drops the values into a MongoDB query that looks for a matching username and password. The attacker changes the request so that the password is not text but a small operator, {\"$ne\": \"\"}, which means \"not equal to empty\". The question for the database is no longer whether the password is correct, only whether the admin has one. The database returns the admin account and the site logs the attacker in. As an administrator, the attacker can read and change everyone's data, which breaches confidentiality and integrity. The server should insist that the password is plain text before it uses it.",
+  "attackType": "CAPEC-604: Wi-Fi Jamming",
+  "description": "A burglar wants to get into Naomi's house, which has a wireless camera at the front door. The camera sends a picture to her phone as soon as it sees a person. The burglar does not need a password or a flaw in the camera. Wi-Fi is radio, and all devices nearby share a few channels, so a small transmitter that sends strong noise drowns everyone out. It is like shouting in a room where two people try to whisper. The camera still works, but it cannot reach the router, and its alert goes nowhere. The camera is not available at the one moment when Naomi needs it, which breaches availability. Jammers are illegal in the United States, but they are cheap. Cameras with a cable, video saved inside the camera and an alarm that reports a lost connection all help.",
   "steps": [
    {
-    "id": "F86AD961QN",
-    "text": "The attacker sends the username \"admin\", and a database operator that means \"not empty\" in place of a password.",
+    "id": "4YXB6VJTT1",
+    "text": "The burglar switches on a pocket-size jammer, which fills the Wi-Fi channels with radio noise.",
     "marks": [
      {
-      "id": "6RT23R57R8",
-      "on": "Y5Q3WR7B5P"
+      "id": "5SBH4G36GH",
+      "on": "28XW16NQBV"
      }
     ]
    },
    {
-    "id": "6P57JGPMD4",
-    "text": "The site puts the operator straight into its MongoDB query without checking that it is plain text.",
+    "id": "A4VTNABPK2",
+    "text": "The camera sees the burglar walk up to the front door.",
     "marks": [
      {
-      "id": "2EYCW9D01N",
-      "on": "78TPKSKDZQ"
+      "id": "8JTXFZFRAV",
+      "on": "20SVH4JP7P"
      }
     ]
    },
    {
-    "id": "RHE6GQ9EG0",
-    "text": "The query now asks for an admin whose password is not empty, so the database returns the admin account.",
+    "id": "9VFFG60SQP",
+    "text": "The camera tries to send an alert, but the router cannot hear it through the noise.",
     "marks": [
      {
-      "id": "RYH8PAPZ5K",
-      "on": "HSMK8921Y1"
+      "id": "S9CD4EBZ3V",
+      "on": "K277VCPHAW"
      }
     ]
    },
    {
-    "id": "RSQJ49HPHN",
-    "text": "The site logs the attacker in as the administrator.",
+    "id": "JRCD87DX3H",
+    "text": "No alert reaches Naomi's phone, so nobody calls the police.",
     "marks": [
      {
-      "id": "86CBR7VDF6",
-      "on": "P7V6RX4XWN"
+      "id": "QN8SVSX053",
+      "on": "Y0RB3J44GX"
      }
     ]
    }
   ],
   "nodes": [
    {
-    "id": "J2KZJBKC3T",
+    "id": "A2QJWAYVR1",
     "icon": "attacker",
     "x": 120,
     "y": 120,
     "size": 64,
-    "label": "",
+    "label": "Burglar",
     "text": "",
     "color": "",
     "ann": []
    },
    {
-    "id": "MAFW2DHQZA",
-    "icon": "webpage",
-    "x": 471,
-    "y": 120,
+    "id": "AKSQQT6G6K",
+    "icon": "camera",
+    "x": 484,
+    "y": 340,
     "size": 64,
-    "label": "",
-    "text": "Login",
+    "label": "Front door camera",
+    "text": "",
     "color": "",
     "ann": [
      {
-      "id": "SM49W9QBYF",
+      "id": "9XR7VKJBPQ",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "A",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "J0B3X3VRM4",
+    "icon": "router",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Wi-Fi router",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "MZM68NEYV3",
       "icon": "vulnerable",
       "size": 28,
       "text": "",
@@ -96,87 +114,39 @@
     ]
    },
    {
-    "id": "2CZSAE2G0A",
-    "icon": "database",
-    "x": 822,
+    "id": "DFEH5J4SC2",
+    "icon": "smartphone",
+    "x": 848,
     "y": 120,
     "size": 64,
-    "label": "MongoDB accounts",
+    "label": "Naomi's phone",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "BHVTQFNFHC",
+    "icon": "online",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Noise",
     "text": "",
     "color": "",
     "ann": [
      {
-      "id": "JVDE6P1TA9",
-      "icon": "cia-triangle",
-      "size": 34,
-      "text": "CI",
-      "color": ""
-     }
-    ]
-   },
-   {
-    "id": "APBDFZ52DE",
-    "icon": "custom-file",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "JSON",
-    "color": "",
-    "ann": [
-     {
-      "id": "YFTJ8SX4CZ",
-      "icon": "injection",
+      "id": "Q3B6G8BS7F",
+      "icon": "dos",
       "size": 24,
       "text": "",
       "color": ""
      }
     ],
-    "on": "Y5Q3WR7B5P"
+    "on": "28XW16NQBV"
    },
    {
-    "id": "Q71JBSBQFE",
-    "icon": "custom-file",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "$ne",
-    "color": "",
-    "ann": [
-     {
-      "id": "7CBYZR9HB1",
-      "icon": "malicious",
-      "size": 24,
-      "text": "",
-      "color": ""
-     }
-    ],
-    "on": "78TPKSKDZQ"
-   },
-   {
-    "id": "Z5PGTYKS71",
-    "icon": "file",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "",
-    "color": "",
-    "ann": [
-     {
-      "id": "RFNBN5GGNP",
-      "icon": "pii",
-      "size": 24,
-      "text": "",
-      "color": ""
-     }
-    ],
-    "on": "HSMK8921Y1"
-   },
-   {
-    "id": "2E95N0MM6X",
-    "icon": "cookie",
+    "id": "SCNJ93SC37",
+    "icon": "monitored",
     "x": 0,
     "y": 0,
     "size": 44,
@@ -184,48 +154,98 @@
     "text": "",
     "color": "",
     "ann": [],
-    "on": "P7V6RX4XWN"
+    "on": "20SVH4JP7P"
+   },
+   {
+    "id": "5K8GTXQ36N",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "P9Y7NZMMAK",
+      "icon": "stop",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "K277VCPHAW"
+   },
+   {
+    "id": "H0PXSWSECE",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "XEWZJP0DAT",
+      "icon": "stop",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y0RB3J44GX"
    }
   ],
   "edges": [
    {
-    "id": "Y5Q3WR7B5P",
-    "from": "J2KZJBKC3T",
-    "to": "MAFW2DHQZA",
+    "id": "28XW16NQBV",
+    "from": "A2QJWAYVR1",
+    "to": "J0B3X3VRM4",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "78TPKSKDZQ",
-    "from": "MAFW2DHQZA",
-    "to": "2CZSAE2G0A",
+    "id": "20SVH4JP7P",
+    "from": "AKSQQT6G6K",
+    "to": "A2QJWAYVR1",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "HSMK8921Y1",
-    "from": "2CZSAE2G0A",
-    "to": "MAFW2DHQZA",
+    "id": "K277VCPHAW",
+    "from": "AKSQQT6G6K",
+    "to": "J0B3X3VRM4",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "P7V6RX4XWN",
-    "from": "MAFW2DHQZA",
-    "to": "J2KZJBKC3T",
+    "id": "Y0RB3J44GX",
+    "from": "J0B3X3VRM4",
+    "to": "DFEH5J4SC2",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    }
   ],
-  "containers": [],
+  "containers": [
+   {
+    "id": "RZ532MME1D",
+    "x": 401,
+    "y": 46,
+    "w": 190,
+    "h": 369,
+    "label": "Naomi's house",
+    "dash": false
+   }
+  ],
   "texts": [],
   "icons": {}
  }

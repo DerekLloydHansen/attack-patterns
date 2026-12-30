@@ -1,74 +1,86 @@
 {
  "format": "vapor-file",
- "seal": "fb96755f2bb7d8d1",
+ "seal": "be92c9404a44b41a",
  "diagram": {
   "format": "vapor",
   "version": 1,
-  "id": "Q7AA-MYGB",
+  "id": "883C-PB1K",
   "parent": null,
   "starter": false,
-  "created": "2026-12-30T17:02:22.311Z",
-  "modified": "2026-12-30T17:02:22.311Z",
+  "created": "2026-12-30T18:24:29.761Z",
+  "modified": "2026-12-30T18:24:29.761Z",
   "edits": 0,
   "browsers": [
-   "Z6GJ"
+   "4BWB"
   ],
-  "title": "51. HTTP Cookie Theft",
+  "title": "51. Ransomware",
   "author": "",
-  "objective": "Learn which medicine Keiko takes and use it to trick her.",
+  "objective": "Force a clinic to pay for its own files.",
   "cia": [
-   "C"
+   "C",
+   "I",
+   "A"
   ],
-  "attackType": "CAPEC-31: Accessing/Intercepting/Modifying HTTP Cookies",
-  "description": "An attacker wants to cheat people with messages that sound real. An online pharmacy remembers recent searches in a cookie. This cookie does not log anyone in, so nobody thought that it needed protection, but it holds the name of a medicine and an email address. The attacker breaks into the small company that supplies the pharmacy's chat window and adds a few lines to its script. The script runs on every page and copies the cookie. The attacker now knows that Keiko uses insulin, which breaches confidentiality, and writes to her about her \"order\". She believes it, because only her pharmacy should know. The pharmacy should keep health details on its server, store only a random number in the cookie and block scripts from reading it.",
+  "attackType": "MITRE ATT&CK T1486: Data Encrypted for Impact",
+  "description": "An attacker wants money and picks a clinic, because a clinic cannot work for long without its files. A leaked password opens the remote access, which does not ask for a second factor. The backups are on the same network, so they are deleted first. Then the ransomware changes every file with strong encryption, which breaches integrity, and only the attacker has the key. Doctors cannot see appointments or test results, which breaches availability. The stolen records breach confidentiality and add pressure to pay. Even a clinic that pays may not get its files back. A second login factor would have kept the attacker out, and a tested backup that is kept offline lets the clinic recover without paying.",
   "steps": [
    {
-    "id": "3885J9GA2R",
-    "text": "Keiko searches for insulin, and the pharmacy saves her recent searches in a cookie in her browser.",
+    "id": "BPN1WZXWZ8",
+    "text": "The attacker logs in to the clinic's remote access with an employee's leaked password.",
     "marks": [
      {
-      "id": "MBHZ5KYB4M",
-      "on": "3T3JFPAW32"
+      "id": "659Q3M6FJW",
+      "on": "Z8AFCVF5YS"
      }
     ]
    },
    {
-    "id": "GG2KY3D8AG",
-    "text": "The attacker hides a script in the pharmacy's chat window, which another company supplies.",
+    "id": "RRB8MEN04K",
+    "text": "The attacker copies the patients' records.",
     "marks": [
      {
-      "id": "EWXSBM7QX2",
-      "on": "25V6T2BVBF"
+      "id": "BD2A3HQZGX",
+      "on": "W4GDZVNHKN"
      }
     ]
    },
    {
-    "id": "X335Z5K59W",
-    "text": "The script runs in Keiko's browser, reads the cookie and sends it to the attacker.",
+    "id": "95BRC8X20C",
+    "text": "The attacker finds the backups on the same network and deletes them.",
     "marks": [
      {
-      "id": "EZQSG57PE6",
-      "on": "FFE6GGVEST"
+      "id": "JR4JQ9M0GM",
+      "on": "RWEPV8894A"
      }
     ]
    },
    {
-    "id": "WZWR854GSJ",
-    "text": "The attacker poses as the pharmacy, mentions her insulin order and gets her card details.",
+    "id": "VF44YGYXMT",
+    "text": "The attacker starts the ransomware, and it encrypts every file on the server.",
     "marks": [
      {
-      "id": "NTJMWW8RB6",
-      "on": "7PM3HW0M68"
+      "id": "805W8VF6FH",
+      "on": "7Y67EJGK0T"
+     }
+    ]
+   },
+   {
+    "id": "APZ42D8WPQ",
+    "text": "Fatima sees only a note: pay $80,000 for the key, or the records will be published.",
+    "marks": [
+     {
+      "id": "2FTQ5DBYXD",
+      "on": "6VX1337HDN"
      }
     ]
    }
   ],
   "nodes": [
    {
-    "id": "29FSZAWSAW",
+    "id": "GDW1W28V8A",
     "icon": "attacker",
     "x": 120,
-    "y": 340,
+    "y": 120,
     "size": 64,
     "label": "",
     "text": "",
@@ -76,125 +88,71 @@
     "ann": []
    },
    {
-    "id": "5NHA0S13CF",
-    "icon": "webpage",
-    "x": 328,
+    "id": "7Y67EJGK0T",
+    "icon": "server",
+    "x": 510,
     "y": 120,
     "size": 64,
-    "label": "Online pharmacy",
-    "text": "Pharmacy",
+    "label": "Clinic's file server",
+    "text": "",
     "color": "",
     "ann": [
      {
-      "id": "QQX0P1Z2T8",
-      "icon": "vulnerable",
+      "id": "GG54MBCQJH",
+      "icon": "encrypted",
       "size": 28,
       "text": "",
       "color": ""
      },
      {
-      "id": "F9QZ9NQ9F1",
+      "id": "T6NT5HJGCV",
+      "icon": "virus",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "DS5SKMQQVS",
       "icon": "cia-triangle",
       "size": 34,
-      "text": "C",
+      "text": "CIA",
       "color": ""
      }
     ]
    },
    {
-    "id": "VNDZMH28GX",
-    "icon": "user",
-    "x": 536,
+    "id": "DS76J278S1",
+    "icon": "memory-disk",
+    "x": 120,
     "y": 340,
     "size": 64,
-    "label": "Keiko",
+    "label": "Clinic's backups",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "EXWFEM69M9",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "YC6G3BR55N",
+    "icon": "user",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Fatima (office manager)",
     "text": "",
     "color": "",
     "ann": []
    },
    {
-    "id": "8W85EV5SS7",
-    "icon": "cookie",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "Insulin",
-    "text": "",
-    "color": "",
-    "ann": [
-     {
-      "id": "FJJ0GK702W",
-      "icon": "pii",
-      "size": 24,
-      "text": "",
-      "color": ""
-     }
-    ],
-    "on": "3T3JFPAW32"
-   },
-   {
-    "id": "V4AT2ZQK4H",
-    "icon": "custom-file",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "JS",
-    "color": "",
-    "ann": [
-     {
-      "id": "STR5KWFTS9",
-      "icon": "malicious",
-      "size": 24,
-      "text": "",
-      "color": ""
-     }
-    ],
-    "on": "25V6T2BVBF"
-   },
-   {
-    "id": "KGYDX4XTVJ",
-    "icon": "cookie",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "Insulin",
-    "text": "",
-    "color": "",
-    "ann": [
-     {
-      "id": "FP8AWD95F6",
-      "icon": "pii",
-      "size": 24,
-      "text": "",
-      "color": ""
-     }
-    ],
-    "on": "FFE6GGVEST"
-   },
-   {
-    "id": "X5CAFKDCV4",
-    "icon": "message",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "",
-    "color": "",
-    "ann": [
-     {
-      "id": "2NZ6KTY6V5",
-      "icon": "disguised",
-      "size": 24,
-      "text": "",
-      "color": ""
-     }
-    ],
-    "on": "7PM3HW0M68"
-   },
-   {
-    "id": "KAPNVBDCXD",
-    "icon": "financial-information",
+    "id": "PV4FXSB6MJ",
+    "icon": "password",
     "x": 0,
     "y": 0,
     "size": 44,
@@ -202,42 +160,94 @@
     "text": "",
     "color": "",
     "ann": [],
-    "on": "7PM3HW0M68"
+    "on": "Z8AFCVF5YS"
+   },
+   {
+    "id": "BKFHP34YR6",
+    "icon": "file",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "BYKQD55Q9Z",
+      "icon": "pii",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "W4GDZVNHKN"
+   },
+   {
+    "id": "26V9K285FY",
+    "icon": "remove",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "RWEPV8894A"
+   },
+   {
+    "id": "P1PJNTDZ5V",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "$80,000",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "69NK2XA9H6",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "6VX1337HDN"
    }
   ],
   "edges": [
    {
-    "id": "3T3JFPAW32",
-    "from": "5NHA0S13CF",
-    "to": "VNDZMH28GX",
+    "id": "Z8AFCVF5YS",
+    "from": "GDW1W28V8A",
+    "to": "7Y67EJGK0T",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "25V6T2BVBF",
-    "from": "29FSZAWSAW",
-    "to": "5NHA0S13CF",
+    "id": "W4GDZVNHKN",
+    "from": "7Y67EJGK0T",
+    "to": "GDW1W28V8A",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "FFE6GGVEST",
-    "from": "VNDZMH28GX",
-    "to": "29FSZAWSAW",
+    "id": "RWEPV8894A",
+    "from": "GDW1W28V8A",
+    "to": "DS76J278S1",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "7PM3HW0M68",
-    "from": "29FSZAWSAW",
-    "to": "VNDZMH28GX",
-    "both": true,
+    "id": "6VX1337HDN",
+    "from": "7Y67EJGK0T",
+    "to": "YC6G3BR55N",
+    "both": false,
     "dash": false,
     "corner": false,
     "color": ""

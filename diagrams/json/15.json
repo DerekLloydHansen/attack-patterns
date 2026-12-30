@@ -1,82 +1,128 @@
 {
  "format": "vapor-file",
- "seal": "fb3759bd819218fa",
+ "seal": "677c7c304aaaeb16",
  "diagram": {
   "format": "vapor",
   "version": 1,
-  "id": "9D2G-Y29M",
+  "id": "HBEK-E9CC",
   "parent": null,
   "starter": false,
-  "created": "2026-12-30T17:02:22.021Z",
-  "modified": "2026-12-30T17:02:22.021Z",
+  "created": "2026-12-30T18:24:29.456Z",
+  "modified": "2026-12-30T18:24:29.456Z",
   "edits": 0,
   "browsers": [
-   "Z6GJ"
+   "4BWB"
   ],
-  "title": "15. Information Elicitation",
+  "title": "15. MFA Fatigue",
   "author": "",
-  "objective": "Learn how a company's network is protected through small talk.",
+  "objective": "Get into Tariq's work account by wearing him down.",
   "cia": [
    "C"
   ],
-  "attackType": "CAPEC-410: Information Elicitation",
-  "description": "An attacker wants to plan a break-in at Acme without setting off any alarms, so they start with a conversation. At a tech meetup, a friendly stranger tells Ingrid how impressive her job sounds. The stranger then claims that companies like hers have surely replaced their old routers. People like to correct mistakes, and Ingrid explains that Acme still uses them, that the maker no longer fixes them and that there is no budget until next year. She never feels questioned. The stranger leaves with the equipment, its weakness and the size of the team, which breaches confidentiality. Ingrid could protect Acme by keeping system details vague and noticing unusual interest in them.",
+  "attackType": "MITRE ATT&CK T1621: Multi-Factor Authentication Request Generation",
+  "description": "An attacker has Tariq's password from an old data leak, but the company also asks for a second factor. Each login must be approved with a tap on Tariq's phone. A script logs in over and over, and the phone buzzes dozens of times in the middle of the night. Tariq needs to say yes only once. The attacker can now read company files, which breaches confidentiality. The company should limit the number of requests and make people type a number that is shown on the login page.",
   "steps": [
    {
-    "id": "H76T6P2DVK",
-    "text": "At a meetup, the stranger flatters Ingrid, who runs Acme's network, and makes a wrong remark for her to correct.",
+    "id": "PBC26DKW0W",
+    "text": "Late at night, the attacker enters Tariq's leaked password on the company's login page, again and again.",
     "marks": [
      {
-      "id": "PK00VRFWM8",
-      "on": "C2F0D13H5P"
+      "id": "Y8RTH5R84Q",
+      "on": "Y7TW23FRHM"
      }
     ]
    },
    {
-    "id": "MSYYMMR8B1",
-    "text": "Ingrid corrects it and reveals the router model, that it gets no more security updates, and that only two people run the network.",
+    "id": "YZSSKJYSN6",
+    "text": "The password is correct, so each attempt sends a request to Tariq's phone: \"Approve this login?\"",
     "marks": [
      {
-      "id": "XH7SCHNWY7",
-      "on": "SNXW0CW0JR"
+      "id": "0S5DW9N4YG",
+      "on": "8DPPAW3D7H"
      }
     ]
    },
    {
-    "id": "KVF0C0CRWM",
-    "text": "The stranger now knows which public list of flaws to look up and that they will stay open for months.",
+    "id": "Q37AFB3SV4",
+    "text": "The attacker texts Tariq as the IT department and says that one approval will stop the messages.",
     "marks": [
      {
-      "id": "G33DF1Z6NT",
-      "on": "VQGDCDEX51"
+      "id": "8RXT69RMJB",
+      "on": "8X2DR2B6RT"
+     }
+    ]
+   },
+   {
+    "id": "0VQRZ0D33D",
+    "text": "Tariq is tired and taps Approve.",
+    "marks": [
+     {
+      "id": "RAQMD1XZX6",
+      "on": "3B4JK95DC1"
+     }
+    ]
+   },
+   {
+    "id": "MY6ZPD1NEW",
+    "text": "The phone confirms the login, and the attacker is inside the account.",
+    "marks": [
+     {
+      "id": "1H3Z4WJY5Y",
+      "on": "068SRWF9GA"
      }
     ]
    }
   ],
   "nodes": [
    {
-    "id": "P1ZEG5AY8F",
+    "id": "WF4G5KZD5C",
     "icon": "attacker",
     "x": 120,
     "y": 120,
     "size": 64,
-    "label": "Friendly stranger",
+    "label": "",
     "text": "",
     "color": "",
     "ann": []
    },
    {
-    "id": "8FE5WHAN5D",
-    "icon": "user",
-    "x": 484,
+    "id": "DSRP7D6VMG",
+    "icon": "webpage",
+    "x": 510,
     "y": 120,
     "size": 64,
-    "label": "Ingrid",
+    "label": "Company login",
+    "text": "Login",
+    "color": "",
+    "ann": [
+     {
+      "id": "H78GWG1ET2",
+      "icon": "vulnerable",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "2VZ2RE26KQ",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "C",
+      "color": ""
+     }
+    ]
+   },
+   {
+    "id": "PDWY5VBHMB",
+    "icon": "user",
+    "x": 120,
+    "y": 318,
+    "size": 64,
+    "label": "Tariq",
     "text": "",
     "color": "",
     "ann": [
      {
-      "id": "7TP7NQX2QW",
+      "id": "HW1EKG73RD",
       "icon": "user-error",
       "size": 28,
       "text": "",
@@ -85,26 +131,58 @@
     ]
    },
    {
-    "id": "4JV7AEP741",
-    "icon": "router",
-    "x": 822,
-    "y": 120,
+    "id": "9EG46P47WG",
+    "icon": "smartphone",
+    "x": 510,
+    "y": 318,
     "size": 64,
-    "label": "Acme's old routers",
+    "label": "Tariq's phone",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "STKSJGTZNY",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
     "text": "",
     "color": "",
     "ann": [
      {
-      "id": "V2ZG6ZPPMP",
-      "icon": "vulnerable",
-      "size": 28,
+      "id": "1A9ZHYVYB4",
+      "icon": "ad-nauseam",
+      "size": 24,
       "text": "",
       "color": ""
      }
-    ]
+    ],
+    "on": "Y7TW23FRHM"
    },
    {
-    "id": "ZND2WDTD4A",
+    "id": "GFPX23H9G8",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Approve?",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "EBARVP1GYV",
+      "icon": "ad-nauseam",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "8DPPAW3D7H"
+   },
+   {
+    "id": "9X0HQCF26Y",
     "icon": "message",
     "x": 0,
     "y": 0,
@@ -114,38 +192,30 @@
     "color": "",
     "ann": [
      {
-      "id": "AW3DY3362N",
+      "id": "KN24Q58N4G",
       "icon": "disguised",
       "size": 24,
       "text": "",
       "color": ""
      }
     ],
-    "on": "C2F0D13H5P"
+    "on": "8X2DR2B6RT"
    },
    {
-    "id": "85K57E7ZYM",
-    "icon": "file",
+    "id": "FVN3EC5Z4S",
+    "icon": "message",
     "x": 0,
     "y": 0,
     "size": 44,
-    "label": "Notes",
+    "label": "Approve",
     "text": "",
     "color": "",
-    "ann": [
-     {
-      "id": "6WE4XNFHAB",
-      "icon": "cia-triangle",
-      "size": 34,
-      "text": "C",
-      "color": ""
-     }
-    ],
-    "on": "SNXW0CW0JR"
+    "ann": [],
+    "on": "3B4JK95DC1"
    },
    {
-    "id": "7ZK8X9C77Z",
-    "icon": "investigate",
+    "id": "DNW3RFTXWE",
+    "icon": "token",
     "x": 0,
     "y": 0,
     "size": 44,
@@ -153,40 +223,54 @@
     "text": "",
     "color": "",
     "ann": [],
-    "on": "VQGDCDEX51"
+    "on": "068SRWF9GA"
    }
   ],
   "edges": [
    {
-    "id": "C2F0D13H5P",
-    "from": "P1ZEG5AY8F",
-    "to": "8FE5WHAN5D",
+    "id": "Y7TW23FRHM",
+    "from": "WF4G5KZD5C",
+    "to": "DSRP7D6VMG",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "SNXW0CW0JR",
-    "from": "8FE5WHAN5D",
-    "to": "P1ZEG5AY8F",
+    "id": "8DPPAW3D7H",
+    "from": "DSRP7D6VMG",
+    "to": "9EG46P47WG",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "VQGDCDEX51",
-    "from": "P1ZEG5AY8F",
-    "to": "4JV7AEP741",
+    "id": "8X2DR2B6RT",
+    "from": "WF4G5KZD5C",
+    "to": "PDWY5VBHMB",
     "both": false,
     "dash": false,
     "corner": false,
-    "color": "",
-    "bend": {
-     "x": 0,
-     "y": 170
-    }
+    "color": ""
+   },
+   {
+    "id": "3B4JK95DC1",
+    "from": "PDWY5VBHMB",
+    "to": "9EG46P47WG",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "068SRWF9GA",
+    "from": "9EG46P47WG",
+    "to": "DSRP7D6VMG",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
    }
   ],
   "containers": [],

@@ -1,72 +1,93 @@
 {
  "format": "vapor-file",
- "seal": "40807454d39b0b1c",
+ "seal": "a93298190ef0f812",
  "diagram": {
   "format": "vapor",
   "version": 1,
-  "id": "WEKY-NDAX",
+  "id": "FQSG-BPHC",
   "parent": null,
   "starter": false,
-  "created": "2026-12-30T17:02:22.124Z",
-  "modified": "2026-12-30T17:02:22.124Z",
+  "created": "2026-12-30T18:24:51.498Z",
+  "modified": "2026-12-30T18:24:51.498Z",
   "edits": 0,
   "browsers": [
-   "Z6GJ"
+   "12Z7"
   ],
-  "title": "31. LDAP Injection",
+  "title": "31. SIM Swapping",
   "author": "",
-  "objective": "Sign in to a company intranet as the administrator.",
+  "objective": "Take over Yara's phone number and empty her bank account.",
   "cia": [
    "C",
-   "I"
+   "I",
+   "A"
   ],
-  "attackType": "CAPEC-136: LDAP Injection",
-  "description": "An attacker wants to get into Acme's intranet as its administrator. The site checks logins by asking the company's LDAP directory for an entry that matches both the username and the password. It builds that question by pasting in whatever was typed. In LDAP, a star is a wildcard that stands for any value. When the attacker types admin and a star, the question becomes \"is there an admin with any password at all?\", and the answer is yes. The attacker is signed in and can read and change internal information, which breaches confidentiality and integrity. The site should replace special characters such as the star with harmless codes before it searches the directory.",
+  "attackType": "MITRE ATT&CK T1451: SIM Card Swap",
+  "description": "An attacker wants the money in Yara's bank account. The bank sends login codes to her phone number, so the attacker goes after the number. A phone company can move a number to a new SIM card in minutes. The attacker has bought Yara's personal details and sounds like her. An employee believes the story and changes Yara's record, which breaches integrity, and her private texts now go to the attacker, which breaches confidentiality. The same happens at the bank, where the new password also keeps Yara out, which breaches availability. A PIN at the phone company makes the swap harder, and login codes from an app do not depend on the number.",
   "steps": [
    {
-    "id": "0XEY2KRK5B",
-    "text": "The attacker enters the username \"admin\" and a single star (*) as the password.",
+    "id": "57PFFD6Q88",
+    "text": "The attacker calls the phone company as Yara, gives her birthday and says that her phone is lost.",
     "marks": [
      {
-      "id": "C92DZ4MG5T",
-      "on": "YDJHY3AVC6"
+      "id": "QHQGT6B59X",
+      "on": "CBPWCPHAT9"
      }
     ]
    },
    {
-    "id": "VNED34WGW2",
-    "text": "The intranet pastes the star into its directory search filter without changing it.",
+    "id": "GJKX28E7G3",
+    "text": "The company moves Yara's number to the SIM card in the attacker's phone.",
     "marks": [
      {
-      "id": "VET3WJHJJK",
-      "on": "H8DXQ7PPP9"
+      "id": "86MEQN0VHZ",
+      "on": "N5MVABXKDZ"
      }
     ]
    },
    {
-    "id": "JC9AA8X8VP",
-    "text": "In LDAP a star matches anything, so the directory reports that the admin entry matches.",
+    "id": "FNWA6CM3B0",
+    "text": "Yara's own phone loses its connection.",
     "marks": [
      {
-      "id": "61WMNB0J62",
-      "on": "R9CV74BT15"
+      "id": "DS5H73GFKX",
+      "on": "18PGYTTADN"
      }
     ]
    },
    {
-    "id": "HRRDEG9BNX",
-    "text": "The intranet signs the attacker in as the administrator.",
+    "id": "5AC7KFVPDP",
+    "text": "The attacker tells the bank that \"Yara\" forgot her password.",
     "marks": [
      {
-      "id": "45PH68JRY7",
-      "on": "YJ5GFNZZG9"
+      "id": "Q5FPX068T9",
+      "on": "F0QQGTEVHW"
+     }
+    ]
+   },
+   {
+    "id": "ATVE34FYC0",
+    "text": "The bank texts a code to Yara's number, and it arrives on the attacker's phone.",
+    "marks": [
+     {
+      "id": "GEWR74D8RM",
+      "on": "HYS90TFVV7"
+     }
+    ]
+   },
+   {
+    "id": "ENZBDGRQKV",
+    "text": "With the code, the attacker sets a new password, which locks Yara out, and sends her money away.",
+    "marks": [
+     {
+      "id": "F4YPBPQ21G",
+      "on": "WT5844DT2D"
      }
     ]
    }
   ],
   "nodes": [
    {
-    "id": "QHKHZ018DE",
+    "id": "JTJ2CBVKPW",
     "icon": "attacker",
     "x": 120,
     "y": 120,
@@ -77,36 +98,24 @@
     "ann": []
    },
    {
-    "id": "R90QW19HHP",
-    "icon": "webpage",
-    "x": 471,
+    "id": "Z3RBYRF4GW",
+    "icon": "building",
+    "x": 510,
     "y": 120,
     "size": 64,
-    "label": "",
-    "text": "Intranet",
-    "color": "",
-    "ann": [
-     {
-      "id": "QA5DQVPA4R",
-      "icon": "vulnerable",
-      "size": 28,
-      "text": "",
-      "color": ""
-     }
-    ]
-   },
-   {
-    "id": "8QEQMEZV19",
-    "icon": "directory",
-    "x": 822,
-    "y": 120,
-    "size": 64,
-    "label": "Employee directory (LDAP)",
+    "label": "Phone company",
     "text": "",
     "color": "",
     "ann": [
      {
-      "id": "CPE3BCAM17",
+      "id": "TS7H13Z3X9",
+      "icon": "user-error",
+      "size": 28,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "QB4SQ07ZPH",
       "icon": "cia-triangle",
       "size": 34,
       "text": "CI",
@@ -115,48 +124,46 @@
     ]
    },
    {
-    "id": "41CNJ29NW2",
-    "icon": "custom-file",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "*",
+    "id": "VY2WG72518",
+    "icon": "smartphone",
+    "x": 848,
+    "y": 120,
+    "size": 64,
+    "label": "Yara's phone",
+    "text": "",
     "color": "",
     "ann": [
      {
-      "id": "CEXC3MP9QS",
-      "icon": "injection",
-      "size": 24,
+      "id": "MT9F65NDM2",
+      "icon": "offline",
+      "size": 28,
       "text": "",
       "color": ""
      }
-    ],
-    "on": "YDJHY3AVC6"
+    ]
    },
    {
-    "id": "GWNB78BPE8",
-    "icon": "custom-file",
-    "x": 0,
-    "y": 0,
-    "size": 44,
+    "id": "WT5844DT2D",
+    "icon": "webpage",
+    "x": 120,
+    "y": 318,
+    "size": 64,
     "label": "",
-    "text": "*",
+    "text": "Bank",
     "color": "",
     "ann": [
      {
-      "id": "HP8ZY42WZH",
-      "icon": "malicious",
-      "size": 24,
-      "text": "",
+      "id": "4JXKYRG4BR",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "CIA",
       "color": ""
      }
-    ],
-    "on": "H8DXQ7PPP9"
+    ]
    },
    {
-    "id": "VZ6MRQ5CT2",
-    "icon": "file",
+    "id": "1RK2E6YYHE",
+    "icon": "message",
     "x": 0,
     "y": 0,
     "size": 44,
@@ -165,18 +172,18 @@
     "color": "",
     "ann": [
      {
-      "id": "7Z0Z99DYHJ",
-      "icon": "pii",
+      "id": "RA1MG6NY83",
+      "icon": "disguised",
       "size": 24,
       "text": "",
       "color": ""
      }
     ],
-    "on": "R9CV74BT15"
+    "on": "CBPWCPHAT9"
    },
    {
-    "id": "ZFCRKP9HH3",
-    "icon": "cookie",
+    "id": "1EV9B2E0WE",
+    "icon": "pii",
     "x": 0,
     "y": 0,
     "size": 44,
@@ -184,41 +191,106 @@
     "text": "",
     "color": "",
     "ann": [],
-    "on": "YJ5GFNZZG9"
+    "on": "CBPWCPHAT9"
+   },
+   {
+    "id": "C0TPE4HF1J",
+    "icon": "smartphone",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "Yara's number",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "N5MVABXKDZ"
+   },
+   {
+    "id": "571DK1RPHE",
+    "icon": "stop",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "18PGYTTADN"
+   },
+   {
+    "id": "Q03A7FWERW",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "New password?",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "F0QQGTEVHW"
+   },
+   {
+    "id": "R58G2XP3B2",
+    "icon": "message",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "TYV8KMFZ8Q",
+      "icon": "token",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "HYS90TFVV7"
    }
   ],
   "edges": [
    {
-    "id": "YDJHY3AVC6",
-    "from": "QHKHZ018DE",
-    "to": "R90QW19HHP",
+    "id": "CBPWCPHAT9",
+    "from": "JTJ2CBVKPW",
+    "to": "Z3RBYRF4GW",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "H8DXQ7PPP9",
-    "from": "R90QW19HHP",
-    "to": "8QEQMEZV19",
+    "id": "N5MVABXKDZ",
+    "from": "Z3RBYRF4GW",
+    "to": "JTJ2CBVKPW",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "R9CV74BT15",
-    "from": "8QEQMEZV19",
-    "to": "R90QW19HHP",
+    "id": "18PGYTTADN",
+    "from": "Z3RBYRF4GW",
+    "to": "VY2WG72518",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "YJ5GFNZZG9",
-    "from": "R90QW19HHP",
-    "to": "QHKHZ018DE",
+    "id": "F0QQGTEVHW",
+    "from": "JTJ2CBVKPW",
+    "to": "WT5844DT2D",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "HYS90TFVV7",
+    "from": "WT5844DT2D",
+    "to": "JTJ2CBVKPW",
     "both": false,
     "dash": false,
     "corner": false,

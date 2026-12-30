@@ -1,91 +1,102 @@
 {
  "format": "vapor-file",
- "seal": "0794bc4792b85a48",
+ "seal": "cbf24713e71b41c2",
  "diagram": {
   "format": "vapor",
   "version": 1,
-  "id": "37QC-1D5N",
+  "id": "4QY6-HFFN",
   "parent": null,
   "starter": false,
-  "created": "2026-12-30T17:02:22.176Z",
-  "modified": "2026-12-30T17:02:22.176Z",
+  "created": "2026-12-30T18:24:29.622Z",
+  "modified": "2026-12-30T18:24:29.622Z",
   "edits": 0,
   "browsers": [
-   "Z6GJ"
+   "4BWB"
   ],
-  "title": "38. DHCP Spoofing",
+  "title": "38. Infected Smart TV",
   "author": "",
-  "objective": "Route an office worker's internet traffic through the attacker's device.",
+  "objective": "Hide criminal traffic behind an ordinary family's internet connection.",
   "cia": [
-   "C"
+   "I"
   ],
-  "attackType": "CAPEC-697: DHCP Spoofing",
-  "description": "An attacker wants to read what people in Acme's office send over the network. When a laptop joins, it asks for settings with a protocol called DHCP and accepts the first answer, with no way to tell who sent it. The attacker hides a tiny computer in a conference room, and it replies faster than the real router. Its settings name itself as both the gateway to the internet and the DNS server. Ivan's laptop now sends everything through it. The device forwards the traffic, so nothing seems broken, but it can read anything that is not encrypted and see which sites Ivan visits. That breaches confidentiality. Office switches can block DHCP answers from every port except the one that leads to the real server.",
+  "attackType": "MITRE ATT&CK T1584.005: Compromise Infrastructure: Botnet",
+  "description": "Attackers want internet connections that nobody suspects, because banks and shops block addresses that are known for crime. The attackers add hidden malware to no-name smart TVs at the factory or on the way to the store. In the background, Emeka's TV obeys them and passes on traffic for anyone who pays. The bank sees Emeka's address, and the police may ask him about crimes that he knows nothing about. His own device works for somebody else, which breaches integrity. In 2025, the FBI warned that home devices were being sold with malware like this. Buying from known brands lowers the risk.",
   "steps": [
    {
-    "id": "13EMK8HW0Y",
-    "text": "The attacker plugs a tiny computer into an empty network jack in a conference room.",
+    "id": "41SE6V5XF0",
+    "text": "The attackers hide malware in cheap smart TVs before the TVs are sold.",
     "marks": [
      {
-      "id": "E1E8AR8SZX",
-      "on": "EJ1HEN9T89"
+      "id": "C513W06Y80",
+      "on": "Y3QKC5MZAZ"
      }
     ]
    },
    {
-    "id": "TNVE4NRAHM",
-    "text": "Ivan's laptop joins the network and asks everyone on it for connection settings.",
+    "id": "NXVPWC88WR",
+    "text": "Emeka buys one and connects it to his home Wi-Fi. It works just as he expects.",
     "marks": [
      {
-      "id": "K6SK19S9QM",
-      "on": "PVQXMK1R9X"
+      "id": "8DYPSQA310",
+      "on": "JCF72AYZ2S"
      }
     ]
    },
    {
-    "id": "HPTPKZFW7J",
-    "text": "The rogue device answers before the real router and names itself as the way to the internet.",
+    "id": "5AD2B4PQRK",
+    "text": "The TV secretly contacts the attackers, who can now control it and thousands of others.",
     "marks": [
      {
-      "id": "RQVY5D6RV7",
-      "on": "33EH69C3X1"
+      "id": "98PYFBHE1J",
+      "on": "GEFAYYZ7JE"
      }
     ]
    },
    {
-    "id": "F0RYCR0HVC",
-    "text": "Ivan's laptop accepts the first answer and sends all of its traffic to the rogue device.",
+    "id": "8YXGRD6NW9",
+    "text": "The attackers rent out the TVs. Another criminal sends stolen bank logins through Emeka's TV and sees the results.",
     "marks": [
      {
-      "id": "TZMWVGPXCY",
-      "on": "NFRVKDY3B8"
+      "id": "MXQP9A131B",
+      "on": "E8TGEWCVHJ"
      }
     ]
    },
    {
-    "id": "C9KW6CX6PP",
-    "text": "The rogue device reads the traffic and passes it on, so everything still works and Ivan notices nothing.",
+    "id": "A3FCYWV05Y",
+    "text": "The bank sees logins from an ordinary home, so they do not look suspicious.",
     "marks": [
      {
-      "id": "KZ8T4FEVHX",
-      "on": "7P9ZHBA88E"
+      "id": "RDR6AT720X",
+      "on": "3W107C17SE"
      }
     ]
    }
   ],
   "nodes": [
    {
-    "id": "G2FQ59PDZ3",
-    "icon": "computer",
+    "id": "SQFR8YGV6Z",
+    "icon": "attacker",
     "x": 120,
-    "y": 230,
+    "y": 120,
     "size": 64,
-    "label": "Ivan's laptop",
+    "label": "",
     "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "CE2H94TDHG",
+    "icon": "webpage",
+    "x": 484,
+    "y": 120,
+    "size": 64,
+    "label": "Online store",
+    "text": "Store",
     "color": "",
     "ann": [
      {
-      "id": "WJHXXQMNAX",
+      "id": "YJRGQV1YQP",
       "icon": "vulnerable",
       "size": 28,
       "text": "",
@@ -94,190 +105,198 @@
     ]
    },
    {
-    "id": "TPS6FNS99K",
-    "icon": "user",
-    "x": 120,
-    "y": 143,
-    "size": 64,
-    "label": "Ivan",
-    "text": "",
-    "color": "",
-    "ann": []
-   },
-   {
-    "id": "28Y4F43JJV",
-    "icon": "router",
-    "x": 484,
+    "id": "NQH9NA4YZ6",
+    "icon": "x-tv",
+    "x": 848,
     "y": 120,
     "size": 64,
-    "label": "Office router",
-    "text": "",
-    "color": "",
-    "ann": []
-   },
-   {
-    "id": "TXBPYMV9W7",
-    "icon": "server",
-    "x": 484,
-    "y": 340,
-    "size": 64,
-    "label": "Rogue DHCP server",
+    "label": "Emeka's smart TV",
     "text": "",
     "color": "",
     "ann": [
      {
-      "id": "WCHCV0G0MG",
-      "icon": "disguised",
+      "id": "B4H4S8ZRHC",
+      "icon": "trojan",
       "size": 28,
       "text": "",
       "color": ""
      },
      {
-      "id": "NNZWTMW5HJ",
+      "id": "NMZRYB0P7V",
       "icon": "cia-triangle",
       "size": 34,
-      "text": "C",
+      "text": "I",
       "color": ""
      }
     ]
    },
    {
-    "id": "Z1BPB117BT",
+    "id": "TDPHVWVZHJ",
     "icon": "attacker",
-    "x": 822,
+    "x": 484,
     "y": 340,
     "size": 64,
-    "label": "",
+    "label": "Other criminal",
     "text": "",
     "color": "",
     "ann": []
    },
    {
-    "id": "RV7WQHAQVJ",
-    "icon": "port",
+    "id": "SW64GHDDQ3",
+    "icon": "webpage",
+    "x": 848,
+    "y": 340,
+    "size": 64,
+    "label": "",
+    "text": "Bank",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "WRD1FBGHCC",
+    "icon": "x-tv",
     "x": 0,
     "y": 0,
     "size": 44,
     "label": "",
-    "text": "",
-    "color": "",
-    "ann": [],
-    "on": "EJ1HEN9T89"
-   },
-   {
-    "id": "KS8W3C8HFD",
-    "icon": "message",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "",
-    "color": "",
-    "ann": [],
-    "on": "PVQXMK1R9X"
-   },
-   {
-    "id": "QB69BRVJBS",
-    "icon": "file",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "DHCP",
     "text": "",
     "color": "",
     "ann": [
      {
-      "id": "WKWKMRV02Y",
+      "id": "EMDX9F9YRR",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "Y3QKC5MZAZ"
+   },
+   {
+    "id": "XC1X7R9SKS",
+    "icon": "x-tv",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "JYMXC8GKQ0",
+      "icon": "trojan",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "JCF72AYZ2S"
+   },
+   {
+    "id": "PWKYYG9225",
+    "icon": "shell",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "G9EK5VSCB7",
+      "icon": "cloaked",
+      "size": 24,
+      "text": "",
+      "color": ""
+     },
+     {
+      "id": "SXMQKQRZER",
+      "icon": "malicious",
+      "size": 24,
+      "text": "",
+      "color": ""
+     }
+    ],
+    "on": "GEFAYYZ7JE"
+   },
+   {
+    "id": "GH99VT23NS",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "E8TGEWCVHJ"
+   },
+   {
+    "id": "8YNNWBPT5Q",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [
+     {
+      "id": "PC9EQZBHF4",
       "icon": "disguised",
       "size": 24,
       "text": "",
       "color": ""
      }
     ],
-    "on": "33EH69C3X1"
-   },
-   {
-    "id": "V2JQ1N9H1R",
-    "icon": "file",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "",
-    "color": "",
-    "ann": [
-     {
-      "id": "ZE9BJJQ4QX",
-      "icon": "monitored",
-      "size": 24,
-      "text": "",
-      "color": ""
-     }
-    ],
-    "on": "NFRVKDY3B8"
-   },
-   {
-    "id": "MZ1DVBDAW0",
-    "icon": "file",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "",
-    "color": "",
-    "ann": [
-     {
-      "id": "W940R0GYZX",
-      "icon": "monitored",
-      "size": 24,
-      "text": "",
-      "color": ""
-     }
-    ],
-    "on": "7P9ZHBA88E"
+    "on": "3W107C17SE"
    }
   ],
   "edges": [
    {
-    "id": "EJ1HEN9T89",
-    "from": "Z1BPB117BT",
-    "to": "TXBPYMV9W7",
+    "id": "Y3QKC5MZAZ",
+    "from": "SQFR8YGV6Z",
+    "to": "CE2H94TDHG",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "PVQXMK1R9X",
-    "from": "G2FQ59PDZ3",
-    "to": "28Y4F43JJV",
+    "id": "JCF72AYZ2S",
+    "from": "CE2H94TDHG",
+    "to": "NQH9NA4YZ6",
     "both": false,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "33EH69C3X1",
-    "from": "TXBPYMV9W7",
-    "to": "G2FQ59PDZ3",
-    "both": false,
+    "id": "GEFAYYZ7JE",
+    "from": "NQH9NA4YZ6",
+    "to": "SQFR8YGV6Z",
+    "both": true,
+    "dash": false,
+    "corner": false,
+    "color": "",
+    "bend": {
+     "x": 0,
+     "y": -130
+    }
+   },
+   {
+    "id": "E8TGEWCVHJ",
+    "from": "TDPHVWVZHJ",
+    "to": "NQH9NA4YZ6",
+    "both": true,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "NFRVKDY3B8",
-    "from": "G2FQ59PDZ3",
-    "to": "TXBPYMV9W7",
-    "both": false,
-    "dash": false,
-    "corner": false,
-    "color": ""
-   },
-   {
-    "id": "7P9ZHBA88E",
-    "from": "TXBPYMV9W7",
-    "to": "28Y4F43JJV",
+    "id": "3W107C17SE",
+    "from": "NQH9NA4YZ6",
+    "to": "SW64GHDDQ3",
     "both": false,
     "dash": false,
     "corner": false,
@@ -286,6 +305,19 @@
   ],
   "containers": [],
   "texts": [],
-  "icons": {}
+  "icons": {
+   "x-tv": {
+    "name": "Smart TV",
+    "cat": "extra",
+    "vb": 24,
+    "strokes": [
+     "M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9",
+     "M16 3l-4 4l-4 -4",
+     "M15 7v13",
+     "M18 15v.01",
+     "M18 12v.01"
+    ]
+   }
+  }
  }
 }

@@ -1,258 +1,255 @@
 {
  "format": "vapor-file",
- "seal": "df584a3cf2eaa799",
+ "seal": "223ab2db32007a17",
  "diagram": {
   "format": "vapor",
   "version": 1,
-  "id": "MKF0-G4TT",
+  "id": "4377-BV3H",
   "parent": null,
   "starter": false,
-  "created": "2026-12-30T17:02:22.342Z",
-  "modified": "2026-12-30T17:02:22.342Z",
+  "created": "2026-12-30T17:54:01.776Z",
+  "modified": "2026-12-30T17:54:01.776Z",
   "edits": 0,
   "browsers": [
-   "Z6GJ"
+   "24D8"
   ],
-  "title": "55. Environment Variable Hijacking",
+  "title": "55. Industrial Controller Tampering",
   "author": "",
-  "objective": "Gain full control of a shared Linux computer.",
+  "objective": "Cut off a town's water months after breaking in.",
   "cia": [
-   "C",
    "I",
    "A"
   ],
-  "attackType": "CAPEC-13: Subverting Environment Variable Values",
-  "description": "Hana has an ordinary account on a shared Linux computer and wants full control. The computer has a small helper that lets any user start a backup, and the helper runs as root, the all-powerful account. It starts the archive tool by its short name, \"tar\", and lets the system look for it in a list of folders. That list, called PATH, comes from whoever starts the helper. Hana puts a program with the same name in her own folder and lists that folder first. The helper runs Hana's program as root, and the program plants a backdoor. Hana can now read, change or delete anything, which breaches confidentiality, integrity and availability. Privileged programs should set PATH themselves and call other programs by their full path.",
+  "attackType": "MITRE ATT&CK T0836: Modify Parameter",
+  "description": "An attacker wants to harm a town and looks for machines that control real equipment. A water plant has connected its pump controller to the internet, and nobody changed the factory password. The attacker gets in on the first day but does not touch anything, because a small problem in spring would be fixed within an hour. Instead, the attacker watches for months and learns when the town needs the most water and what the operator sees on the screen. The false settings and readings breach integrity, and the missing water breaches availability. A controller should never be reachable from the internet. A record of every login would have revealed the visitor.",
   "steps": [
    {
-    "id": "YRJ14GQGKB",
-    "text": "Hana saves a program of her own in a folder and names it \"tar\", like the real archive tool.",
+    "id": "KKYJHJG1H4",
+    "text": "The attacker finds a water plant's pump controller on the internet and logs in with the factory password.",
     "marks": [
      {
-      "id": "EGXG9C2PFM",
-      "on": "10G7QD46TR"
+      "id": "HNN2C5ABZ5",
+      "on": "QKRV99QC2F"
      }
     ]
    },
    {
-    "id": "YHXFHE44XP",
-    "text": "Hana puts that folder first in her search path (PATH) and starts the backup helper.",
+    "id": "ZJEKM2D4YK",
+    "text": "For eight months, the attacker changes nothing and only learns how the plant works.",
     "marks": [
      {
-      "id": "FZ5QTDYKT6",
-      "on": "0JBJA0X47H"
+      "id": "4R57X42ATH",
+      "on": "BF37F0SP3Y"
      }
     ]
    },
    {
-    "id": "A6DJ07ART2",
-    "text": "The helper looks for \"tar\" by name, searches Hana's folder first and picks the fake one.",
+    "id": "5Q3P44G9AB",
+    "text": "On the hottest weekend of the year, the attacker changes the settings so that the pumps stay off.",
     "marks": [
      {
-      "id": "H4DD5NPFGG",
-      "on": "BY6QDHFBHN"
+      "id": "GBSMGVXCVS",
+      "on": "225CNVR3ZW"
      }
     ]
    },
    {
-    "id": "EKS70XG85M",
-    "text": "The fake runs with root privileges and leaves a backdoor that gives Hana control of the computer.",
+    "id": "90Z40ZCDR4",
+    "text": "The controller keeps telling the operator that everything is normal.",
     "marks": [
      {
-      "id": "4S2PCVMJ5V",
-      "on": "196P84AAEB"
+      "id": "FQE5B6QR9X",
+      "on": "TXN7BSVZBR"
+     }
+    ]
+   },
+   {
+    "id": "9HPS16SWNP",
+    "text": "The water tank runs empty, and the town has no water.",
+    "marks": [
+     {
+      "id": "RSVG43SCFQ",
+      "on": "QB0QBZSE3Q"
      }
     ]
    }
   ],
   "nodes": [
    {
-    "id": "JM5DSP59AS",
+    "id": "Y7EQJNVTP1",
     "icon": "attacker",
     "x": 120,
     "y": 120,
     "size": 64,
-    "label": "Hana",
+    "label": "",
     "text": "",
     "color": "",
     "ann": []
    },
    {
-    "id": "JHE3NNXBYB",
-    "icon": "directory",
-    "x": 120,
-    "y": 340,
-    "size": 64,
-    "label": "Hana's folder",
-    "text": "",
-    "color": "",
-    "ann": []
-   },
-   {
-    "id": "KFR20YTHY6",
-    "icon": "software",
+    "id": "BF37F0SP3Y",
+    "icon": "industrial-control-system",
     "x": 510,
     "y": 120,
     "size": 64,
-    "label": "Backup helper (root)",
+    "label": "Pump controller",
     "text": "",
     "color": "",
     "ann": [
      {
-      "id": "DCTAKZ0ZNF",
-      "icon": "vulnerable",
+      "id": "75WGY6NRPY",
+      "icon": "wait",
       "size": 28,
-      "text": "",
-      "color": ""
-     }
-    ]
-   },
-   {
-    "id": "3GQ35HE8BZ",
-    "icon": "computer",
-    "x": 510,
-    "y": 340,
-    "size": 64,
-    "label": "Linux computer",
-    "text": "",
-    "color": "",
-    "ann": [
-     {
-      "id": "6XZKBVEN0C",
-      "icon": "cia-triangle",
-      "size": 34,
-      "text": "CIA",
-      "color": ""
-     }
-    ]
-   },
-   {
-    "id": "CSHH4PSATE",
-    "icon": "custom-file",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "",
-    "text": "tar",
-    "color": "",
-    "ann": [
-     {
-      "id": "KXWBN521GJ",
-      "icon": "disguised",
-      "size": 24,
       "text": "",
       "color": ""
      },
      {
-      "id": "YEVGEEXB7H",
-      "icon": "malicious",
-      "size": 24,
+      "id": "QSYDB2SQQ5",
+      "icon": "vulnerable",
+      "size": 28,
       "text": "",
       "color": ""
+     },
+     {
+      "id": "XH4XZ195AY",
+      "icon": "cia-triangle",
+      "size": 34,
+      "text": "IA",
+      "color": ""
      }
-    ],
-    "on": "10G7QD46TR"
+    ]
    },
    {
-    "id": "VRD5826CTG",
+    "id": "0TY0EPPXYF",
+    "icon": "user",
+    "x": 874,
+    "y": 120,
+    "size": 64,
+    "label": "Plant operator",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "Q7YPCKVE65",
+    "icon": "building",
+    "x": 510,
+    "y": 340,
+    "size": 64,
+    "label": "Town",
+    "text": "",
+    "color": "",
+    "ann": []
+   },
+   {
+    "id": "M2SQ9TF6YM",
+    "icon": "investigate",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "QKRV99QC2F"
+   },
+   {
+    "id": "HBNPT0KGZ8",
+    "icon": "password",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "QKRV99QC2F"
+   },
+   {
+    "id": "B6SF2AJ5D4",
     "icon": "file",
     "x": 0,
     "y": 0,
     "size": 44,
-    "label": "PATH",
+    "label": "Settings",
     "text": "",
     "color": "",
     "ann": [
      {
-      "id": "371B3HJT09",
+      "id": "KAG0QWXNY2",
       "icon": "corrupted",
       "size": 24,
       "text": "",
       "color": ""
      }
     ],
-    "on": "0JBJA0X47H"
+    "on": "225CNVR3ZW"
    },
    {
-    "id": "RZ7Z8V2AGG",
-    "icon": "custom-file",
+    "id": "DE6ZQJGT54",
+    "icon": "message",
     "x": 0,
     "y": 0,
     "size": 44,
-    "label": "",
-    "text": "tar",
-    "color": "",
-    "ann": [
-     {
-      "id": "B6TP57EHWP",
-      "icon": "disguised",
-      "size": 24,
-      "text": "",
-      "color": ""
-     },
-     {
-      "id": "FNEZKHACHH",
-      "icon": "malicious",
-      "size": 24,
-      "text": "",
-      "color": ""
-     }
-    ],
-    "on": "BY6QDHFBHN"
-   },
-   {
-    "id": "5SM3P91JCC",
-    "icon": "shell",
-    "x": 0,
-    "y": 0,
-    "size": 44,
-    "label": "root",
+    "label": "Normal",
     "text": "",
     "color": "",
     "ann": [
      {
-      "id": "VZHJXX4A0G",
+      "id": "4YFM681FBA",
       "icon": "disguised",
       "size": 24,
       "text": "",
       "color": ""
      }
     ],
-    "on": "196P84AAEB"
+    "on": "TXN7BSVZBR"
+   },
+   {
+    "id": "7M0D1KT4WM",
+    "icon": "stop",
+    "x": 0,
+    "y": 0,
+    "size": 44,
+    "label": "",
+    "text": "",
+    "color": "",
+    "ann": [],
+    "on": "QB0QBZSE3Q"
    }
   ],
   "edges": [
    {
-    "id": "10G7QD46TR",
-    "from": "JM5DSP59AS",
-    "to": "JHE3NNXBYB",
-    "both": false,
-    "dash": false,
-    "corner": false,
-    "color": ""
-   },
-   {
-    "id": "0JBJA0X47H",
-    "from": "JM5DSP59AS",
-    "to": "KFR20YTHY6",
-    "both": false,
-    "dash": false,
-    "corner": false,
-    "color": ""
-   },
-   {
-    "id": "BY6QDHFBHN",
-    "from": "JHE3NNXBYB",
-    "to": "KFR20YTHY6",
+    "id": "QKRV99QC2F",
+    "from": "Y7EQJNVTP1",
+    "to": "BF37F0SP3Y",
     "both": true,
     "dash": false,
     "corner": false,
     "color": ""
    },
    {
-    "id": "196P84AAEB",
-    "from": "KFR20YTHY6",
-    "to": "3GQ35HE8BZ",
+    "id": "225CNVR3ZW",
+    "from": "Y7EQJNVTP1",
+    "to": "BF37F0SP3Y",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "TXN7BSVZBR",
+    "from": "BF37F0SP3Y",
+    "to": "0TY0EPPXYF",
+    "both": false,
+    "dash": false,
+    "corner": false,
+    "color": ""
+   },
+   {
+    "id": "QB0QBZSE3Q",
+    "from": "BF37F0SP3Y",
+    "to": "Q7YPCKVE65",
     "both": false,
     "dash": false,
     "corner": false,
