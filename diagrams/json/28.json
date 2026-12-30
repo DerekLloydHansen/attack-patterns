@@ -1,6 +1,6 @@
 {
  "format": "vapor-file",
- "seal": "35ebaeed4582f451",
+ "seal": "92b491584b6247b7",
  "diagram": {
   "format": "vapor",
   "version": 1,
@@ -8,7 +8,7 @@
   "parent": null,
   "starter": false,
   "created": "2026-12-30T17:54:12.198Z",
-  "modified": "2026-12-30T17:54:12.198Z",
+  "modified": "2026-12-30T22:11:36.914Z",
   "edits": 0,
   "browsers": [
    "WTB7"
@@ -108,7 +108,9 @@
       "icon": "trojan",
       "size": 28,
       "text": "",
-      "color": ""
+      "color": "",
+      "dx": 51,
+      "dy": 21
      },
      {
       "id": "CFWSANM4DG",

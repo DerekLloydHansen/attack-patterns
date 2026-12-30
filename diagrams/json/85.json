@@ -1,6 +1,6 @@
 {
  "format": "vapor-file",
- "seal": "0aa8c0077115de9f",
+ "seal": "4087b04ee68318e7",
  "diagram": {
   "format": "vapor",
   "version": 1,
@@ -8,7 +8,7 @@
   "parent": null,
   "starter": false,
   "created": "2026-12-30T17:02:32.357Z",
-  "modified": "2026-12-30T17:02:32.357Z",
+  "modified": "2026-12-30T22:11:38.529Z",
   "edits": 0,
   "browsers": [
    "686Y"
@@ -118,7 +118,9 @@
       "icon": "trojan",
       "size": 28,
       "text": "",
-      "color": ""
+      "color": "",
+      "dx": 51,
+      "dy": 21
      }
     ]
    },

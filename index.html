@@ -11251,6 +11251,7 @@ const DIAGRAMS=[
 {"w":844,"h":372,"o":"Read the login codes that a bank sends by text message.","c":"C","t":"CAPEC-617: Cellular Rogue Base Station","s":["The attacker parks near Freya and switches on a fake cell tower with a very strong signal.","Freya's phone connects to the strongest tower and gives it the permanent ID of its SIM card.","The fake tower says that 4G is not available, so the phone falls back to 2G, where encryption can be switched off.","Freya's bank sends her a login code by text message, and the fake tower receives it from the real network.","The attacker reads the code before the message is passed on to Freya."],"d":"An attacker already has Freya's bank password and needs the code that the bank sends to her phone. Phones connect to the tower with the strongest signal. The attacker brings a small transmitter that pretends to be a tower and is louder than the real ones, so Freya's phone switches to it. The fake tower claims that only the old 2G network is available, where a phone never checks whether a tower is genuine. It turns encryption off and passes messages along, so Freya notices nothing. When the bank's code arrives, the attacker reads it, which breaches confidentiality. Turning off 2G on the phone, and using an app or a security key for login codes, prevents this."}
 ];
 // The VAPOR app opens a diagram file from this site when its address is given in ?open=
+const DG_VER='?v=20261230-3'; // change this whenever files in diagrams/ change, so that browsers fetch the new ones
 const VAPOR_OPEN='https://dereklloydhansen.github.io/VAPOR/?open=/attack-pattern-lab/diagrams/json/';
 const CIA_NAMES={C:'Confidentiality',I:'Integrity',A:'Availability'};
 // diagrams that were opened, by attack id; looking at one completes it
@@ -11283,7 +11284,7 @@ function renderDiagrams(){
   document.getElementById('dg-clear').classList.toggle('vis',has);
   document.getElementById('dg-nores').hidden=dgList.length>0; grid.hidden=!dgList.length; grid.innerHTML='';
   dgList.forEach(i=>{ const d=DEMOS[i], g=DIAGRAMS[i], c=document.createElement('div'); c.className='card dg-card'; c.tabIndex=0; c.setAttribute('role','button'); c.setAttribute('aria-label',`Open diagram ${i+1}: ${d.title}`);
-    c.innerHTML=`<div class="dg-thumb"><img src="diagrams/svg/${i+1}.svg" width="${g.w}" height="${g.h}" loading="lazy" alt=""></div><div class="dg-txt"><div class="card-capec">Attack #${i+1} Diagram</div><div class="card-name">${d.title}</div><div class="card-desc">${poEsc(g.o)}</div><div class="card-ft"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span><div class="diff-dots">${[1,2,3].map(n=>`<div class="d-dot${n<=d.difficulty?' on':''}"></div>`).join('')}</div></div></div>`;
+    c.innerHTML=`<div class="dg-thumb"><img src="diagrams/svg/${i+1}.svg${DG_VER}" width="${g.w}" height="${g.h}" loading="lazy" alt=""></div><div class="dg-txt"><div class="card-capec">Attack #${i+1} Diagram</div><div class="card-name">${d.title}</div><div class="card-desc">${poEsc(g.o)}</div><div class="card-ft"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span><div class="diff-dots">${[1,2,3].map(n=>`<div class="d-dot${n<=d.difficulty?' on':''}"></div>`).join('')}</div></div></div>`;
     c.addEventListener('click',()=>dgOpen(i)); c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); dgOpen(i); } });
     grid.appendChild(c); });
 }
@@ -11293,11 +11294,11 @@ function dgOpen(i){
   document.getElementById('dg-title').textContent=d.title;
   document.getElementById('dg-title').insertAdjacentHTML('afterbegin','<span class="m-ico">'+attackIcon(d.id,d.catColor)+'</span>');
   document.getElementById('dg-body').innerHTML=`<dl class="dg-facts"><dt>Objective</dt><dd>${poEsc(g.o)}</dd><dt>CIA violation${cia.length>1?'s':''}</dt><dd>${cia.join(', ')}</dd><dt>Attack type</dt><dd>${poEsc(g.t)}</dd></dl>
-    <a class="dg-pic" href="diagrams/svg/${n}.svg" target="_blank" rel="noopener" title="Open the diagram full size"><img src="diagrams/svg/${n}.svg" width="${g.w}" height="${g.h}" alt="Diagram of attack ${n}, ${d.title}. The numbered steps are described below."></a>
+    <a class="dg-pic" href="diagrams/svg/${n}.svg${DG_VER}" target="_blank" rel="noopener" title="Open the diagram full size"><img src="diagrams/svg/${n}.svg${DG_VER}" width="${g.w}" height="${g.h}" alt="Diagram of attack ${n}, ${d.title}. The numbered steps are described below."></a>
     <a class="count-pill dg-tool" id="dg-vapor" href="${VAPOR_OPEN}${n}.json" target="_blank" rel="noopener">Open this diagram in VAPOR ↗</a>
     <div><h3>Steps</h3><ol>${g.s.map(s=>'<li>'+poEsc(s)+'</li>').join('')}</ol></div><div><h3>Description</h3><p>${poEsc(g.d)}</p></div>`;
   const file=n+' '+d.title.replace(/[^\w ()-]+/g,'').replace(/ +/g,' ');
-  for(const k of ['pdf','json']){ const a=document.getElementById('dg-'+k); a.href=`diagrams/${k}/${n}.${k}`; a.download=file+'.'+k; }
+  for(const k of ['pdf','json']){ const a=document.getElementById('dg-'+k); a.href=`diagrams/${k}/${n}.${k}${DG_VER}`; a.download=file+'.'+k; }
   // Previous and Next follow the Diagrams tab's list. Opened from anywhere else, one Done button goes back there.
   const at=dgList.indexOf(i), solo=curTab!=='diagrams', pv=document.getElementById('dg-prev'), nx=document.getElementById('dg-next');
   pv.hidden=solo; pv.disabled=at<=0; nx.textContent=solo?'✓ Done':'Next →'; nx.disabled=!solo&&at>=dgList.length-1;

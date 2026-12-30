@@ -1,6 +1,6 @@
 {
  "format": "vapor-file",
- "seal": "cbf24713e71b41c2",
+ "seal": "d75464e4d36e1aa3",
  "diagram": {
   "format": "vapor",
   "version": 1,
@@ -8,7 +8,7 @@
   "parent": null,
   "starter": false,
   "created": "2026-12-30T18:24:29.622Z",
-  "modified": "2026-12-30T18:24:29.622Z",
+  "modified": "2026-12-30T22:11:37.247Z",
   "edits": 0,
   "browsers": [
    "4BWB"
@@ -119,7 +119,9 @@
       "icon": "trojan",
       "size": 28,
       "text": "",
-      "color": ""
+      "color": "",
+      "dx": 51,
+      "dy": 21
      },
      {
       "id": "NMZRYB0P7V",

@@ -1,6 +1,6 @@
 {
  "format": "vapor-file",
- "seal": "fd8f2835b92d32e0",
+ "seal": "9b32348c12f97cff",
  "diagram": {
   "format": "vapor",
   "version": 1,
@@ -8,7 +8,7 @@
   "parent": null,
   "starter": false,
   "created": "2026-12-30T17:02:22.599Z",
-  "modified": "2026-12-30T17:02:22.599Z",
+  "modified": "2026-12-30T22:11:38.553Z",
   "edits": 0,
   "browsers": [
    "Z6GJ"
@@ -121,7 +121,9 @@
       "icon": "trojan",
       "size": 28,
       "text": "",
-      "color": ""
+      "color": "",
+      "dx": 51,
+      "dy": 21
      },
      {
       "id": "8DTRJCSA7V",
