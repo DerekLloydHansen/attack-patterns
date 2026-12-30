@@ -2093,6 +2093,74 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
 #dg-vapor{align-self:flex-start;margin-top:-4px}
 #dg-ovr .btn-p{background:#1d4ed8}
 @media(max-width:480px){#dg-ovr .m-top{padding:18px 16px 0}.dg-body{padding:14px 16px 6px}.dg-facts{grid-template-columns:minmax(0,1fr);gap:0}.dg-facts dd{margin-bottom:8px}.dg-pic{padding:6px}.dg-links{width:100%}}
+/* ===== Attacks tab: skill tree ===== */
+.tr-intro{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+.tr-intro p{font-size:.92rem;line-height:1.55;color:var(--fg2);flex:1 1 340px}
+#tr-board{color:#e8e4ff;border-radius:var(--r);padding:18px 16px 22px;
+  background:radial-gradient(ellipse at 50% 50%,#2c2166 0%,transparent 70%),#141030}
+.tr-cats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px}
+.tr-cat{display:inline-flex;align-items:center;gap:7px;font-family:var(--fd);font-size:12.5px;font-weight:600;color:#e8e4ff;background:rgba(255,255,255,.07);border:1.5px solid transparent;border-radius:100px;padding:4px 11px 4px 8px;cursor:pointer}
+.tr-cat:hover,.tr-cat:focus-visible{border-color:#8f86cf;outline:none}
+.tr-cat.on{border-color:#fff;background:rgba(255,255,255,.16)}
+.tr-cat i{width:13px;height:14px;background:var(--cf);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.tr-cat small{font-size:11.5px;color:#bdb6ea;font-variant-numeric:tabular-nums}
+.tr-cat,.hx{--cf:color-mix(in srgb,var(--c) 82%,#fff)}
+#tr-map{position:relative;margin:0 auto}
+.tr-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tr-lines line{stroke-width:9;stroke-linecap:butt}
+.hx{position:absolute;border:none;background:none;padding:0;cursor:pointer;color:#17123a;font-family:var(--fd);transition:transform .16s ease,opacity .2s;outline:none;-webkit-tap-highlight-color:transparent}
+.hx>svg.hxs{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* washed out until all three parts are done, then the full dark color */
+.hx polygon,.tr-key svg polygon{fill:color-mix(in srgb,var(--c) 36%,#eceaf6);stroke:color-mix(in srgb,var(--c) 55%,#eceaf6);stroke-width:3;stroke-linejoin:round}
+.hx.all polygon,.tr-key svg.all polygon{fill:color-mix(in srgb,var(--c) 80%,#000);stroke:var(--cf)}
+.hx.all{color:#fff}
+.hx.nxt polygon{stroke:#ffc400;stroke-width:9}
+.hx.nxt{z-index:1}
+.hx.nxt>svg.hxs{filter:drop-shadow(0 0 6px rgba(255,196,0,.8))}
+.hx:hover,.hx:focus-visible{transform:scale(1.13);z-index:2}
+.hx:focus-visible polygon{stroke:#fff;stroke-width:8}
+#tr-map.pick .hx:not(.in),#tr-map.pick line:not(.in){opacity:.2}
+.hx-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:5%;padding-bottom:9%;font-weight:800;line-height:1}
+.hx-in .aico{width:32%;height:auto}
+.hx-p{display:flex;gap:3px}
+.hx-p i{width:.42em;height:.42em;min-width:5px;min-height:5px;border-radius:50%;box-shadow:inset 0 0 0 1.3px currentColor}
+.hx-p i.y{background:currentColor}
+.tr-hub{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.tr-hub b{display:block;font-size:3.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.tr-hub span{font-size:.95rem;font-weight:600;color:#c9c4ee}
+.tr-cup{position:absolute;display:flex;align-items:center;justify-content:center;opacity:.35;filter:grayscale(1)}
+.tr-cup.won{opacity:1;filter:none}
+.tr-key{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;font-size:12.5px;font-weight:600;color:#c9c4ee;margin-top:18px}
+.tr-key>span{display:inline-flex;align-items:center;gap:7px}
+.tr-key .hx-p i{width:8px;height:8px}
+.tr-key svg{width:19px;height:22px;--c:#2563eb}
+.tr-key svg+svg{margin-left:-3px}
+.tr-key u{width:14px;height:14px;border-radius:4px;border:3px solid #ffc400}
+/* one attack: its three parts */
+#hub-ovr .modal{max-width:520px}
+.hub-tip{margin:14px 24px 0;font-size:.88rem;line-height:1.5;color:var(--fg2)}
+.hub-tip button{font:inherit;font-weight:700;color:var(--acc);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.hub-tag{font-size:.94rem;line-height:1.55;color:var(--fg2);padding:10px 24px 0}
+.hub-meta{display:flex;align-items:center;gap:12px;padding:12px 24px 0}
+.hub-list{display:flex;flex-direction:column;gap:10px;padding:18px 24px 6px}
+.hub-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font-family:var(--fd);color:var(--fg);background:var(--surface);border:1.5px solid var(--bdr);border-radius:var(--rs);padding:13px 16px;cursor:pointer;transition:border-color .15s}
+.hub-row:hover,.hub-row:focus-visible{border-color:var(--acc);outline:none}
+.hub-row.ok{background:var(--green-s)}
+.hub-row div{flex:1;min-width:0}
+.hub-row strong{display:block;font-size:1.02rem;line-height:1.3}
+.hub-row span{font-size:.84rem;color:var(--fg2);line-height:1.4}
+.hub-row em{font-style:normal;font-size:18px;color:var(--fgm)}
+.ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--fgm);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;font-style:normal;color:#fff}
+.ok>.ck{background:#047857;border-color:#047857}
+.hub-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 24px 24px}
+.hub-ft p{font-size:.88rem;font-weight:600;color:var(--fg2)}
+/* links between an attack's demo, diagram and pass-off */
+.trail{display:flex;gap:6px;flex-wrap:wrap;padding:14px 24px 0}
+.trail button{display:inline-flex;align-items:center;gap:7px;font-family:var(--fd);font-size:13px;font-weight:700;padding:5px 13px 5px 6px;border-radius:100px;border:1.5px solid var(--bdr);background:var(--surface);color:var(--fg2);cursor:pointer}
+.trail button:hover,.trail button:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.trail button[aria-current]{background:var(--sf2);border-color:var(--fg2);color:var(--fg);cursor:default}
+.trail .ck{width:19px;height:19px;font-size:11px}
+@media(max-width:480px){.tabs{gap:0}.tab-btn{padding:9px 7px}.tab-ico{display:none}#hub-ovr .m-top{padding:18px 16px 0}#tr-board{padding:16px 8px 20px;margin-inline:-6px}.trail{padding:12px 16px 0}.hub-tag{padding:10px 16px 0}.hub-tip{margin:12px 16px 0}.hub-meta{padding:12px 16px 0}.hub-list{padding:16px 16px 4px}.hub-ft{padding:12px 16px 20px}}
 </style>
 </head>
 <body>
@@ -2108,7 +2176,7 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
 
 <!-- CARDS -->
 <main>
-  <nav class="tabs" role="tablist" aria-label="Sections"><button class="tab-btn on" data-tab="demos" role="tab" aria-selected="true"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 0" /> <path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10" /> <path d="M12 16l0 4" /> <path d="M9 20l6 0" /> <path d="M8 12l3 -3l2 2l3 -3" /></svg>Demos</button><button class="tab-btn" data-tab="passoffs" role="tab" aria-selected="false"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /> <path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" /> <path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" /></svg>Pass-offs</button><button class="tab-btn" data-tab="diagrams" role="tab" aria-selected="false"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6v6h-6z" /> <path d="M15 13h6v6h-6z" /> <path d="M9 8h9v5" /> <path d="M15.5 10.5l2.5 2.5l2.5 -2.5" /></svg>Diagrams</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Sections"><button class="tab-btn" data-tab="attacks" role="tab" aria-selected="false"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l4 2.3v4.6l-4 2.3l-4-2.3v-4.6z"/><path d="M7 12.3l4 2.3v4.6l-4 2.3l-4-2.3v-4.6z"/><path d="M17 12.3l4 2.3v4.6l-4 2.3l-4-2.3v-4.6z"/></svg>Attacks</button><button class="tab-btn on" data-tab="demos" role="tab" aria-selected="true"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 0" /> <path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10" /> <path d="M12 16l0 4" /> <path d="M9 20l6 0" /> <path d="M8 12l3 -3l2 2l3 -3" /></svg>Demos</button><button class="tab-btn" data-tab="diagrams" role="tab" aria-selected="false"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6v6h-6z" /> <path d="M15 13h6v6h-6z" /> <path d="M9 8h9v5" /> <path d="M15.5 10.5l2.5 2.5l2.5 -2.5" /></svg>Diagrams</button><button class="tab-btn" data-tab="passoffs" role="tab" aria-selected="false"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /> <path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" /> <path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" /></svg>Pass-offs</button></nav>
   <div id="demo-view">
   <div class="filter-bar">
     <div class="search-row">
@@ -2138,6 +2206,17 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
     <p>No patterns match your filters.<br>Try a different search or clear the filters.</p>
   </div>
   </div>
+  <section id="tr-view" hidden>
+    <div class="tr-intro">
+      <p>Pick an attack, then finish its demo, diagram and pass-off. Gold suggests where to go next, but you can choose any attack.</p>
+      <span class="count-pill" id="tr-prog"></span>
+    </div>
+    <div id="tr-board">
+      <div class="tr-cats" id="tr-cats"></div>
+      <div id="tr-map"></div>
+      <div class="tr-key"><span><u></u>Suggested next</span><span><span class="hx-p" aria-hidden="true"><i class="y"></i><i></i><i></i></span>demo, diagram, pass-off progress</span><span><svg viewBox="0 0 100 115.47" aria-hidden="true"><polygon points="50,3 97.4,30.4 97.4,85.1 50,112.5 2.6,85.1 2.6,30.4"/></svg><svg class="all" viewBox="0 0 100 115.47" aria-hidden="true"><polygon points="50,3 97.4,30.4 97.4,85.1 50,112.5 2.6,85.1 2.6,30.4"/></svg>Darker color when all three are done</span></div>
+    </div>
+  </section>
   <section id="po-view" hidden>
     <div class="filter-bar">
       <div class="search-row">
@@ -2207,6 +2286,7 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
       </div>
       <button class="close-btn" id="close-btn" aria-label="Close demo">✕</button>
     </div>
+    <div class="trail" id="trail-demo"></div>
     <div class="pips" id="pips"></div>
     <div class="viz" id="viz"></div>
     <div class="s-txt">
@@ -2221,10 +2301,19 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
   </div>
 </div>
 
+<!-- ONE ATTACK (from the skill tree) -->
+<div class="ovr" id="hub-ovr" role="dialog" aria-modal="true" aria-labelledby="hub-title">
+  <div class="modal" id="hub-modal">
+    <div class="m-top"><div class="m-meta"><div class="m-badge" id="hub-num"></div><div class="m-title" id="hub-title"></div></div><button class="close-btn" id="hub-close" aria-label="Back to the skill tree">✕</button></div>
+    <div id="hub-body"></div>
+  </div>
+</div>
+
 <!-- PASS-OFF MODAL -->
 <div class="ovr" id="po-ovr" role="dialog" aria-modal="true" aria-labelledby="po-title">
   <div class="modal" id="po-modal">
     <div class="m-top"><div class="m-meta"><div class="po-kicker" id="po-kicker"></div><div class="m-title" id="po-title"></div></div><button class="close-btn" id="po-close" aria-label="Close pass-off">✕</button></div>
+    <div class="trail" id="trail-passoff"></div>
     <div class="po-steps" id="po-steps"></div>
     <div class="po-body" id="po-body"></div>
     <div class="po-foot"><button class="btn-link" id="po-demo">📖 Review the demo</button><div style="display:flex;gap:8px"><button class="btn btn-s" id="po-back">← Back</button><button class="btn btn-p" id="po-next">Next →</button></div></div>
@@ -2235,8 +2324,9 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
 <div class="ovr" id="dg-ovr" role="dialog" aria-modal="true" aria-labelledby="dg-title">
   <div class="modal" id="dg-modal">
     <div class="m-top"><div class="m-meta"><div class="m-badge" id="dg-num"></div><div class="m-title" id="dg-title"></div></div><button class="close-btn" id="dg-close" aria-label="Close diagram">✕</button></div>
+    <div class="trail" id="trail-diagram"></div>
     <div class="dg-body" id="dg-body"></div>
-    <div class="po-foot"><div class="dg-links"><button class="btn-link" id="dg-demo">📖 Open the demo</button><a class="btn-link" id="dg-pdf">Download PDF</a><a class="btn-link" id="dg-json">Download JSON</a></div><div style="display:flex;gap:8px"><button class="btn btn-s" id="dg-prev">← Previous</button><button class="btn btn-p" id="dg-next">Next →</button></div></div>
+    <div class="po-foot"><div class="dg-links"><a class="btn-link" id="dg-pdf">Download PDF</a><a class="btn-link" id="dg-json">Download JSON</a></div><div style="display:flex;gap:8px"><button class="btn btn-s" id="dg-prev">← Previous</button><button class="btn btn-p" id="dg-next">Next →</button></div></div>
   </div>
 </div>
 
@@ -10474,6 +10564,7 @@ function openDemo(idx){
   document.getElementById('m-title').textContent = d.title;
   document.getElementById('m-title').insertAdjacentHTML('afterbegin','<span class="m-ico">'+attackIcon(d.id,d.catColor)+'</span>');
   renderRefs(d);
+  renderTrail('demo',idx);
   renderStep();
   const ovr = document.getElementById('ovr');
   ovr.classList.add('open');
@@ -10485,6 +10576,8 @@ function closeDemo(){
   clearTimers(); renderTok++;
   document.getElementById('ovr').classList.remove('open');
   document.getElementById('viz').innerHTML = '';
+  const i = curDemo; curDemo = -1;
+  if(i>=0) backToHub(i);
 }
 
 // ─── RENDER STEP ────────────────────────────────────────────────
@@ -11010,12 +11103,13 @@ function poOpen(i){ poCur=i; poFailed=false; poNextOrder=null;
   const sv=poState[PASSOFFS[i].id], nq=PASSOFFS[i].quiz.length;
   if(sv&&!poDone.has(PASSOFFS[i].id)&&Array.isArray(sv.order)&&sv.order.length===nq&&sv.stage>=0&&sv.stage<=nq){ poStage=sv.stage; poAttempt=sv.attempt||1; poOrder=sv.order; }
   else { poStage=0; poAttempt=1; poShuffle(); } document.getElementById('po-ovr').classList.add('open'); poRender(); document.getElementById('po-close').focus(); }
-function poClose(){ clearTimers(); document.getElementById('po-ovr').classList.remove('open'); poCur=-1; renderPassoffs(); }
+function poClose(){ clearTimers(); document.getElementById('po-ovr').classList.remove('open'); const i=poNum(PASSOFFS[poCur])-1; poCur=-1; renderPassoffs(); backToHub(i); }
 function poRender(){
   clearTimers();
   const P=PASSOFFS[poCur]; const body=document.getElementById('po-body');
   document.getElementById('po-title').textContent=P.title; { const dd=DEMOS.find(x=>x.id===P.demo); if(dd) document.getElementById('po-title').insertAdjacentHTML('afterbegin','<span class="m-ico">'+attackIcon(dd.id,dd.catColor)+'</span>'); }
   document.getElementById('po-kicker').textContent='Attack #'+poNum(P)+' Pass-off'+(poStage<3?' · Quiz attempt '+poAttempt:'');
+  renderTrail('passoff',poNum(P)-1);
   const labels=['Q1','Q2','Q3','Hands-on'];
   document.getElementById('po-steps').innerHTML=labels.map((l,k)=>`<span class="po-step${k<poStage?' ok':''}${k===poStage?' on':''}">${k<poStage?'✓ ':''}${l}</span>`).join('');
   const nxt=document.getElementById('po-next'); nxt.disabled=true; nxt.textContent='Next →';
@@ -11040,7 +11134,7 @@ function poRender(){
     nxt.textContent='Finish';
     const fb=document.getElementById('po-fb');
     const say=(ok,msg)=>{ fb.hidden=false; fb.className='po-fb '+(ok?'right':'wrong'); fb.innerHTML=msg; };
-    const pass=msg=>{ say(true,'🎉 <strong>Passed!</strong> '+msg); if(!poDone.has(P.id)){ poDone.add(P.id); poSave(); } poForget(P.id); nxt.disabled=false; document.getElementById('po-steps').lastElementChild.className='po-step ok'; document.getElementById('po-steps').lastElementChild.textContent='✓ Hands-on'; renderPassoffs(); };
+    const pass=msg=>{ say(true,'🎉 <strong>Passed!</strong> '+msg); if(!poDone.has(P.id)){ poDone.add(P.id); poSave(); renderTrail('passoff',poNum(P)-1); } poForget(P.id); nxt.disabled=false; document.getElementById('po-steps').lastElementChild.className='po-step ok'; document.getElementById('po-steps').lastElementChild.textContent='✓ Hands-on'; renderPassoffs(); };
     body.querySelectorAll('.po-hands input:not([type]), .po-hands input[type=text], .po-hands textarea').forEach(i=>{
       i.setAttribute('autocorrect','off'); i.setAttribute('autocapitalize','off'); i.setAttribute('autocomplete','off'); i.spellcheck=false;
       i.addEventListener('input',()=>poPlainify(i),true);
@@ -11159,6 +11253,10 @@ const DIAGRAMS=[
 // The VAPOR app opens a diagram file from this site when its address is given in ?open=
 const VAPOR_OPEN='https://dereklloydhansen.github.io/VAPOR/?open=/attack-pattern-lab/diagrams/json/';
 const CIA_NAMES={C:'Confidentiality',I:'Integrity',A:'Availability'};
+// diagrams that were opened, by attack id; looking at one completes it
+let dgSeen=new Set();
+try{ dgSeen=new Set(JSON.parse(localStorage.getItem('apl_diagrams')||'[]')); }catch(e){}
+function dgSeenSave(){ try{ localStorage.setItem('apl_diagrams',JSON.stringify([...dgSeen])); }catch(e){} }
 let dgCats=new Set(), dgDiffs=new Set(), dgQ='', dgCur=-1, dgList=[];
 function dgBuildFilters(){
   const ce=document.getElementById('dg-cat-pills'), de=document.getElementById('dg-diff-pills');
@@ -11200,26 +11298,108 @@ function dgOpen(i){
     <div><h3>Steps</h3><ol>${g.s.map(s=>'<li>'+poEsc(s)+'</li>').join('')}</ol></div><div><h3>Description</h3><p>${poEsc(g.d)}</p></div>`;
   const file=n+' '+d.title.replace(/[^\w ()-]+/g,'').replace(/ +/g,' ');
   for(const k of ['pdf','json']){ const a=document.getElementById('dg-'+k); a.href=`diagrams/${k}/${n}.${k}`; a.download=file+'.'+k; }
-  const at=dgList.indexOf(i); document.getElementById('dg-prev').disabled=at<=0; document.getElementById('dg-next').disabled=at>=dgList.length-1;
+  // Previous and Next follow the Diagrams tab's list. Opened from anywhere else, one Done button goes back there.
+  const at=dgList.indexOf(i), solo=curTab!=='diagrams', pv=document.getElementById('dg-prev'), nx=document.getElementById('dg-next');
+  pv.hidden=solo; pv.disabled=at<=0; nx.textContent=solo?'✓ Done':'Next →'; nx.disabled=!solo&&at>=dgList.length-1;
+  dgSeen.add(d.id); dgSeenSave(); renderTrail('diagram',i);
   document.getElementById('dg-ovr').classList.add('open'); document.getElementById('dg-modal').scrollTop=0;
 }
-function dgClose(){ document.getElementById('dg-ovr').classList.remove('open'); const i=dgCur; dgCur=-1; const c=document.getElementById('dg-grid').children[dgList.indexOf(i)]; if(c) c.focus(); }
+function dgClose(){ document.getElementById('dg-ovr').classList.remove('open'); const i=dgCur; dgCur=-1; const c=document.getElementById('dg-grid').children[dgList.indexOf(i)]; if(c) c.focus(); backToHub(i); }
 function dgStep(k){ const i=dgList[dgList.indexOf(dgCur)+k]; if(i!==undefined) dgOpen(i); }
 document.getElementById('dg-close').addEventListener('click',dgClose);
 document.getElementById('dg-prev').addEventListener('click',()=>dgStep(-1));
-document.getElementById('dg-next').addEventListener('click',()=>dgStep(1));
-document.getElementById('dg-demo').addEventListener('click',()=>{ const i=dgCur; dgClose(); showTab('demos'); openDemo(i); });
+document.getElementById('dg-next').addEventListener('click',()=>{ if(curTab==='diagrams') dgStep(1); else dgClose(); });
 document.getElementById('dg-ovr').addEventListener('click',e=>{ if(e.target===e.currentTarget) dgClose(); });
-document.addEventListener('keydown',e=>{ if(dgCur<0) return; if(e.key==='Escape') dgClose(); else if(e.key==='ArrowRight') dgStep(1); else if(e.key==='ArrowLeft') dgStep(-1); });
+document.addEventListener('keydown',e=>{ if(dgCur<0) return; if(e.key==='Escape') dgClose(); else if(curTab!=='diagrams') return; else if(e.key==='ArrowRight') dgStep(1); else if(e.key==='ArrowLeft') dgStep(-1); });
 dgBuildFilters();
 
+// ─── ATTACKS TAB (skill tree) ───────────────────────────────────
+// Every attack has three parts. A closed part returns to the attack's panel when the Attacks tab is showing.
+const PARTS=[['demo','Demo','Step through how the attack works'],['diagram','Diagram','See the whole attack in one picture'],['passoff','Pass-off','Answer three questions and do a hands-on task']];
+let curTab='demos', hubCur=-1, hopping=false;
+const poIdx=i=>PASSOFFS.findIndex(P=>P.demo===DEMOS[i].id);
+function partDone(k,i){ return k==='demo'?done.has(DEMOS[i].id):k==='diagram'?dgSeen.has(DEMOS[i].id):poDone.has(PASSOFFS[poIdx(i)].id); }
+const partsDone=i=>PARTS.filter(([k])=>partDone(k,i)).length;
+function renderTrail(cur,i){
+  const el=document.getElementById('trail-'+cur);
+  el.innerHTML=PARTS.map(([k,n])=>{ const ok=partDone(k,i); return `<button data-k="${k}" class="${ok?'ok':''}"${k===cur?' aria-current="step"':''} aria-label="${n}${ok?', done':', not done yet'}"><i class="ck">${ok?'✓':''}</i>${n}</button>`; }).join('');
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.k!==cur) goPart(b.dataset.k,i); }));
+}
+// Open one part of attack i, closing whatever is open now
+function goPart(k,i){
+  hopping=true;
+  if(curDemo>=0) closeDemo(); if(poCur>=0) poClose(); if(dgCur>=0) dgClose(); hubClose();
+  hopping=false;
+  if(k==='demo') openDemo(i); else if(k==='diagram'){ dgOpen(i); document.getElementById('dg-close').focus(); } else poOpen(poIdx(i));
+}
+function backToHub(i){ if(curTab==='attacks'&&!hopping){ renderTree(); hubOpen(i); } }
+function hubOpen(i){
+  hubCur=i; const d=DEMOS[i], n=partsDone(i), P=PASSOFFS[poIdx(i)], st=poState[P.id];
+  document.getElementById('hub-num').textContent='Attack #'+(i+1);
+  document.getElementById('hub-title').textContent=d.title;
+  document.getElementById('hub-title').insertAdjacentHTML('afterbegin','<span class="m-ico">'+attackIcon(d.id,d.catColor)+'</span>');
+  const next=PARTS.find(([k])=>!partDone(k,i));
+  const sug=nextIn(d.category), after=sug!==undefined&&sug!==i?sug:undefined, early=n===0&&after!==undefined&&DEMOS[after].difficulty<d.difficulty;
+  document.getElementById('hub-body').innerHTML=`<p class="hub-tag">${d.tagline}</p>
+    <div class="hub-meta"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span><div class="diff-dots" role="img" aria-label="Difficulty ${d.difficulty} of 3">${[1,2,3].map(x=>`<div class="d-dot${x<=d.difficulty?' on':''}"></div>`).join('')}</div></div>
+    ${early?`<p class="hub-tip">New to ${d.category}? <button id="hub-sug">#${after+1} ${DEMOS[after].title}</button> is an easier one to start with.</p>`:''}
+    <div class="hub-list">${PARTS.map(([k,name,txt])=>{ const ok=partDone(k,i), sub=ok?({demo:'Completed',diagram:'Viewed',passoff:'Passed'})[k]:k==='passoff'&&st?(st.stage<3?`In progress, question ${st.stage+1} of 3`:'In progress, hands-on task'):txt;
+      return `<button class="hub-row${ok?' ok':''}" data-k="${k}"><i class="ck" aria-hidden="true">${ok?'✓':''}</i><div><strong>${name}</strong><span>${sub}</span></div><em aria-hidden="true">→</em></button>`; }).join('')}</div>
+    <div class="hub-ft"><p>${n===3?'🎉 All three done!':n+' of 3 done'}</p><button class="btn btn-p" id="hub-go">${next?(n?'Next: ':'Start: ')+next[1]+' →':after!==undefined?'Next attack: #'+(after+1)+' →':'Back to the tree'}</button></div>`;
+  document.querySelectorAll('#hub-body .hub-row').forEach(b=>b.addEventListener('click',()=>goPart(b.dataset.k,i)));
+  const go=document.getElementById('hub-go');
+  go.addEventListener('click',()=>next?goPart(next[0],i):after!==undefined?hubOpen(after):hubClose());
+  const sg=document.getElementById('hub-sug'); if(sg) sg.addEventListener('click',()=>hubOpen(after));
+  document.getElementById('hub-ovr').classList.add('open'); document.getElementById('hub-modal').scrollTop=0; go.focus();
+}
+function hubClose(){ if(hubCur<0) return; const i=hubCur; hubCur=-1; document.getElementById('hub-ovr').classList.remove('open'); const x=document.querySelector(`.hx[data-i="${i}"]`); if(x&&!hopping) x.focus({preventScroll:true}); }
+document.getElementById('hub-close').addEventListener('click',hubClose);
+document.getElementById('hub-ovr').addEventListener('click',e=>{ if(e.target===e.currentTarget) hubClose(); });
+// Capture phase, so that one Escape closes a demo or this panel, never both
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') hubClose(); },true);
+
+// Suggested order inside a category: easiest first, then by number
+const catOrder=c=>DEMOS.map((d,i)=>i).filter(i=>DEMOS[i].category===c).sort((a,b)=>DEMOS[a].difficulty-DEMOS[b].difficulty||a-b);
+const nextIn=c=>catOrder(c).find(i=>partsDone(i)<3);
+// Where each attack sits in the honeycomb, by attack number: x (half steps), y (rows), and the number of the attack it links from (0 = first in its category).
+// Each category is one connected patch that starts near the middle. "tall" is for phones.
+const HONEY={wide:{cup:[0,-6],at:"-4,-2,0 -6,-2,1 -5,-3,1 -4,-4,3 -1,3,0 -2,4,5 -7,1,30 1,3,0 0,4,8 2,4,8 4,4,10 -6,0,0 -8,0,12 3,3,0 5,3,14 6,4,15 7,3,15 -3,-3,0 -2,-4,18 5,-1,0 6,0,20 7,1,21 7,-1,20 4,-2,0 6,-2,24 -1,-3,0 0,-4,26 8,4,16 1,-5,27 -5,1,0 -7,-3,2 2,-6,29 -6,-4,3 -5,-5,4 -9,-3,31 -3,5,6 -5,5,36 -4,2,0 -1,5,9 1,5,9 3,5,10 5,5,11 0,6,39 3,-3,0 -10,0,13 -9,1,13 -9,-1,13 9,3,17 4,2,0 5,1,49 8,0,21 6,2,49 -6,2,38 -7,3,53 1,-3,0 -3,-5,19 -1,-5,19 -2,-6,56 9,1,22 8,-2,23 9,-1,23 10,0,51 10,2,59 7,-3,25 8,-4,64 7,-5,65 9,-3,64 -5,-1,0 -8,2,7 -10,2,69 4,-6,32 -8,-4,31 -7,-5,33 -4,-6,34 -4,6,36 -2,6,36 2,6,40 4,6,41 7,5,42 5,-3,44 6,-4,80 -11,1,45 -11,-1,45 -10,-2,47 8,2,52 -6,4,54 -8,4,54 -7,5,86 -3,3,0 -5,3,89 -4,4,89 11,1,59 10,-2,60 11,-1,61 2,-4,55 4,-4,95 3,-5,95 5,-5,96 -7,-1,68 -8,-2,99 -9,3,69"},
+  tall:{cup:[-1,8],at:"-3,2,0 -2,3,1 0,3,2 -4,3,1 -2,-1,0 -3,0,5 4,-5,30 3,2,0 2,3,8 5,2,8 4,3,8 1,6,0 3,6,12 -1,0,0 1,0,14 0,1,14 -2,1,14 0,-7,0 2,-7,18 0,-1,0 2,-1,20 -1,-2,20 1,-2,20 2,1,0 3,0,24 0,-5,0 -1,-6,26 -1,2,16 1,-6,26 5,-4,0 -1,4,2 3,-6,29 -3,4,2 -6,3,4 -5,4,4 -4,-1,5 -3,-2,5 -1,6,0 1,4,9 3,4,9 6,3,10 5,4,11 0,5,39 -4,1,0 5,6,13 0,7,12 2,7,12 1,2,16 -2,-3,0 -1,-4,49 4,-1,21 -3,-4,49 -3,6,38 -5,6,53 -3,-6,0 -1,-8,18 1,-8,18 3,-8,19 3,-2,21 0,-3,22 2,-3,23 5,-2,51 4,-3,59 4,1,24 5,0,25 6,-1,65 6,1,64 -2,-5,0 2,-5,7 6,-5,30 4,-7,32 -2,5,31 -4,5,33 -6,5,35 -5,0,6 -6,-1,36 2,5,39 4,5,40 6,5,42 -5,2,44 -6,1,44 4,7,13 1,8,46 3,8,47 -5,-4,52 -2,7,38 -4,7,53 -3,8,86 -5,-2,0 -4,-3,89 -6,-3,89 1,-4,60 3,-4,61 6,-3,62 -5,-6,55 -2,-7,55 -4,-7,55 -3,-8,96 -4,-5,68 -6,-5,99 5,-6,7"}};
+let trPick='';
+function renderTree(){
+  const box=document.getElementById('tr-map'), W=box.parentElement.clientWidth-(innerWidth<=480?16:32); if(W<=0) return;
+  const wide=W>=600, H=HONEY[wide?'wide':'tall'], at=H.at.split(' ').map(s=>s.split(',').map(Number)), all=[...at,H.cup];
+  const mx=Math.max(...all.map(a=>Math.abs(a[0]))), my=Math.max(...all.map(a=>Math.abs(a[1])));
+  const step=Math.min(W/(mx+1.02),72), hw=step*(wide?.92:.93), hh=hw*1.1547, row=step*.866, w=step*(mx+1), h=row*2*my+hh;
+  const X=a=>w/2+a[0]*step/2, Y=a=>h/2+a[1]*row;
+  const pos=a=>`left:${(X(a)-hw/2).toFixed(1)}px;top:${(Y(a)-hh/2).toFixed(1)}px;width:${hw.toFixed(1)}px;height:${hh.toFixed(1)}px`;
+  const sug=new Set(catList().map(nextIn)), fin=DEMOS.filter((d,i)=>partsDone(i)===3).length;
+  let lines='', nodes='';
+  // in suggested order, so the Tab key follows it too
+  catList().forEach(c=>catOrder(c).forEach(i=>{
+    const d=DEMOS[i], a=at[i], n=partsDone(i), on=c===trPick?' in':'';
+    if(a[2]){ const b=at[a[2]-1]; lines+=`<line class="${on}" x1="${X(b)}" y1="${Y(b)}" x2="${X(a)}" y2="${Y(a)}" style="stroke:color-mix(in srgb,${d.catColor} 82%,#fff)"/>`; }
+    nodes+=`<button class="hx${n===3?' all':''}${sug.has(i)?' nxt':''}${on}" data-i="${i}" data-tip="${poEsc(d.title+' ('+c+')')}" aria-label="Attack ${i+1}: ${poEsc(d.title)}, ${c}. ${n} of 3 done${sug.has(i)?', suggested next':''}" style="--c:${d.catColor};${pos(a)};font-size:${Math.max(11,hw*.24).toFixed(1)}px"><svg class="hxs" viewBox="0 0 100 115.47" aria-hidden="true"><polygon points="50,3 97.4,30.4 97.4,85.1 50,112.5 2.6,85.1 2.6,30.4"/></svg><span class="hx-in">${attackIcon(d.id,'currentColor')}${i+1}<span class="hx-p">${PARTS.map(([p])=>`<i${partDone(p,i)?' class="y"':''}></i>`).join('')}</span></span></button>`;
+  }));
+  box.style.width=w+'px'; box.style.height=h+'px'; box.classList.toggle('pick',!!trPick);
+  box.innerHTML=`<svg class="tr-lines" aria-hidden="true">${lines}</svg>${nodes}<div class="tr-cup${fin===DEMOS.length?' won':''}" style="${pos(H.cup)};font-size:${hw*.5}px" aria-hidden="true">🏆</div>${wide?`<div class="tr-hub" style="left:50%;top:50%"><b>${fin}</b><span>of ${DEMOS.length} completed</span></div>`:''}`;
+  box.querySelectorAll('.hx').forEach(x=>x.addEventListener('click',()=>hubOpen(+x.dataset.i)));
+  const cs=document.getElementById('tr-cats');
+  cs.innerHTML=catList().map(c=>{ const o=catOrder(c); return `<button class="tr-cat${c===trPick?' on':''}" aria-pressed="${c===trPick}" style="--c:${DEMOS[o[0]].catColor}" data-c="${c}"><i></i>${c}<small>${o.filter(i=>partsDone(i)===3).length}/${o.length}</small></button>`; }).join('');
+  cs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ trPick=trPick===b.dataset.c?'':b.dataset.c; renderTree(); [...cs.children].find(x=>x.dataset.c===b.dataset.c).focus(); }));
+  document.getElementById('tr-prog').hidden=wide; document.getElementById('tr-prog').textContent=`${fin} of ${DEMOS.length} completed`;
+}
+let trW=0;
+window.addEventListener('resize',()=>{ if(curTab==='attacks'&&innerWidth!==trW){ trW=innerWidth; renderTree(); } });
+
 function showTab(t){
-  const po=t==='passoffs', dg=t==='diagrams';
-  document.getElementById('demo-view').hidden=po||dg; document.getElementById('dg-view').hidden=!dg; document.body.classList.toggle('dg-mode',dg); document.getElementById('po-view').hidden=!po; document.body.classList.toggle('po-mode',po);
+  curTab=t; const po=t==='passoffs', dg=t==='diagrams', tr=t==='attacks';
+  document.getElementById('demo-view').hidden=t!=='demos'; document.getElementById('tr-view').hidden=!tr; document.getElementById('dg-view').hidden=!dg; document.body.classList.toggle('dg-mode',dg); document.getElementById('po-view').hidden=!po; document.body.classList.toggle('po-mode',po);
   document.querySelectorAll('.tab-btn').forEach(b=>{ const on=b.dataset.tab===t; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
   try{ history.replaceState(null,'','#'+t); }catch(e){}
   if(po) renderPassoffs();
   if(dg) renderDiagrams();
+  if(tr) renderTree();
 }
 document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 document.getElementById('po-close').addEventListener('click',poClose);
@@ -11227,11 +11407,11 @@ document.getElementById('po-ovr').addEventListener('click',e=>{ if(e.target===e.
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&poCur>=0) poClose(); });
 document.getElementById('po-next').addEventListener('click',()=>{ if(poFailed){ poFailed=false; poStage=0; poAttempt++; if(poNextOrder){ poOrder=poNextOrder; poNextOrder=null; } else poShuffle(); poRemember(); poRender(); return; } if(poStage<3){ poStage++; poRemember(); poRender(); } else poClose(); });
 document.getElementById('po-back').addEventListener('click',()=>{ if(poStage>0){ poStage--; poRender(); } });
-document.getElementById('po-demo').addEventListener('click',()=>{ const id=PASSOFFS[poCur].demo; poClose(); showTab('demos'); const i=DEMOS.findIndex(d=>d.id===id); if(i>=0) openDemo(i); });
+document.getElementById('po-demo').addEventListener('click',()=>goPart('demo',poNum(PASSOFFS[poCur])-1));
 poBuildFilters();
 renderPassoffs();
-if(location.hash==='#passoffs') showTab('passoffs');
-if(location.hash==='#diagrams') showTab('diagrams');
+// Attacks is the first tab and opens by default; #demos, #diagrams and #passoffs open the others
+showTab(['demos','diagrams','passoffs'].find(t=>location.hash==='#'+t)||'attacks');
 
 </script>
 </body>
