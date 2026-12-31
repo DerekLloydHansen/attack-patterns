@@ -1293,7 +1293,7 @@ a.ref-link:hover{text-decoration-thickness:2px}
 .paramtamper-rcpt{background:var(--surface);border:1.5px solid var(--bdr);border-radius:var(--rs);padding:12px;font-size:12px;line-height:1.7}
 .paramtamper-rcpt .paramtamper-line{display:flex;justify-content:space-between;gap:10px}
 
-/* ── idor (misconfigured access control) ── */
+/* ── idor (public cloud storage) ── */
 .idor-con{background:var(--surface);border:1.5px solid var(--bdr);border-radius:var(--rs);overflow:hidden}
 .idor-con-hd{background:var(--sf3);border-bottom:1px solid var(--bdr);padding:7px 12px;font-size:11px;font-weight:700;color:var(--fgm);
   display:flex;align-items:center;gap:6px}
@@ -3078,7 +3078,7 @@ total = <span class="qhi">db.getPrice(item)</span>         <span style="color:#8
   ]
 },
 {
-  id:'idor', capec:'CAPEC-180', title:'Misconfigured Access Control',
+  id:'idor', capec:'CAPEC-180', title:'Public Cloud Storage',
   category:'Web', catColor:'#2563eb', difficulty:1,
   icon:'☁️', tagline:'A company’s cloud folder of customer files was left set to “public” — so anyone could download it, no login needed.',
   steps:[
@@ -11251,7 +11251,7 @@ const DIAGRAMS=[
 {"w":844,"h":372,"o":"Read the login codes that a bank sends by text message.","c":"C","t":"CAPEC-617: Cellular Rogue Base Station","s":["The attacker parks near Freya and switches on a fake cell tower with a very strong signal.","Freya's phone connects to the strongest tower and gives it the permanent ID of its SIM card.","The fake tower says that 4G is not available, so the phone falls back to 2G, where encryption can be switched off.","Freya's bank sends her a login code by text message, and the fake tower receives it from the real network.","The attacker reads the code before the message is passed on to Freya."],"d":"An attacker already has Freya's bank password and needs the code that the bank sends to her phone. Phones connect to the tower with the strongest signal. The attacker brings a small transmitter that pretends to be a tower and is louder than the real ones, so Freya's phone switches to it. The fake tower claims that only the old 2G network is available, where a phone never checks whether a tower is genuine. It turns encryption off and passes messages along, so Freya notices nothing. When the bank's code arrives, the attacker reads it, which breaches confidentiality. Turning off 2G on the phone, and using an app or a security key for login codes, prevents this."}
 ];
 // The VAPOR app opens a diagram file from this site when its address is given in ?open=
-const DG_VER='?v=20261230-3'; // change this whenever files in diagrams/ change, so that browsers fetch the new ones
+const DG_VER='?v=20261230-4'; // change this whenever files in diagrams/ change, so that browsers fetch the new ones
 const VAPOR_OPEN='https://dereklloydhansen.github.io/VAPOR/?open=/attack-patterns/diagrams/json/';
 const CIA_NAMES={C:'Confidentiality',I:'Integrity',A:'Availability'};
 // diagrams that were opened, by attack id; looking at one completes it

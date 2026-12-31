@@ -1,6 +1,6 @@
 {
  "format": "vapor-file",
- "seal": "490f7cf8b0503166",
+ "seal": "c1ba73bf61694ed8",
  "diagram": {
   "format": "vapor",
   "version": 1,
@@ -8,12 +8,12 @@
   "parent": null,
   "starter": false,
   "created": "2026-12-30T17:02:21.967Z",
-  "modified": "2026-12-30T17:02:21.967Z",
+  "modified": "2026-12-30T23:25:19.706Z",
   "edits": 0,
   "browsers": [
    "Z6GJ"
   ],
-  "title": "9. Misconfigured Access Control",
+  "title": "9. Public Cloud Storage",
   "author": "",
   "objective": "Download an insurance company's private claim documents.",
   "cia": [
