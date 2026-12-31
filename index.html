@@ -2070,6 +2070,9 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
 .dg-thumb img{display:block;width:100%;height:100%;object-fit:contain}
 .dg-txt{padding:16px 20px 18px;display:flex;flex-direction:column;flex:1}
 .dg-txt .card-ft{margin-top:auto}
+.dg-dl{display:flex;align-items:center;gap:4px;margin:12px 0 -8px;padding-top:8px;border-top:1.5px solid var(--bdr);font-size:12px;color:var(--fg2)}
+.dg-dl a{padding:5px 8px;border-radius:6px;font-weight:700;color:var(--dg);text-decoration:underline;text-underline-offset:2px}
+.dg-dl a:hover,.dg-dl a:focus-visible{background:var(--dg-s)}
 #dg-ovr .modal{max-width:940px}
 #dg-ovr .m-badge{background:var(--dg-s);color:var(--dg)}
 .dg-body{padding:16px 24px 8px;display:flex;flex-direction:column;gap:16px}
@@ -2324,7 +2327,7 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
     <div class="m-top"><div class="m-meta"><div class="m-badge" id="dg-num"></div><div class="m-title" id="dg-title"></div></div><button class="close-btn" id="dg-close" aria-label="Close diagram">✕</button></div>
     <div class="trail" id="trail-diagram"></div>
     <div class="dg-body" id="dg-body"></div>
-    <div class="po-foot"><div class="dg-links"><a class="btn-link" id="dg-pdf">Download PDF</a><a class="btn-link" id="dg-json">Download JSON</a></div><div style="display:flex;gap:8px"><button class="btn btn-s" id="dg-prev">← Previous</button><button class="btn btn-p" id="dg-next">Next →</button></div></div>
+    <div class="po-foot"><div class="dg-links"><a class="btn-link" id="dg-pdf">Download PDF</a><a class="btn-link" id="dg-png">Download PNG</a></div><div style="display:flex;gap:8px"><button class="btn btn-s" id="dg-prev">← Previous</button><button class="btn btn-p" id="dg-next">Next →</button></div></div>
   </div>
 </div>
 
@@ -11144,7 +11147,7 @@ function poRender(){
   document.getElementById('po-modal').scrollTop=0;
 }
 // ─── DIAGRAMS TAB ───────────────────────────────────────────────
-// One entry per attack, in the same order as DEMOS. The files are diagrams/svg/N.svg, diagrams/pdf/N.pdf and diagrams/json/N.json, where N is the attack number.
+// One entry per attack, in the same order as DEMOS. The files are diagrams/svg/N.svg (shown on the page), diagrams/pdf/N.pdf and diagrams/png/N.png (downloads) and diagrams/json/N.json (opened by VAPOR), where N is the attack number.
 // w,h: size of the picture; o: objective; c: CIA violations; t: attack type; s: steps; d: description
 const DIAGRAMS=[
 {"w":542,"h":174,"o":"Log in to a shopper's account by guessing the password.","c":"CI","t":"CAPEC-49: Password Brute Forcing","s":["The attacker loads a script with a list of the passwords people choose most often.","The script tries one password after another on Nora's account.","The shop never slows or blocks the guesses, and the ninth one, hunter2, is correct.","The shop returns a logged-in session, so the attacker can see Nora's saved details and place orders."],"d":"An attacker wants to use Nora's account at an online shop but does not know her password. Trying every possible combination could take years, so the attacker's script starts with the passwords that people choose most often. The shop allows unlimited guesses and never slows them down. Nora picked a common password, and the script finds it on the ninth try. The attacker is now logged in as Nora, reads her saved address and card details, and orders goods in her name. That breaches confidentiality and integrity. Limiting the number of guesses, requiring a second login factor, and choosing a long random password would each have stopped the attack."},
@@ -11269,6 +11272,8 @@ function dgBuildFilters(){
   document.getElementById('dg-search').addEventListener('input',e=>{ dgQ=e.target.value; renderDiagrams(); });
   document.getElementById('dg-clear').addEventListener('click',()=>{ dgCats.clear(); dgDiffs.clear(); dgQ=''; document.getElementById('dg-search').value=''; renderDiagrams(); });
 }
+const dgFile=(i,k)=>`diagrams/${k}/${i+1}.${k}${DG_VER}`;
+const dgFileName=(i,k)=>(i+1)+' '+DEMOS[i].title.replace(/[^\w ()-]+/g,'').replace(/ +/g,' ')+'.'+k;
 function renderDiagrams(){
   document.querySelectorAll('#dg-cat-pills .fpill').forEach(b=>{ const on=b.dataset.val==='All'?!dgCats.size:dgCats.has(b.dataset.val); b.classList.toggle('fp-on',on); b.setAttribute('aria-pressed',on); });
   document.querySelectorAll('#dg-diff-pills .dpill').forEach(b=>{ const v=+b.dataset.val, on=v?dgDiffs.has(v):!dgDiffs.size; b.classList.toggle('dp-on',on); b.setAttribute('aria-pressed',on); });
@@ -11283,8 +11288,9 @@ function renderDiagrams(){
   document.getElementById('dg-clear').classList.toggle('vis',has);
   document.getElementById('dg-nores').hidden=dgList.length>0; grid.hidden=!dgList.length; grid.innerHTML='';
   dgList.forEach(i=>{ const d=DEMOS[i], g=DIAGRAMS[i], c=document.createElement('div'); c.className='card dg-card'; c.dataset.i=i; c.tabIndex=0; c.setAttribute('role','button');
-    c.innerHTML=`<div class="card-chk">✓</div><div class="dg-thumb"><img src="diagrams/svg/${i+1}.svg${DG_VER}" width="${g.w}" height="${g.h}" loading="lazy" alt=""></div><div class="dg-txt"><div class="card-capec">Attack #${i+1} Diagram</div><div class="card-name">${d.title}</div><div class="card-desc">${poEsc(g.o)}</div><div class="card-ft"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span>${diffTag(d.difficulty)}</div></div>`;
-    c.addEventListener('click',()=>dgOpen(i)); c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); dgOpen(i); } });
+    c.innerHTML=`<div class="card-chk">✓</div><div class="dg-thumb"><img src="diagrams/svg/${i+1}.svg${DG_VER}" width="${g.w}" height="${g.h}" loading="lazy" alt=""></div><div class="dg-txt"><div class="card-capec">Attack #${i+1} Diagram</div><div class="card-name">${d.title}</div><div class="card-desc">${poEsc(g.o)}</div><div class="card-ft"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span>${diffTag(d.difficulty)}</div><div class="dg-dl">Download ${['pdf','png'].map(k=>`<a href="${dgFile(i,k)}" download="${poEsc(dgFileName(i,k))}" aria-label="Download diagram ${i+1} as a ${k.toUpperCase()}">${k.toUpperCase()}</a>`).join('')}</div></div>`;
+    // the download links work on their own, without opening the diagram
+    c.addEventListener('click',e=>{ if(!e.target.closest('.dg-dl a')) dgOpen(i); }); c.addEventListener('keydown',e=>{ if(e.target===c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); dgOpen(i); } });
     grid.appendChild(c); });
   dgMarkSeen();
 }
@@ -11302,8 +11308,7 @@ function dgOpen(i){
     <a class="dg-pic" href="diagrams/svg/${n}.svg${DG_VER}" target="_blank" rel="noopener" title="Open the diagram full size"><img src="diagrams/svg/${n}.svg${DG_VER}" width="${g.w}" height="${g.h}" alt="Diagram of attack ${n}, ${d.title}. The numbered steps are described below."></a>
     <a class="count-pill dg-tool" id="dg-vapor" href="${VAPOR_OPEN}${n}.json" target="_blank" rel="noopener">Open this diagram in VAPOR ↗</a>
     <div><h3>Steps</h3><ol>${g.s.map(s=>'<li>'+poEsc(s)+'</li>').join('')}</ol></div><div><h3>Description</h3><p>${poEsc(g.d)}</p></div>`;
-  const file=n+' '+d.title.replace(/[^\w ()-]+/g,'').replace(/ +/g,' ');
-  for(const k of ['pdf','json']){ const a=document.getElementById('dg-'+k); a.href=`diagrams/${k}/${n}.${k}${DG_VER}`; a.download=file+'.'+k; }
+  for(const k of ['pdf','png']){ const a=document.getElementById('dg-'+k); a.href=dgFile(i,k); a.download=dgFileName(i,k); }
   // Previous and Next follow the Diagrams tab's list. Opened from anywhere else, one Done button goes back there.
   const at=dgList.indexOf(i), solo=curTab!=='diagrams', pv=document.getElementById('dg-prev'), nx=document.getElementById('dg-next');
   pv.hidden=solo; pv.disabled=at<=0; nx.textContent=solo?'✓ Done':'Next →'; nx.disabled=!solo&&at>=dgList.length-1;
