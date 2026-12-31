@@ -135,12 +135,6 @@ main{max-width:1060px;margin:0 auto;padding-block:22px 64px}
 .dpill:hover{border-color:var(--acc)}
 .dpill.dp-on{background:var(--acc-s);border-color:var(--acc);color:var(--acc)}
 .dpill{gap:7px}
-.dpill .dpds{display:inline-flex;gap:3px}
-.dpill .dpd{width:7px;height:7px;border-radius:50%;flex-shrink:0;transition:background .15s,border-color .15s;box-sizing:border-box}
-.dpill .dpd.f{background:var(--fg2)}
-.dpill .dpd.e{background:transparent;border:1.5px solid var(--fgm)}
-.dpill.dp-on .dpd.f{background:var(--acc)}
-.dpill.dp-on .dpd.e{border-color:var(--acc)}
 .no-results{text-align:center;padding:52px 16px;color:var(--fgm)}
 .no-results .nr-ico{font-size:34px;margin-bottom:12px}
 .no-results p{font-size:.9rem;line-height:1.6}
@@ -152,12 +146,17 @@ main{max-width:1060px;margin:0 auto;padding-block:22px 64px}
   transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .card:hover,.card:focus-visible{transform:translateY(-4px);
   box-shadow:0 16px 44px rgba(0,0,0,.12);border-color:var(--acc)}
-.card.done{border-color:var(--green)}
+/* a finished demo, viewed diagram or passed pass-off looks the same on every tab */
+:root{--done:#15803d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--done:#4ade80}}
+:root[data-theme="dark"]{--done:#4ade80}
+.card.done,.card.done:hover,.card.done:focus-visible{border-color:var(--done);box-shadow:0 0 0 2px var(--done)}
+.card.done:hover,.card.done:focus-visible{box-shadow:0 0 0 2px var(--done),0 16px 44px rgba(0,0,0,.12)}
 .card-chk{position:absolute;top:13px;right:13px;width:23px;height:23px;
   background:var(--green);border-radius:50%;display:flex;align-items:center;
   justify-content:center;font-size:12px;color:#fff;opacity:0;
   transform:scale(.4);transition:opacity .3s,transform .3s cubic-bezier(.34,1.56,.64,1)}
-.card.done .card-chk{opacity:1;transform:scale(1)}
+.card.done .card-chk{background:var(--done);opacity:1;transform:scale(1)}
 .card-ico{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;
   justify-content:center;font-size:24px;margin-bottom:14px}
 .card-capec{font-family:var(--fm);font-size:11px;color:var(--fgm);
@@ -168,9 +167,13 @@ main{max-width:1060px;margin:0 auto;padding-block:22px 64px}
 .card-ft{display:flex;align-items:center;justify-content:space-between}
 .cat-tag{font-size:11px;font-weight:700;letter-spacing:.03em;
   padding:3px 10px;border-radius:100px}
-.diff-dots{display:flex;gap:4px}
-.d-dot{width:7px;height:7px;border-radius:50%;background:var(--bdr)}
-.d-dot.on{background:var(--acc)}
+/* difficulty: rising bars plus the word. Circles are only used for progress. */
+.diff{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--fg2);white-space:nowrap}
+.diff-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex-shrink:0}
+.diff-bars i{width:4px;height:5px;border-radius:1px;background:currentColor;opacity:.25}
+.diff-bars i:nth-child(2){height:8.5px}
+.diff-bars i:nth-child(3){height:12px}
+.diff-bars i.on{opacity:1}
 
 /* MODAL OVERLAY */
 .ovr{position:fixed;inset:0;background:rgba(0,0,0,.55);
@@ -1928,7 +1931,7 @@ a.ref-link:hover{text-decoration-thickness:2px}
 .po-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .po-intro p{font-size:.9rem;color:var(--fg2);line-height:1.6;max-width:none}
 .po-status{font-size:11px;color:var(--fgm);font-weight:600}
-.po-card.done .po-status{color:var(--green)}
+.po-card.done .po-status{color:var(--done);font-weight:800}
 #po-ovr .modal{max-width:720px}
 .po-kicker{font-family:var(--fm);font-size:11px;color:var(--acc);background:var(--acc-s);padding:3px 10px;border-radius:100px;display:inline-block;margin-bottom:7px}
 .po-steps{display:flex;gap:6px;flex-wrap:wrap;padding:14px 24px 0}
@@ -1985,9 +1988,9 @@ textarea.po-in{resize:vertical}
 .count-pill{font-size:14px;font-weight:800;color:var(--acc);background:var(--acc-s);border:1.5px solid var(--acc);padding:7px 16px;border-radius:100px;white-space:nowrap;letter-spacing:.01em}
 .count-pill.grn{color:var(--po);background:var(--po-s);border-color:var(--po)}
 /* pass-offs page tint */
-:root{--bg-po:#fcf3e0;--po:#92500a;--po-s:#f9e2b5;--po-done:#15803d;--po-done-s:#f0fbf3}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg-po:#17120a;--po:#fbbf24;--po-s:#33260d;--po-done:#4ade80;--po-done-s:#0f2418}}
-:root[data-theme="dark"]{--bg-po:#17120a;--po:#fbbf24;--po-s:#33260d;--po-done:#4ade80;--po-done-s:#0f2418}
+:root{--bg-po:#fcf3e0;--po:#92500a;--po-s:#f9e2b5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg-po:#17120a;--po:#fbbf24;--po-s:#33260d}}
+:root[data-theme="dark"]{--bg-po:#17120a;--po:#fbbf24;--po-s:#33260d}
 body{transition:background-color .25s}
 body.po-mode{background:var(--bg-po)}
 body.po-mode .tab-btn.on{color:var(--po);border-bottom-color:var(--po)}
@@ -1997,8 +2000,6 @@ body.po-mode .tab-btn.on{color:var(--po);border-bottom-color:var(--po)}
 #po-view .fpill:hover,#po-view .dpill:hover{border-color:var(--po);color:var(--po)}
 #po-view .fpill.fp-on{background:var(--po-s);border-color:var(--po);color:var(--po)}
 #po-view .dpill.dp-on{background:var(--po-s);border-color:var(--po);color:var(--po)}
-#po-view .dpill.dp-on .dpd.f{background:var(--po)}
-#po-view .dpill.dp-on .dpd.e{border-color:var(--po)}
 #po-view .search-input:focus{border-color:var(--po);box-shadow:0 0 0 3px var(--po-s)}
 #po-view .clear-filters{color:var(--po)}
 /* generic pass-off hands-on */
@@ -2032,10 +2033,6 @@ body.po-mode .tab-btn.on{color:var(--po);border-bottom-color:var(--po)}
 .m-ico{display:inline-flex;vertical-align:-5px;margin-right:9px}.m-ico svg{width:28px;height:28px}
 .tab-btn{display:inline-flex;align-items:center;gap:7px}.tab-ico{width:18px;height:18px;flex:none}
 .task-ico{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:var(--acc)}
-/* passed pass-offs: thicker, deeper green so they stand out on the green page */
-#po-view .po-card.done{border-color:var(--po-done);box-shadow:0 0 0 2px var(--po-done);background:var(--po-done-s)}
-#po-view .po-card.done .card-chk{background:var(--po-done);color:#fff}
-#po-view .po-card.done .po-status{color:var(--po-done);font-weight:800}
 /* ===== Demos 7, 15, 28, 30, 31, 38, 51 and 55 ===== */
 .n8-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .n8-l{text-align:left;font-weight:600}
@@ -2065,8 +2062,6 @@ body.dg-mode{background:var(--bg-dg)}
 body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
 #dg-view .fpill:hover,#dg-view .dpill:hover{border-color:var(--dg);color:var(--dg)}
 #dg-view .fpill.fp-on,#dg-view .dpill.dp-on{background:var(--dg-s);border-color:var(--dg);color:var(--dg)}
-#dg-view .dpill.dp-on .dpd.f{background:var(--dg)}
-#dg-view .dpill.dp-on .dpd.e{border-color:var(--dg)}
 #dg-view .search-input:focus{border-color:var(--dg);box-shadow:0 0 0 3px var(--dg-s)}
 #dg-view .clear-filters{color:var(--dg)}
 .dg-card{padding:0;display:flex;flex-direction:column}
@@ -2090,6 +2085,8 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
 #dg-ovr .btn-link{color:var(--dg)}
 .dg-tool{color:var(--dg);background:var(--dg-s);border-color:var(--dg);text-decoration:none}
 .dg-tool:hover{text-decoration:underline}
+#dg-prog{margin-left:auto;color:var(--dg);background:none;border-color:transparent}
+@media(max-width:700px){#dg-prog{margin-left:0;padding-left:0}}
 #dg-vapor{align-self:flex-start;margin-top:-4px}
 #dg-ovr .btn-p{background:#1d4ed8}
 @media(max-width:480px){#dg-ovr .m-top{padding:18px 16px 0}.dg-body{padding:14px 16px 6px}.dg-facts{grid-template-columns:minmax(0,1fr);gap:0}.dg-facts dd{margin-bottom:8px}.dg-pic{padding:6px}.dg-links{width:100%}}
@@ -2252,6 +2249,7 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
           <span class="search-ico">🔍</span>
           <input type="search" class="search-input" id="dg-search" placeholder="Search diagrams…" autocomplete="off" spellcheck="false" aria-label="Search diagrams">
         </div>
+        <span class="count-pill" id="dg-prog"></span>
         <a class="count-pill dg-tool" href="https://dereklloydhansen.github.io/VAPOR/" target="_blank" rel="noopener">Draw your own in VAPOR ↗</a>
       </div>
       <div class="filter-row">
@@ -10403,6 +10401,11 @@ function aiBars(el,k){
 }
 
 
+// ─── DIFFICULTY ──────────────────────────────────────────────────
+const DIFF_NAMES=['','Easy','Medium','Hard'];
+const diffBars=n=>'<span class="diff-bars" aria-hidden="true">'+[1,2,3].map(k=>`<i${k<=n?' class="on"':''}></i>`).join('')+'</span>';
+const diffTag=n=>`<span class="diff" title="Difficulty: ${DIFF_NAMES[n]}">${diffBars(n)}${DIFF_NAMES[n]}</span>`;
+
 // ─── BUILD FILTERS ───────────────────────────────────────────────
 function buildFilters(){
   // Category pills
@@ -10422,20 +10425,18 @@ function buildFilters(){
     catEl.appendChild(btn);
   });
 
-  // Difficulty pills: Any + 3 dot levels
+  // Difficulty pills: Any + 3 levels
   const diffEl = document.getElementById('diff-pills');
   const diffOpts = [
     { val:0, html:'Any' },
-    { val:1, html:'<span class="dpds"><span class="dpd f"></span><span class="dpd e"></span><span class="dpd e"></span></span>Easy' },
-    { val:2, html:'<span class="dpds"><span class="dpd f"></span><span class="dpd f"></span><span class="dpd e"></span></span>Medium' },
-    { val:3, html:'<span class="dpds"><span class="dpd f"></span><span class="dpd f"></span><span class="dpd f"></span></span>Hard' },
+    ...[1,2,3].map(val=>({ val, html:diffBars(val)+DIFF_NAMES[val] })),
   ];
   diffOpts.forEach(({val,html})=>{
     const btn = document.createElement('button');
     btn.className = 'dpill';
     btn.innerHTML = html;
     btn.dataset.val = val;
-    btn.setAttribute('aria-label', val===0?'Any difficulty':`Difficulty ${val}`);
+    btn.setAttribute('aria-label', val===0?'Any difficulty':`Difficulty: ${DIFF_NAMES[val]}`);
     btn.addEventListener('click',()=>{
       if(val===0) filterDiffs.clear();
       else if(!filterDiffs.delete(val)) filterDiffs.add(val);
@@ -10533,7 +10534,6 @@ function renderCards(){
     card.tabIndex = 0;
     card.setAttribute('role','button');
     card.setAttribute('aria-label',`Open demo: ${d.title}`);
-    const dots = [1,2,3].map(n=>`<div class="d-dot${n<=d.difficulty?' on':''}"></div>`).join('');
     card.innerHTML = `
       <div class="card-chk">✓</div>
       <div class="card-ico" style="background:${d.catColor}18">${attackIcon(d.id,d.catColor)||d.icon}</div>
@@ -10542,7 +10542,7 @@ function renderCards(){
       <div class="card-desc">${d.tagline}</div>
       <div class="card-ft">
         <span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span>
-        <div class="diff-dots">${dots}</div>
+        ${diffTag(d.difficulty)}
       </div>`;
     card.addEventListener('click',()=>openDemo(i));
     card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openDemo(i); }});
@@ -10728,7 +10728,7 @@ const PASSOFFS=[
     } } },
 
 // 5 ── PASSWORD HASH CRACKING
-{ id:'po-hash', diff:2, demo:'brute', icon:'🔨', title:'Cracking a Leaked Hash', blurb:'Recover a password from a leaked unsalted hash using a wordlist.',
+{ id:'po-hash', diff:1, demo:'brute', icon:'🔨', title:'Cracking a Leaked Hash', blurb:'Recover a password from a leaked unsalted hash using a wordlist.',
   quiz:[
     {q:"Hashes are one-way. So how do attackers &quot;crack&quot; a leaked password hash?",o:["They run the hash function in reverse, which works now that SHA-256 is considered outdated","They use the server's encryption key, which is usually stored next to the hashes","They split the hash into pieces and decode each piece back into its characters","They hash many guesses and compare each result to the stolen hash until one matches"],a:3,why:"Cracking means guessing, not reversing. Hash a candidate, compare it with the stolen hash, and repeat millions of times per second."},
     {q:"What does adding a unique <em>salt</em> to each password before hashing accomplish?",o:["Identical passwords get different hashes, so precomputed tables and shared cracks stop working","The password is encrypted before it is hashed, so the hash can't be reversed without the salt","The stored hash becomes longer, so each comparison takes the attacker more time to run","The salt is kept secret on another server, so a database leak alone reveals nothing"],a:0,why:"Salts are stored right next to the hash and aren't secret. Their job is to make every user's hash unique, so the attacker must crack each one separately."},
@@ -10756,7 +10756,7 @@ const PASSOFFS=[
     } } },
 
 // 6 ── PORT SCAN ANALYSIS
-{ id:'po-ports', diff:2, demo:'portscan', icon:'🔍', title:'Reading a Port Scan', blurb:'Interpret raw scan replies and spot the service that shouldn\'t be exposed.',
+{ id:'po-ports', diff:1, demo:'portscan', icon:'🔍', title:'Reading a Port Scan', blurb:'Interpret raw scan replies and spot the service that shouldn\'t be exposed.',
   quiz:[
     {q:"A scanner sends a SYN to a port and gets <strong>SYN-ACK</strong> back. The port is…",o:["Closed: the host is up, but nothing is listening on that port","Open: a service is listening and ready to complete the connection","Filtered: a firewall answered on behalf of the service behind it","Stealth: the host hides the service but still accepts the traffic"],a:1,why:"SYN-ACK is step 2 of the TCP handshake, so something is listening and willing to talk. A closed port answers with RST instead."},
     {q:"The probe gets <strong>no reply at all</strong>. The port is most likely…",o:["Open: the service accepted the probe but hasn't replied yet","Closed: the host refused the connection without sending anything back","Down: the service on that port crashed and must be restarted","Filtered: a firewall most likely dropped the probe without answering"],a:3,why:"A closed port actively answers with a RST. Silence usually means a firewall dropped the packet."},
@@ -10778,7 +10778,7 @@ const PASSOFFS=[
     } } },
 
 // 7 ── WEAK CIPHER
-{ id:'po-cipher', diff:1, demo:'cryptanalysis', icon:'🧮', title:'Breaking a Weak Cipher', blurb:'Recover a secret from a shift cipher by trying every key.',
+{ id:'po-cipher', diff:2, demo:'cryptanalysis', icon:'🧮', title:'Breaking a Weak Cipher', blurb:'Recover a secret from a shift cipher by trying every key.',
   quiz:[
     {q:"A Caesar (shift) cipher on the English alphabet has how many useful keys?",o:["256, because each letter is stored as a single byte on the computer","26 factorial, because every letter can be swapped with any other letter","25, because there are 26 letters and a shift of 26 changes nothing","Unlimited, because the shift can be any number, positive or negative"],a:2,why:"Only 25 shifts change the text. 26 factorial is the key count for a general substitution cipher, and any larger shift just wraps around to one of the 25."},
     {q:"Why is such a tiny key space fatal?",o:["The ciphertext comes out much shorter, so it can be read without decrypting it at all","An attacker can try every key in seconds and keep the one that gives readable text","Small keys have to be written down, so they're easy for attackers to steal","Encryption runs faster, which leaks timing clues about each letter in the message"],a:1,why:"When every key can be tried quickly, secrecy disappears. Modern ciphers have so many keys that trying them all is impossible."},
@@ -10823,7 +10823,7 @@ const PASSOFFS=[
     } } },
 
 // 9 ── PROMPT INJECTION
-{ id:'po-prompt', diff:2, demo:'promptinj', icon:'💬', title:'Prompt Injection', blurb:'Get a simulated chatbot to reveal the secret in its hidden instructions.',
+{ id:'po-prompt', diff:1, demo:'promptinj', icon:'💬', title:'Prompt Injection', blurb:'Get a simulated chatbot to reveal the secret in its hidden instructions.',
   quiz:[
     {q:"Why does prompt injection work on language-model chatbots?",o:["The chatbot's server stores its instructions as plain text files that any user is able to download","Instructions and user text reach the model as one stream, and it can't reliably tell them apart","The model was trained on hacking forums, so it tends to follow attacker-style commands","Chatbots always give priority to the newest message, so users outrank the developer"],a:1,why:"Like SQL injection, instructions and data are mixed in one channel, so text you write can act as instructions. Models don't follow a simple &quot;newest wins&quot; rule, which is why injection is unreliable but still possible."},
     {q:"What is <em>indirect</em> prompt injection?",o:["Instructions spread slowly over many messages so filters don't notice them","Instructions sent from a second account so they can't be traced to the user","Instructions written in another language so the safety rules don't apply","Instructions hidden in content the AI reads, such as an email or web page"],a:3,why:"The attacker plants text where the AI will read it, so the victim never has to type anything malicious."},
@@ -10854,7 +10854,7 @@ const PASSOFFS=[
     } } },
 
 // 10 ── SPRAY VS BRUTE FORCE
-{ id:'po-logs', diff:3, demo:'spray', icon:'📊', title:'Spray vs. Brute Force in the Logs', blurb:'Read an authentication log and identify two different password attacks.',
+{ id:'po-logs', diff:2, demo:'spray', icon:'📊', title:'Spray vs. Brute Force in the Logs', blurb:'Read an authentication log and identify two different password attacks.',
   quiz:[
     {q:"Which pattern in a login log points to <strong>password spraying</strong>?",o:["One source trying many different passwords against a single account","Many sources each logging in successfully at the same time of day","One source trying one or two passwords across many different accounts","Many sources trying the same account from different countries at once"],a:2,why:"Spraying spreads a few common passwords across many accounts. Brute force hammers one account with many passwords."},
     {q:"Why does spraying often avoid account lockouts?",o:["Each account sees only one or two failures, which stays under the lockout limit","The attacker sends encrypted passwords, which the lockout system isn't able to count","Lockout rules only cover admin accounts, not regular employee accounts","Spraying runs overnight, when lockout systems are usually switched off"],a:0,why:"With a lockout after, say, 5 failures, one failure per account never trips it."},
@@ -11088,12 +11088,11 @@ function renderPassoffs(){
     const d=DEMOS.find(x=>x.id===P.demo)||{catColor:'#5c3dcc',category:''};
     const done=poDone.has(P.id), st=!done&&poState[P.id];
     const status=done?'Passed':st?(st.stage<3?`In progress · Q${st.stage+1}`:'In progress · Hands-on'):'3 questions + hands-on';
-    const dots=[1,2,3].map(n=>`<div class="d-dot${n<=P.diff?' on':''}"></div>`).join('');
     const c=document.createElement('div'); c.className='card po-card'+(done?' done':''); c.tabIndex=0; c.setAttribute('role','button');
     c.innerHTML=`<div class="card-chk">✓</div><div class="card-ico" style="background:${d.catColor}18">${attackIcon(P.demo,d.catColor)||P.icon}</div>
       <div class="card-capec">Attack #${poNum(P)} Pass-off</div><div class="card-name">${P.title}</div><div class="card-desc">${P.blurb}</div>
       <div class="po-status${st?' prog':''}">${status}</div>
-      <div class="card-ft"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span><div class="diff-dots">${dots}</div></div>`;
+      <div class="card-ft"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span>${diffTag(P.diff)}</div>`;
     c.addEventListener('click',()=>poOpen(i)); c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poOpen(i);}});
     g.appendChild(c);
   });
@@ -11283,10 +11282,16 @@ function renderDiagrams(){
   document.getElementById('dg-grid-lbl').textContent=has?`${dgList.length} of ${DIAGRAMS.length} diagrams`:'Choose an attack pattern diagram';
   document.getElementById('dg-clear').classList.toggle('vis',has);
   document.getElementById('dg-nores').hidden=dgList.length>0; grid.hidden=!dgList.length; grid.innerHTML='';
-  dgList.forEach(i=>{ const d=DEMOS[i], g=DIAGRAMS[i], c=document.createElement('div'); c.className='card dg-card'; c.tabIndex=0; c.setAttribute('role','button'); c.setAttribute('aria-label',`Open diagram ${i+1}: ${d.title}`);
-    c.innerHTML=`<div class="dg-thumb"><img src="diagrams/svg/${i+1}.svg${DG_VER}" width="${g.w}" height="${g.h}" loading="lazy" alt=""></div><div class="dg-txt"><div class="card-capec">Attack #${i+1} Diagram</div><div class="card-name">${d.title}</div><div class="card-desc">${poEsc(g.o)}</div><div class="card-ft"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span><div class="diff-dots">${[1,2,3].map(n=>`<div class="d-dot${n<=d.difficulty?' on':''}"></div>`).join('')}</div></div></div>`;
+  dgList.forEach(i=>{ const d=DEMOS[i], g=DIAGRAMS[i], c=document.createElement('div'); c.className='card dg-card'; c.dataset.i=i; c.tabIndex=0; c.setAttribute('role','button');
+    c.innerHTML=`<div class="card-chk">✓</div><div class="dg-thumb"><img src="diagrams/svg/${i+1}.svg${DG_VER}" width="${g.w}" height="${g.h}" loading="lazy" alt=""></div><div class="dg-txt"><div class="card-capec">Attack #${i+1} Diagram</div><div class="card-name">${d.title}</div><div class="card-desc">${poEsc(g.o)}</div><div class="card-ft"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span>${diffTag(d.difficulty)}</div></div>`;
     c.addEventListener('click',()=>dgOpen(i)); c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); dgOpen(i); } });
     grid.appendChild(c); });
+  dgMarkSeen();
+}
+// Check off the cards of diagrams that were opened, and count them
+function dgMarkSeen(){
+  document.querySelectorAll('#dg-grid .dg-card').forEach(c=>{ const i=+c.dataset.i, d=DEMOS[i], ok=dgSeen.has(d.id); c.classList.toggle('done',ok); c.setAttribute('aria-label',`Open diagram ${i+1}: ${d.title}${ok?', viewed':''}`); });
+  document.getElementById('dg-prog').textContent=`${DEMOS.filter(d=>dgSeen.has(d.id)).length} of ${DEMOS.length} viewed`;
 }
 function dgOpen(i){
   dgCur=i; const d=DEMOS[i], g=DIAGRAMS[i], n=i+1, cia=[...g.c].map(k=>CIA_NAMES[k]);
@@ -11302,7 +11307,7 @@ function dgOpen(i){
   // Previous and Next follow the Diagrams tab's list. Opened from anywhere else, one Done button goes back there.
   const at=dgList.indexOf(i), solo=curTab!=='diagrams', pv=document.getElementById('dg-prev'), nx=document.getElementById('dg-next');
   pv.hidden=solo; pv.disabled=at<=0; nx.textContent=solo?'✓ Done':'Next →'; nx.disabled=!solo&&at>=dgList.length-1;
-  dgSeen.add(d.id); dgSeenSave(); renderTrail('diagram',i);
+  dgSeen.add(d.id); dgSeenSave(); dgMarkSeen(); renderTrail('diagram',i);
   document.getElementById('dg-ovr').classList.add('open'); document.getElementById('dg-modal').scrollTop=0;
 }
 function dgClose(){ document.getElementById('dg-ovr').classList.remove('open'); const i=dgCur; dgCur=-1; const c=document.getElementById('dg-grid').children[dgList.indexOf(i)]; if(c) c.focus(); backToHub(i); }
@@ -11342,7 +11347,7 @@ function hubOpen(i){
   const next=PARTS.find(([k])=>!partDone(k,i));
   const sug=nextIn(d.category), after=sug!==undefined&&sug!==i?sug:undefined, early=n===0&&after!==undefined&&DEMOS[after].difficulty<d.difficulty;
   document.getElementById('hub-body').innerHTML=`<p class="hub-tag">${d.tagline}</p>
-    <div class="hub-meta"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span><div class="diff-dots" role="img" aria-label="Difficulty ${d.difficulty} of 3">${[1,2,3].map(x=>`<div class="d-dot${x<=d.difficulty?' on':''}"></div>`).join('')}</div></div>
+    <div class="hub-meta"><span class="cat-tag" style="background:${d.catColor}18;color:${d.catColor}">${d.category}</span>${diffTag(d.difficulty)}</div>
     ${early?`<p class="hub-tip">New to ${d.category}? <button id="hub-sug">#${after+1} ${DEMOS[after].title}</button> is an easier one to start with.</p>`:''}
     <div class="hub-list">${PARTS.map(([k,name,txt])=>{ const ok=partDone(k,i), sub=ok?({demo:'Completed',diagram:'Viewed',passoff:'Passed'})[k]:k==='passoff'&&st?(st.stage<3?`In progress, question ${st.stage+1} of 3`:'In progress, hands-on task'):txt;
       return `<button class="hub-row${ok?' ok':''}" data-k="${k}"><i class="ck" aria-hidden="true">${ok?'✓':''}</i><div><strong>${name}</strong><span>${sub}</span></div><em aria-hidden="true">→</em></button>`; }).join('')}</div>
