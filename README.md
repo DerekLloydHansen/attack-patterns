@@ -18,4 +18,4 @@ Then visit http://localhost:8000.
 
 Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root folder), Netlify, or any static host.
 
-Progress ("explored" cards) is saved in the browser's `localStorage`.
+Progress is saved in the browser's `localStorage`. Students who sign in also have it in their account. The login is shared with VAPOR: this page loads `../VAPOR/js/account.js`, and the setup is described in `server/README.md` in the VAPOR repository. Without that file the page works as before, with no login.

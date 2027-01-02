@@ -2173,6 +2173,7 @@ body.dg-mode .tab-btn.on{color:var(--dg);border-bottom-color:var(--dg)}
     <div class="hdr-id">
       <h1>101 Attack Patterns</h1>
     </div>
+    <span id="account"></span>
   </div>
 </header>
 
@@ -2340,9 +2341,10 @@ function kt(id){ timers.push(id); return id; }
 function clearTimers(){ timers.forEach(t=>{clearTimeout(t);clearInterval(t);}); timers.length=0; }
 
 // ── Completed set (localStorage) ─────────────────────────────────
+function tellAccount(){ if(window.Account) Account.changed(); } // also saves it to the account of a student who is signed in
 let done = new Set();
 try{ done = new Set(JSON.parse(localStorage.getItem('apl_done')||'[]')); }catch(e){}
-function saveDone(){ try{ localStorage.setItem('apl_done', JSON.stringify([...done])); }catch(e){} }
+function saveDone(){ try{ localStorage.setItem('apl_done', JSON.stringify([...done])); }catch(e){} tellAccount(); }
 
 // ── Filter state ──────────────────────────────────────────────────
 // Empty set = no filter; several selected = match any of them (OR)
@@ -10960,11 +10962,11 @@ if(typeof PO_NEW!=='undefined') PO_NEW.forEach(S=>{ if(!PASSOFFS.some(P=>P.demo=
 // ═══════════════════════════════════════════════════════════════════
 let poDone=new Set();
 try{ poDone=new Set(JSON.parse(localStorage.getItem('apl_passoffs')||'[]')); }catch(e){}
-function poSave(){ try{ localStorage.setItem('apl_passoffs',JSON.stringify([...poDone])); }catch(e){} }
+function poSave(){ try{ localStorage.setItem('apl_passoffs',JSON.stringify([...poDone])); }catch(e){} tellAccount(); }
 // partly finished pass-offs: {id:{stage,attempt,order}}
 let poState={};
 try{ poState=JSON.parse(localStorage.getItem('apl_po_state')||'{}')||{}; }catch(e){ poState={}; }
-function poStateSave(){ try{ localStorage.setItem('apl_po_state',JSON.stringify(poState)); }catch(e){} }
+function poStateSave(){ try{ localStorage.setItem('apl_po_state',JSON.stringify(poState)); }catch(e){} tellAccount(); }
 function poRemember(){ if(poCur<0) return; poState[PASSOFFS[poCur].id]={stage:poStage,attempt:poAttempt,order:poOrder}; poStateSave(); }
 function poForget(id){ if(poState[id]){ delete poState[id]; poStateSave(); } }
 const poEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -11261,7 +11263,7 @@ const CIA_NAMES={C:'Confidentiality',I:'Integrity',A:'Availability'};
 // diagrams that were opened, by attack id; looking at one completes it
 let dgSeen=new Set();
 try{ dgSeen=new Set(JSON.parse(localStorage.getItem('apl_diagrams')||'[]')); }catch(e){}
-function dgSeenSave(){ try{ localStorage.setItem('apl_diagrams',JSON.stringify([...dgSeen])); }catch(e){} }
+function dgSeenSave(){ try{ localStorage.setItem('apl_diagrams',JSON.stringify([...dgSeen])); }catch(e){} tellAccount(); }
 let dgCats=new Set(), dgDiffs=new Set(), dgQ='', dgCur=-1, dgList=[];
 function dgBuildFilters(){
   const ce=document.getElementById('dg-cat-pills'), de=document.getElementById('dg-diff-pills');
@@ -11426,6 +11428,16 @@ renderPassoffs();
 // Attacks is the first tab and opens by default; #demos, #diagrams and #passoffs open the others
 showTab(['demos','diagrams','passoffs'].find(t=>location.hash==='#'+t)||'attacks');
 
+// ── Login (shared with VAPOR, which holds the file) ──
+// Progress is saved in the browser as before. When someone is signed in, account.js also keeps it in their account.
+window.addEventListener('account',()=>{ // progress arrived from another computer
+  const read=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } };
+  read('apl_done',[]).forEach(x=>done.add(x)); read('apl_passoffs',[]).forEach(x=>poDone.add(x)); read('apl_diagrams',[]).forEach(x=>dgSeen.add(x));
+  poState={...read('apl_po_state',{}),...poState}; poDone.forEach(id=>delete poState[id]);
+  updateProgress(); renderCards(); dgMarkSeen(); renderPassoffs(); if(curTab==='attacks') renderTree();
+});
+
 </script>
+<script src="../VAPOR/js/account.js"></script>
 </body>
 </html>
